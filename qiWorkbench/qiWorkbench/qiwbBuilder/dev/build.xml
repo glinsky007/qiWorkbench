@@ -279,6 +279,9 @@
 
   <target name="xmlEditor">
     <echo message="building xmlEditor qiComponent..." />
+    <exec dir="." executable="/bin/bash">
+      <arg value="jf_preparations.sh"/>
+    </exec>
     <ant antfile="build-XmlEditor.xml" inheritAll="false"> 
       <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
       <property name="basedir" value="../../XmlEditor/${sub.project.basedir.suffix}"/>
