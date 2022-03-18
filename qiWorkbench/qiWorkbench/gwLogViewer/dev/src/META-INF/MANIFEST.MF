@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.5
+Created-By: 1.5.0_06-b05 (Sun Microsystems Inc.)
+Main-Class: com.gwsys.welllog.LogViewAgent
+
+Name: attributes
+Provider: g-w-systems.com
+Version: 1.1
+Component-Type: external plugin
+Display-Name: gwLogViewer
+Description: Log Data Analysis.
+Dependent-Jars: qiDataIO-1.0.jar,jxl.jar,gwRockModule.jar
+Target-Platform: Linux,Unix
+Project-Manager: Yes
+Dependent-Workbench-Version: 1.2

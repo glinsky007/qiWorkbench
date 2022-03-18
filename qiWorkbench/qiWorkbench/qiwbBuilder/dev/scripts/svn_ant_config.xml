@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SVN and ANT configuration for qiwbBuilder scripts -->
+
+<project name="qiwb_base">
+
+  <property environment="env"/>
+
+
+    <target name="build">
+      <fail message="Environment variable ANT_HOME is not set" unless="env.ANT_HOME"/>
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Call the target that does everything -->
+        <ant antfile="build.xml" target="cleanDistrib"/>
+
+        <!-- finally, copy the distribution files into ../buildWar/dist/qiComponents -->
+        <copy todir="${qiwbBuilder.dir}/dist/${tag.name}/qiComponents">
+          <fileset dir="dist">
+            <include name="**/*.xml"/>
+            <include name="**/*.jar"/>
+          </fileset>
+        </copy>
+    </target>
+
+</project>

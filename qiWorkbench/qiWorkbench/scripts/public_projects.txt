@@ -1,0 +1,13 @@
+AmpExt
+XmlEditor
+bhpViewer
+bhpsuIOlib
+geographics
+geoio
+gw2Dlib
+gwSeismicLib
+qiDataConverter
+qiProjectManager
+qiViewer
+qiWb
+qiwbBuilder

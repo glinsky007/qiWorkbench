@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Build file for the qiWorkbench 2D viewer -->
+
+<!-- Tasks:
+    This ant script defines project-specific variables and the targets:
+
+    sign-jar - sign the jar produced by gen-jar using the Thawte certificate.
+
+    See ${proj.dep.dir}/qiwb_base.xml for general targets such as findbugs, javadoc, pmd, zipSrc
+-->
+
+<!-- Attn: the following project element declares several xml namespaces.  These are copied from Netbeans'
+     nbproject/build-impl.xml Ant build script, and serve as a workaround for a bug which would
+     otherwise not allow a Netbeans project to be created from this build script, because it would
+     fail validation in that IDE.  These namespaces serve no other purpose here.  -->
+
+<project name="qiViewer" default="cleanDistrib" basedir="." xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:j2seproject2="http://www.netbeans.org/ns/j2se-project/2" xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+
+    <!-- External property file used in the build -->
+    <property file="./build.properties"/>
+    <property environment="env"/>
+    <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+    <property name="test.lib.dir" location="testlib"/>
+    <!--property name="testcase" value="com.bhpb.qiviewer.AllTests"/-->
+
+    <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+    <import file="${proj.dep.dir}/qicomp_base.xml"/>
+    <property name="resource.dir" location="resources"/>
+
+    <description>Builds, tests, and runs the project with Matisse support.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <!-- see ${proj.dep.dir}/qicompbase.xml and qiwb_base.xml for ant target definitions -->
+
+    <!-- Ant Targets listed in alphabetical order       -->
+    <!-- See the top of this script for a complete list -->
+
+    <target name="post-jar">
+        <copy todir="${dist.dir}">
+            <fileset dir="${qi.common.lib.dir}">
+                <include name="geoGraphicsLib.jar"/>
+                <include name="commons-lang-2.4.jar"/>
+                <include name="jxlayer.jar"/>
+                <include name="filters.jar"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="copy_resources" depends="run-anttasks">
+        <copy todir="${classes.dir}">
+            <fileset dir="${resource.dir}">
+                <include name="**/*"/>
+            </fileset>
+        </copy>
+    	<copy todir="${classes.dir}">
+            <fileset dir="${src.dir}">
+                <include name="**/*.properties"/>
+            </fileset>
+    	 </copy>
+    </target>
+
+    <target name="copy_test_resources">
+        <copy todir="${test.lib.dir}">
+            <fileset dir="${qi.common.lib.dir}">
+                <include name="gwSeismicLib.jar"/>
+                <include name="qiWorkbench.jar"/>
+                <include name="qiCompAPI.jar"/>
+                <include name="qiCompCommon.jar"/>
+                <include name="geoIOlib.jar"/>
+                <include name="geoGraphicsLib.jar"/>
+                <include name="${Jakarta.HttpClient.jar}"/>
+                <include name="${Jakarta.Codec.jar}"/>
+                <include name="${Jakarta.Logging.jar}"/>
+                <include name="${XStream.jar}"/>
+                <include name="${Activation.jar}"/>
+                <include name="${JMail.jar}"/>
+                <include name="${xom_1.1.jar}"/>
+                <include name="${XPP3.jar}"/>
+                <include name="${JHelp.jar}"/>
+                <include name="${SwingLayout.jar}"/>
+                <include name="${javaws.jar}"/>
+                <include name="${jobsvc.jar}"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <!-- End Ant target definitions -->
+</project>

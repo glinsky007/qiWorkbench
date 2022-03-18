@@ -1,0 +1,19 @@
+To deploy a tagged or dev build to houu8573 (dev)
+
+1. ssh to houu8573
+2. cd /scratch/repos.  Execute "./updateAll.sh" to check out recent tags and updates."
+
+3. cd /scratch/repos/qiWb/dev (all builds should now be done from the dev branch of the wbBuilder)
+
+4.a. To build a dev release: execute "ant"
+4.b. To build a tagged release: execute "ant -Dtag.name="dev_YYMMDD". The tag name is arbitrary but this is the convention for deployments to the dev server.
+
+5. The distribution is now available in /scratch/repos/qiwbBuilder/dev/dist/<tag.name>
+6. To remove the distribution files, execute "ant clean -Dtag.name="dev_YYMMDD". If this property is omitted, "dev" is cleaned.
+
+If you have permission to write to /opt/tomcat/webapps, you may also deploy the distribution to Tomcat.
+
+7. To deploy: execute "./deploy.sh <tag.name>".  If you have suitable permissions, tomcat will be restarted as well.
+
+(Experimental)
+8. To rebuild all tagged builds from source, including any updates merged into the tags, run "../buildAll.sh".  This script generates all distributions since 12/20/2007 and can serve as the top-level regression test for builds.

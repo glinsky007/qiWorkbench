@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoNameSpace PUBLIC "-//BHP Billiton Petroleum//DTD GEONAMESPACE 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoNameSpace-1.0.dtd"-->
+<geoNameSpace name="BhpSU_TraceHeader_NameSpace" version="1.0">
+    <fields name="TraceHeader">
+        <field genericName="LineTraceSeqNum" actualName="TH1-4"/>
+        <field genericName="VolTraceSeqNum" actualName="TH5-8"/>
+        <field genericName="OrigFieldRecordNum" actualName="TH9-12"/>
+        <field genericName="RecTraceNum" actualName="TH13-16"/>
+        <field genericName="SrcPointNum" actualName="TH17-20"/>
+        <field genericName="CDPNum" actualName="TH21-24"/>
+        <field genericName="CDPTraceNum" actualName="TH25-28"/>
+        <field genericName="TraceIDCode" actualName="TH29-30"/>
+        <field genericName="NumVertSummedTraces" actualName="TH31-32"/>
+        <field genericName="NumHorzStackedTraces" actualName="TH33-34"/>
+        <field genericName="DataUse" actualName="TH35-36"/>
+        <field genericName="SrcDistance" actualName="TH37-40"/>
+        <field genericName="ReceiverElev" actualName="TH41-44"/>
+        <field genericName="SourceElev" actualName="TH45-48"/>
+        <field genericName="SrcDepth" actualName="TH49-52"/>
+        <field genericName="RcvDatumElev" actualName="TH53-56"/>
+        <field genericName="SrcDatumElev" actualName="TH57-60"/>
+        <field genericName="SrcWaterDepth" actualName="TH61-64"/>
+        <field genericName="GrpWaterDepth" actualName="TH65-68"/>
+        <field genericName="ElevDepthScaler" actualName="TH69-70"/>
+        <field genericName="CoordScaler" actualName="TH71-72"/>
+        <field genericName="SrcCoordX" actualName="TH73-76"/>
+        <field genericName="SrcCoordY" actualName="TH77-80"/>
+        <field genericName="GrpCoordX" actualName="TH81-84"/>
+        <field genericName="GrpCoordY" actualName="TH85-88"/>
+        <field genericName="CoordUnits" actualName="TH89-90"/>
+        <field genericName="WeatheringVelocity" actualName="TH91-92"/>
+        <field genericName="SubweatheringVelocity" actualName="TH93-94"/>
+        <field genericName="SrcUpholeTime" actualName="TH95-96"/>
+        <field genericName="GrpUpholeTime" actualName="TH97-98"/>
+        <field genericName="SrcStaticCor" actualName="TH99-100"/>
+        <field genericName="GrpStaticCor" actualName="TH101-102"/>
+        <field genericName="TotalStaticApplied" actualName="TH103-104"/>
+        <field genericName="LagTimeA" actualName="TH105-106"/>
+        <field genericName="LagTimeB" actualName="TH107-108"/>
+        <field genericName="DelayAccordTime" actualName="TH109-110"/>
+        <field genericName="StartMuteTime" actualName="TH111-112"/>
+        <field genericName="EndMuteTime" actualName="TH113-114"/>
+        <field genericName="NumTraceSamples" actualName="TH115-116"/>
+        <field genericName="SampleInterval" actualName="TH117-118"/>
+        <field genericName="GainType" actualName="TH119-120"/>
+        <field genericName="InstGainConst" actualName="TH121-122"/>
+        <field genericName="InstInitGain" actualName="TH123-124"/>
+        <field genericName="IsCorrelated" actualName="TH125-126"/>
+        <field genericName="StartSweepFreq" actualName="TH127-128"/>
+        <field genericName="EndSweepFreq" actualName="TH129-130"/>
+        <field genericName="SweepLength" actualName="TH131-132"/>
+        <field genericName="SweepType" actualName="TH133-134"/>
+        <field genericName="StartTraceTaperLen" actualName="TH135-136"/>
+        <field genericName="EndTraceTaperLen" actualName="TH137-138"/>
+        <field genericName="TaperType" actualName="TH139-140"/>
+        <field genericName="AliasFilterFreq" actualName="TH141-142"/>
+        <field genericName="AliasFilterSlope" actualName="TH143-144"/>
+        <field genericName="NotchFilterFreq" actualName="TH145-146"/>
+        <field genericName="NotchFilterSlope" actualName="TH147-148"/>
+        <field genericName="LowCutFreq" actualName="TH149-150"/>
+        <field genericName="HighCutFreq" actualName="TH151-152"/>
+        <field genericName="LowCutSlope" actualName="TH153-154"/>
+        <field genericName="HighCutSlope" actualName="TH155-156"/>
+        <field genericName="YearOfData" actualName="TH157-158"/>
+        <field genericName="DayOfYear" actualName="TH159-160"/>
+        <field genericName="HourOfDay" actualName="TH161-162"/>
+        <field genericName="MinuteOfHour" actualName="TH163-164"/>
+        <field genericName="SecondOfMinute" actualName="TH165-166"/>
+        <field genericName="TimeBasisCode" actualName="TH167-168"/>
+        <field genericName="TraceWtFactor" actualName="TH169-170"/>
+        <field genericName="GrpNumOfRollSwitch" actualName="TH171-172"/>
+        <field genericName="GrpNumOfFirstTrace" actualName="TH173-174"/>
+        <field genericName="GrpNumOfLastTrace" actualName="TH175-176"/>
+        <field genericName="GapSize" actualName="TH177-178"/>
+        <field genericName="TaperOvertravel" actualName="TH179-180"/>
+        <field genericName="TraceHeaderOptInfo" actualName="TH81-240"/>
+    </fields>
+    
+    <fields name="TraceData">
+        <field genericName="TraceSample" actualName="TS[]"/> 
+    </fields>
+</geoNameSpace>

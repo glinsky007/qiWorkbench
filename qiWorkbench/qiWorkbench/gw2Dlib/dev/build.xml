@@ -1,0 +1,71 @@
+<project name="gw2d" default="cleanDistrib" basedir=".">
+
+  <!-- set global properties for this build -->
+  <property name="src" location="src"/>
+  <property name="build" location="build"/>
+  <property name="dist"  location="dist"/>
+  <property name="bin"  location="bin"/>
+  <property name="javadoc"  location="dist/api"/>
+
+  <property name="qi.build.ver"      value="dev"/>
+  <!-- Set up the 'env' prefix for environment variables -->
+  <property environment="env"/>
+  <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+  <property name="Display-Name" value="gw2Dlib"/>
+
+  <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+  <import file="${proj.dep.dir}/qiwb_base.xml"/>
+
+  <target name="init">
+    <!-- Create the time stamp -->
+    <tstamp>
+      <format property="TODAY_UK" pattern="d-MMMM-yyyy" locale="en" />
+    </tstamp>
+
+    <!-- Create the build directory structure used by compile -->
+    <mkdir dir="${build}"/>
+
+  </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="copy_resources">
+  </target>
+
+  <target name="clean"
+        description="clean up" >
+    <!-- Delete the ${build} and ${dist} directory trees -->
+    <delete dir="${build}"/>
+    <delete dir="${dist}"/>
+    <delete file="${qi.common.lib.dir}/gw2Dlib.jar" />
+  </target>
+
+  <target name="compileApp" depends="init"
+        description="compile the source " >
+    <!-- Compile the java code from ${src} into ${build} -->
+    <javac srcdir="${src}" destdir="${build}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true"/>
+  </target>
+
+  <target name="cleanDistrib" depends="clean, loadDefaultProperties, setClassPaths, compileApp"
+        description="generate the distribution" >
+    <!-- Create the distribution directory -->
+    <echo>Invoking default goal dist, tag.name and qi.common.lib.dir are ${tag.name} and ${qi.common.lib.dir} respectively.</echo>
+    <mkdir dir="${dist}"/>
+    <jar jarfile="${dist}/gw2Dlib.jar" basedir="${build}"/>
+    <echo>Deploying gw2Dlib.jar to ${qi.common.lib.dir}</echo>
+    <copy file="${dist}/gw2Dlib.jar" todir="${qi.common.lib.dir}"/>
+  </target>
+
+  <target name="lib">
+    <!-- Create the distribution directory -->
+    <mkdir dir="${dist}"/>
+    <jar jarfile="${dist}/gw2d.jar" basedir="${bin}"/>
+  </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="post-jar">
+  </target>
+
+  <!-- Dummy test goal for cruisecontrol compatibility -->
+  <target name="test" />
+
+</project>

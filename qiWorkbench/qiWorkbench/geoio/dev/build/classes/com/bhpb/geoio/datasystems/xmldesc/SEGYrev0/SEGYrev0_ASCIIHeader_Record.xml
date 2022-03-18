@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoDataRecord PUBLIC "-//BHP Billiton Petroleum//DTD GEODATARECORD 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoDataRecord-1.0.dtd"-->
+<geoDataRecord version="1.0">
+    <dataRecord name="SEGYrev0_ASCIIHeader" instances ="1">
+        <!-- Reference to defining data format -->
+        <dataFormatDef>SEGYrev0_Format.xml</dataFormatDef>
+        
+        <description>
+            Description of data from a line of shotpoints.
+        </description>
+
+        <data>
+            <description>
+                Data from a line of shotpoints.
+            </description>
+            
+            <type>string[]</type>
+            <!-- number of strings -->
+            <capacity>40</capacity>
+            <offset>0</offset>
+            
+            <fields>
+                <field actualName="SP1-40">
+                    <description>Description of the data from a line of shotpoints.</description>
+                    <recommend>yes</recommend>
+                    <genericType>string[]</genericType>
+                    <implType>java.lang.Array</implType>
+                    <capacity>40</capacity>
+                    <offset>0</offset>
+                    <length>80</length>
+                </field>
+            </fields>
+        </data>
+    </dataRecord>
+</geoDataRecord>

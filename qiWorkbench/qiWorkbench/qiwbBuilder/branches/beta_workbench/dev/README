@@ -1,0 +1,27 @@
+This ant script traverses the tree of qiWorkbench project dependencies, using SVN to update each project and Ant to build each one in turn.
+
+It terminates if any of the projects' build_thawte.xml scripts cannot execute their default goals successfully.
+
+Configuration instructions:
+1. check out the qiWb project and all qiComponent projects into '../..' relative to this README file.
+   This means the the ant script for the project qiWb, for example, would be located at ../../qiWb/dev.
+2. set the qiwbBuilder.dirName property of the build.xml file to the name of the directory which contains this README file.
+   If you have simply checked out all projects including their dev branches into the same directory, such as /scratch/repos, you can leave this variable alone. (It is set to qiwbBuilder/dev, and each sub-project looks for the directory containing this file at qiwbBuilder.dir = ../../${qiwbBuilder.dirName}.
+
+Building
+1. To build the war and all qiComponent jars, simply run 'ant' in this directory. Note that the following svn projects must exist:
+
+../../AmpExt/dev
+../../Delivery/dev
+../../DeliveryLite/dev
+../../WaveletDecomp/dev
+../../geographics/dev
+../../geoio/dev
+../../lmServices/dev
+../../qiWb/dev
+../../xmlEditor/dev
+
+  If the build is succesful, the files qiWorkbench.war and qiWbconfig.xml will be placed in the 'dist' subdirectory of this directory.
+  The 'dist/qiComponents' subdirectory will contain each qiComponent jar and update descriptor, alone with any dependent jars.
+
+2. To build a particular component, run 'ant <componentName>'.  For example, 'ant qiDataConverter' builds only the qiDataConverter project and copies the jar and update descriptor xml to dist/qiComponents/.

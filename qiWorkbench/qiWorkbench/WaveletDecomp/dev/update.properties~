@@ -1,0 +1,13 @@
+<<<<<<< .mine
+#Wed Oct 24 22:51:57 CDT 2007
+build.number=20071024-2251
+>>>>>>>=.r64
+component.name=waveletDecomp.jar
+=======
+#Mon Oct 22 10:46:04 CDT 2007
+build.number=20071022-1046
+>>>>>>> .r73
+needs.restart=true
+jre.required=1.5.0
+=\=\=\=\=\=\=
+<<<<<<<=.mine

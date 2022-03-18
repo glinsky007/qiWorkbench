@@ -1,0 +1,293 @@
+<!-- Build file for the lmJNIBridge.jar and associated Native Landmark libraries -->
+
+<!-- Tasks:
+    buildJNIBridge - build the lmJNIBridge.jar and place it in the dist directory
+    buildlibs - build the Native libraries for the current platform using 'make'
+-->
+
+<project name="LandmarkServices" default="cleanDistrib" basedir=".">
+    <description>
+        Landmark Services main build file
+    </description>
+    
+    <!-- External property file used in the build -->
+    <property file="./build.properties"/>
+    <property environment="env"/>
+    <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+    <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+    <import file="${proj.dep.dir}/qiwb_base.xml"/>
+  
+    <condition property="is.windows">
+        <os family="windows"/>
+    </condition>
+    <condition property="is.unix">
+         <os family="unix"/>
+    </condition>
+    
+    <property name="ant-contrib.jar" location="lib/ant-contrib.jar"/>
+	<property name="lmJNIBridge.jar" value="lmJNIBridge.jar"/>	
+    <taskdef resource="net/sf/antcontrib/antcontrib.properties" classpath="${ant-contrib.jar}"/>
+  
+    <!-- Path settings -->
+    <property name="doc.path" value="./javadoc"/>
+    <property name="doc.src" value="./src"/>
+    
+    <!-- Project settings -->
+    <property name="project.title" value="Landmark agent"/>
+    <property name="project.distname" value="LandmarkServices"/>
+    <property name="project.version" value="1.0"/>
+    <property name="jarfile.name" value="${project.distname}-${project.version}"/>
+    <property name="help.path"  value="com/bhpb/help"/>
+    <property name="jar.cache"  value=".qiworkbench/qicomponents"/>
+    <property name="qilib"  value=".qiworkbench/qiLib"/>
+    <property name="qi.build.ver"      value="dev"/>
+  
+    <!--  Directories  -->
+    <property name="src.dir"    location="src"/>
+    <property name="lib.dir"    location="lib"/>
+    <property name="qiw.dir"    location="../../qiWorkbench1.0/dev"/>
+    <property name="qiw.lib.dir"    location="${qiw.dir}/web/lib"/>
+    <property name="app.pkg" value="com/bhpb/services/landmark"/>
+
+    <!-- Ant output -->
+    <property name="build.dir"   location="build"/>
+    <property name="classes.dir" location="build/classes"/>
+    <property name="dist.dir"    location="dist"/>
+    <property name="doc.dir"     location="doc"/>
+	
+  <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+  <import file="${proj.dep.dir}/qiwb_base.xml"/>
+
+  <!-- Build project, unit test, create distribution and distribute jars -->
+  <target name="buildJNIBridge" depends="loadDefaultProperties,setClassPaths,project,gen-dist,distribute"/>
+  
+  <!-- Build entire project plus generate API -->
+  <target name="project" depends="cleanBuild,compileApp,genapi"/>
+  
+  <!-- Check if environment variables set up -->
+    <target name="checkEnvir">
+        <!-- <fail unless="env.CATALINA_HOME">CATALINA_HOME must be set</fail> -->
+  </target>
+    
+    <!-- Remove dist, build, classes for a clean build -->
+    <target name="cleanBuild"
+      description="Prepare for clean build">
+      <delete dir="${classes.dir}"/>
+      <delete dir="${build.dir}"/>
+      <delete dir="${dist.dir}"/>
+      <delete file="${lib.dir}/${jarfile.name}.jar"/>
+    </target>
+    
+    <!-- Clean build and distribute -->
+    <target name="cleanDistrib" depends="buildJNIBridge"/>
+
+    <target name="cleanDistrib1" depends="cleanBuild,prepare,compileApp,gen-dist,distribute"/>
+    
+    <!-- Distribute the jar file to qiWorkbench for deployment -->
+    <!-- TEMPORARY: copying jar to user's jar cache. Remove when treated as core -->
+    <target name="distribute">
+        <if>
+            <os family="windows"/>
+            <then>
+            	<echo>Distributing ${dist.dir}/${lmJNIBridge.jar} to ${env.USERPROFILE}/${jar.cache}</echo>
+                <copy file="${dist.dir}/${lmJNIBridge.jar}" todir="${env.USERPROFILE}/${jar.cache}"/> 
+            </then>
+        </if>
+        <if>
+            <os family="unix"/>
+            <then>
+               	<echo>Distributing ${dist.dir}/${lmJNIBridge.jar} to ${env.HOME}/${jar.cache}</echo>            	
+                <copy file="${dist.dir}/${lmJNIBridge.jar}" todir="${env.HOME}/${jar.cache}"/> 
+            </then>
+        </if>
+
+        <echo>Distributing ${dist.dir}/${lmJNIBridge.jar} to ${qi.common.lib.dir}</echo>
+        <copy file="${dist.dir}/${lmJNIBridge.jar}" todir="${qi.common.lib.dir}"/> 
+    </target>
+  
+    <!-- Check timestamp on files -->
+    <target name="prepare" depends="">
+        <mkdir dir="${classes.dir}"/>
+        <!-- Create the build directory structure used by compile and dist -->
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${dist.dir}"/>        
+        <!-- Create the time stamp -->
+        <tstamp>
+            <format property="timestamp" pattern="yyyy-MM-dd_hh-mm"/>
+        </tstamp>
+    </target>
+
+
+
+  <target name="resources" depends="prepare" description="Copies runtime resources">
+    <copy todir="${classes.dir}" includeEmptyDirs="no">
+      <fileset dir="${src.dir}">
+      <patternset>
+        <include name="${help.path}/**"/>
+        <include name="**/*.gif"/>
+      </patternset>
+      </fileset>
+    </copy>
+  </target>
+  
+    <!-- Compile plugin code only -->
+    <target name="compileApp" depends="checkEnvir,prepare,resources">
+        <!-- <depend srcdir="${app.path}" destdir="${classes.dir}" cache="dependencies" closure="true"/> -->
+        <javac srcdir="${src.dir}" source="${jvm.source}" target="${jvm.target}" destdir="${classes.dir}" debug="on" deprecation="on" listfiles="true">
+            <classpath refid="compile.classpath"/>
+        </javac>
+    </target>
+  
+    <!-- Create binary distribution -->
+    <target name="gen-dist" depends="gen-jar,sign-jar"
+        description="Create binary distribution">
+    </target>
+
+	<!-- Distribute the jar file to qiWorkbench for deployment -->
+    <target name="distToqiWb">
+        <echo>Distributing ${dist.dir}/${lmJNIBridge.jar}</echo>
+        <copy file="${dist.dir}/${lmJNIBridge.jar}" todir="${qiw.lib.dir}"/>
+    </target>
+  <!-- Generate plugin's jar files -->
+  <target name="gen-jar" depends="compileApp,lmJNIBridge.jar" description="Create plugin jar files for distribution">
+  <!--
+    <jar destfile="${dist.dir}/${jarfile.name}.jar" whenempty="create" manifest="src/META-INF/MANIFEST.MF">
+      <fileset dir="${classes.dir}">
+      </fileset>
+    </jar>
+    -->
+  </target>
+  
+    <!-- Create a local keystore for generating a self-signed certificate.
+         Only run this task once. -->
+    <target name="create-self-signing-key">
+        <genkey
+            alias="openseismic"
+            keystore="${keystore_path}"
+            storepass="${keystore_password}">
+            <dname>
+                <param name='CN' value="BHP"/>
+                <param name="OU" value="Global Exploration Technology"/>
+                <param name="O" value="BHP Billiton Petroleum Inc."/>
+                <param name="C" value="US"/>
+            </dname>
+        </genkey>
+    </target>
+    
+    <!-- Sign the generated JAR file with a Thawte certificate -->
+    <target name="sign-jar">
+    <!--
+        <signjar jar="${dist.dir}/${jarfile.name}.jar"
+            alias="${keyentry_name}"
+            keystore="${keystore_path}"
+            storepass="${keystore_password}"
+        />
+-->
+    	<signjar jar="${dist.dir}/${lmJNIBridge.jar}"
+    		alias="${keyentry_name}"
+    	    keystore="${env.QIDEP_DIR}/${keystore.name}"
+    	    storepass="${keystore_password}"
+    	/>    	
+    </target>
+  
+    <!-- Build Javadocs for the plugin -->
+    <target name="genapi"
+     description="Generate application JavaDocs">
+        <delete dir="${doc.path}"/>
+        <mkdir dir="${doc.path}"/>
+        <javadoc sourcepath="${doc.src}"
+            destdir="${doc.path}"
+            classpath="${lib.dir}/hall.jar"
+            packagenames="*"
+            author="true"
+            private="true"
+            use="true"
+            version="true"
+            header="&lt;b&gt;qiWorkbench Wavelet Decomposition Plugin ${project.version}&lt;/b&gt;"
+            windowtitle="${project.title} API Specification"
+            doctitle="qiWorkbench&lt;sup&gt;&lt;font size=-2&gt;TM&lt;/font&gt;&lt;/sup&gt; API Specification (Version ${project.version})"
+            bottom="&lt;font size=-1&gt;qiWorkbench is a trademark of BHP Billiton in the US and other countries.&lt;br&gt;Copyright &#169; 2005-2006. All Rights Reserved.&lt;p&gt;Created by BHP Billiton Petroleum.&lt;br&gt;Copyright &#169; 2004-2006. All Rights Reserved.&lt;/font&gt;">
+            <classpath refid="compile.classpath"/>
+        </javadoc>
+    </target>
+    
+  <target name="run" depends="compileApp" description="Executes program from classes">
+    <java fork="yes" classname="com.bhpb.WaveletDecomposition.WaveletDecompGUI">
+      <classpath>
+        <pathelement location="${classes.dir}" />
+        <pathelement location="${lib.dir}/jhall.jar" />
+      </classpath>
+      <jvmarg value="-Dverbose=${verbose}" />
+      <jvmarg value="-Dfilesystem=${filesystem}" />
+      <jvmarg value="-Dproject=${project}" />
+      <jvmarg value="-Dinput=${input}" />
+      <jvmarg value="-Dtop_pick=${top_pick}" />
+      <jvmarg value="-Dbottom_pick=${bottom_pick}" />
+    </java>
+  </target>
+  
+    <!-- ZIP SOURCE AND JAVADOCS -->
+    <target name="zipSrc"> 
+      <zip destfile="${dist.dir}/${jarfile.name}_src.zip">
+        <zipfileset dir=".">
+          <include name="build.properties"/>
+          <include name="build.xml"/>
+        </zipfileset>
+        
+        <zipfileset dir="${src.dir}" prefix="src">
+          <include name="**/*.java"/>
+          <include name="**/*.properties"/>
+          <include name="**/*.c*"/>
+          <include name="**/*.h*"/>
+          <include name="**/*.Makefile*"/>
+          <include name="**/*.Rules/*"/>
+        </zipfileset>
+        
+<!--        <zipfileset dir="lib" prefix="lib"/> -->
+      </zip>
+    </target>
+    
+    <target name="zipDocs" depends="genapi">
+      <zip destfile="${dist.dir}/${jarfile.name}_docs.zip">
+        <zipfileset dir="doc" prefix="doc"/>
+      </zip>
+    </target>
+
+	<!-- Create client-side jni bridge classes jar files -->
+    <target name="lmJNIBridge.jar" description="Generate client-side JNI bridge JAR file">
+        <jar destfile="${dist.dir}/${lmJNIBridge.jar}" whenempty="create" index="true">
+          <fileset dir="${classes.dir}">
+            <include name="**/${app.pkg}/**/*.class"/>
+            </fileset>
+        </jar>
+    </target>
+    <target name="buildlibs">
+        <if>
+            <os family="windows"/>
+            <then>
+        <echo>WaveletDecomp for windows is not currently supported.</echo>
+            </then>
+        </if>
+        <if>
+            <os family="unix"/>
+            <then>
+             <exec executable="sh">
+               <arg value="-c"/>
+               <arg value="cd ${basedir}/src/landmark; make -f Makefile.dev remake ${dist.dir}"/>
+            </exec>
+            </then>
+        </if>
+
+    </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="post-jar">
+        <echo>Distributing ${dist.dir}/${lmJNIBridge.jar} to ${qi.common.lib.dir}</echo>
+        <copy file="${dist.dir}/${lmJNIBridge.jar}" todir="${qi.common.lib.dir}"/>
+  </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="copy_resources">
+  </target>
+
+</project>

@@ -1,0 +1,14 @@
+<!-- Delegating build script, used by buildWar's build.xml to build the qiWorkbench.
+     Note that the basedir is set to the checked out project -->
+
+<project name="build-gwSeismicLib"
+        default="build"
+        basedir="../../../gwSeismicLib/dev">
+
+    <import file="svn_ant_config.xml"/>
+
+    <target name="zipSrc">
+        <ant antfile="build.xml" target="zipSrc"/>
+    </target>
+
+</project>

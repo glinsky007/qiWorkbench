@@ -1,0 +1,16 @@
+xmlEditor - an editor for creating and editing XML files based on a XML Schema.
+
+Copyright (C) 2006-2009 BHP Billiton Petroleum
+
+xmlEditor comes with ABSOLUTELY NO WARRANTY.
+
+This program is free software, and you are welcome to redistribute it under
+certain conditions. The xmlEditor is licensed under the GNU General Public
+License Version 2 available at http://www.gnu.org/licenses/gpl.txt.
+Please refer to the headers of each source code file for more information.
+
+The GPLv2 License is included in the same directory as this file, namely,
+GPLv2License.txt.
+
+To contact BHP Billiton about this software you can e-mail
+info@qiworkbench.org or visit http://qiworkbench.org to learn more.

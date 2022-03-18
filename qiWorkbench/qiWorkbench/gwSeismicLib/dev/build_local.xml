@@ -1,0 +1,96 @@
+<project name="gwSeismicLib" default="dist" basedir=".">
+
+    <!--  External property files used in the build -->
+    <property file="./build.properties"/>
+
+    <!-- NOTE: compiles fine under JDK 1.5 -->
+    <!-- set global properties for this build -->
+    <property name="src" location="${basedir}/src"/>
+    <property name="build" location="${basedir}/build"/>
+    <property name="dist"  location="${basedir}/dist"/>
+    <property name="javadoc"  location="${basedir}/dist/api"/>
+    <property name="lib.dir"  location="lib"/>
+    
+    <property name="project.distname" value="gwSeismicLib"/>
+    <property name="jarfile.name" value="${project.distname}"/>
+
+    <!-- Directories -->
+    <property name="qiwb.lib.dir" location="${qiwb.project}/web/WEB-INF/lib" />
+    
+    <!--  Classpath  -->
+    <path id="compile.classpath">
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+    <target name="init">
+        <!-- Create the time stamp -->
+        <tstamp/>
+        <!-- Create the build directory structure used by compile -->
+        <mkdir dir="${build}"/>
+        <tstamp>
+            <format property="TODAY_UK" pattern="d-MMMM-yyyy" locale="en" />
+        </tstamp>
+    </target>
+
+    <target name="compile" depends="init"
+            description="compile the source " >
+        <!-- Compile the java code from ${src} into ${build} -->
+        <javac debug="true" srcdir="${src}" destdir="${build}">
+            <classpath refid="compile.classpath"/>
+        </javac>
+    </target>
+
+    <target name="dist" depends="clean, compile"
+            description="generate the distribution" >
+        <!-- Create the distribution directory -->
+        <mkdir dir="${dist}"/>
+        <jar jarfile="${dist}/${jarfile.name}.jar" basedir="${build}"/>
+
+	<echo>Distributing ${dist}/${jarfile.name}.jar to ${qiwb.lib.dir}</echo>
+	<copy file="${dist}/${jarfile.name}.jar" todir="${qiwb.lib.dir}" />
+    </target>
+
+    <target name="javadoc" depends="compile" description="Generate API" >
+        <javadoc destdir="${javadoc}" packagenames="*" source="1.5">
+        <fileset dir="${src}" defaultexcludes="yes" />
+        </javadoc>
+    </target>
+
+    <target name="clean"
+            description="clean up" >
+        <!-- Delete the ${build} and ${dist} directory trees -->
+        <delete dir="${build}"/>
+        <delete dir="${dist}"/>
+        <delete file="${lib.dir}/${jarfile.name}.jar"/>
+        <delete file="${qi.common.lib.dir}/gwSeismicLib.jar"/>
+    </target>
+    
+    <target name="zipSrc"> 
+      <zip destfile="${dist}/${jarfile.name}_src.zip">
+        <zipfileset dir="." prefix="dev">
+          <include name="build.properties"/>
+          <include name="build.xml"/>
+          <include name="build_local.xml"/>
+          <include name="README_LICENSE"/>
+          <include name="**/*.txt"/>
+        </zipfileset>
+        
+        <zipfileset dir="${src}" prefix="dev/src">
+          <include name="**/*.java"/>
+          <include name="**/*.properties"/>
+          <include name="**/*.MF"/>
+          <include name="**/*.gif"/>
+          <include name="**/*.jpg"/>
+          <include name="**/*.htm"/>
+          <include name="**/*.jhm"/>
+          <include name="**/*.xwd"/>
+          <include name="**/*.txt"/>
+        </zipfileset>
+        
+        <zipfileset dir="lib" prefix="dev/lib"/>
+      </zip>
+    </target>
+</project>
+

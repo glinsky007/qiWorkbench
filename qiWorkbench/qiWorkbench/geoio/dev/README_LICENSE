@@ -1,0 +1,12 @@
+geoIO - Read and write geophysical data (seismic, horizon, well log) in various formats.
+
+Copyright (C) 2008-2009 BHP Billiton Petroleum
+Geophysical IO (geoIO) library comes with ABSOLUTELY NO WARRANTY.
+
+This library is free software, and you are welcome to redistribute it under
+certain conditions. The geoIO library is licensed under the GNU General Public
+License Version 2 available at http://www.gnu.org/licenses/gpl.txt.
+Please refer to the headers of each source code file for more information.
+
+To contact BHP Billiton about this software you can e-mail
+info@qiworkbench.org or visit http://qiworkbench.org to learn more.

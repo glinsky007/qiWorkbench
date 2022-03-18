@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Build file for the qiWorkbench v1.4 -->
+
+<!--  Tasks:
+    This ant script defines project-specific variables and the targets:
+
+    See ${proj.dep.dir}/qiwb_base.xml for general targets such as findbugs, javadoc, pmd, zipSrc
+-->
+
+<!-- Attn: the following project element declares several xml namespaces.  These are copied from Netbeans'
+     nbproject/build-impl.xml Ant build script, and serve as a workaround for a bug which would
+     otherwise not allow a Netbeans project to be created from this build script, because it would
+     fail validation in that IDE.  These namespaces serve no other purpose here.  -->
+
+<project name="qiwb14" default="cleanBuild" basedir="." xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:j2seproject2="http://www.netbeans.org/ns/j2se-project/2" xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+
+    <!-- External property file used in the build -->
+    <property file="./build.properties"/>
+    <property environment="env"/>
+    <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+
+    <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+    <!-- Path settings -->
+    <property name="doc.path" value="./doc/api"/>
+    <property name="doc.test.path" value="./doc/testapi"/>
+    <property name="doc.src" value="./src"/>
+    <property name="doc.test.src" value="./test"/>
+    <property name="app.path" value="./src/com/bhpb/qiworkbench"/>
+    <property name="app.pkg" value="com/bhpb/qiworkbench"/>
+    <property name="help.pkg" value="com/bhpb/qiwbHelp"/>
+    <property name="mail.pkg" value="com/bhpb/mail"/>
+    <property name="model.pkg" value="com/bhpb/model"/>
+    <property name="dist.pkg" value="com/bhpb/distribution"/>
+    <property name="test.src" value="./test"/>
+    <property name="anttasks.path" value="./anttasks"/>
+
+    <property name="src.dir"    location="src"/>
+    <property name="test.dir"   location="test"/>
+    <property name="webinf.dir" location="web/WEB-INF"/>
+    <property name="web.dir"    location="web"/>
+    <property name="server.lib.dir"    location="web/WEB-INF/lib"/>
+    <property name="client.lib.dir"  location="web/lib"/>
+    <property name="test.lib.dir"    location="testlib"/>
+    <property name="compapi.dir"     location="${src.dir}/com/bhpb/qiworkbench/compAPI"/>
+    <property name="help.path"  value="com/bhpb/qiwbHelp"/>
+    <!-- tomcat.lib.dir is now set relative to $CATALINA_HOME, not from appserver.properties -->
+    <fail unless="env.CATALINA_HOME">
+        The CATALINA_HOME environment variable must be set in order to build.
+    </fail>
+
+    <property name="tomcat.deploy.dir" value="${env.CATALINA_HOME}/webapps"/>
+    <!-- JE FIELD changed lib dir for tomcat -->
+    <!--     <property name="tomcat.lib.dir" value="${env.CATALINA_HOME}/common/lib"/> -->
+    <property name="tomcat.lib.dir" value="${env.CATALINA_HOME}/lib"/>
+    <!--     <property name="servlet.jar" value="${tomcat.lib.dir}/servlet-api.jar"/> -->
+    <!-- JE FIELD changed default servlet jar file name -->
+    <property name="servlet.jar" value="${tomcat.lib.dir}/tomcat-servlet-4.0-api.jar"/>
+
+    <available file="${servlet.jar}" property="isServletJarAvailable"/>
+    <echo>tomcat.lib.dir is ${tomcat.lib.dir}</echo>
+    <fail unless="isServletJarAvailable">Cannot find file ${servlet.jar} - please ensure that the tomcat.lib.dir is set appropriately for your version of Apache Tomcat in this build.xml file.</fail>
+
+    <!-- Ant output -->
+    <property name="build.dir"   location="build"/>
+    <property name="dist.dir"    location="dist"/>
+    <property name="doc.dir"     location="doc"/>
+    <property name="classes.dir" location="build/classes"/>
+    <!-- client side File Chooser, JOB, ASCII IO services JAR files (libraries) -->
+
+    <!--    server side side JOB, ASCII IO services JAR files (libraries) -->
+    <property name="serverJobAsciiIO.jar" value="server_job_asciiIO.jar"/>
+
+    <!-- Project settings -->
+    <property name="project.title" value="qiWorkench"/>
+    <property name="project.distname" value="qiWorkbench"/>
+    <property name="server.distname" value="qiWorkbenchServer"/>
+    <property name="common.jarname" value="qiwbCompCommon"/>
+    <property file="./src/version.properties" prefix="old"/>
+    <property name="old.jarfile.name" value="${project.distname}-${old.project.version}"/>
+    <property name="compapi.distname" value="qiwbCompAPI"/>
+    
+  <!-- override default -->
+  <property name="svn.offline" value="true" />
+  <!-- override default -->
+  <property name="keystore.name" value="local_qi.keystore" />
+
+    <!-- general ant tasks -->
+    <!-- see ${proj.dep.dir}/qicompbase.xml and qiwb_base.xml for ant target definitions -->
+    <!--import file="${basedir}/qidep_dir/qiwb_base.xml"/-->
+    <import file="qidep_dir/qiwb_base.xml"/>
+
+    <target name="setClassPaths" depends="setDirectories">
+    <!--  Classpath  -->
+    <path id="compile.classpath">
+        <pathelement path ="${classes.dir}"/>
+        <fileset dir="${server.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="${tomcat.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="${qi.common.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+    <path id="test.classpath">
+        <pathelement path="${web.dir}"/>
+        <pathelement path="${ANT_HOME}/lib"/>
+        <pathelement path="${classes.dir}"/>
+        <!-- include struts-config.xml -->
+        <pathelement path="${webinf.dir}"/>
+        <fileset dir="${server.lib.dir}">
+            <include name="**/*.jar"/>
+            <include name="**/*.zip"/>
+        </fileset>
+        <fileset dir="${test.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="${qi.common.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+    </target>
+
+    <!-- Ant Targets listed in alphabetical order       -->
+    <!-- See the top of this script for a complete list -->
+
+    <target name="all_ci_tasks" description="Perform all tasks related to continuous integration builds, testing and reporting" depends="clean,compileApp,compileTests,javadoc,setup_coverage,instrument,pmd,test,gen-client-jar,gen-server-jar,post-jar,findbugs_all">
+    </target>
+
+    <target name="cleanDeploy" depends="cleanBuild,deploy" />
+
+    <!-- Clean build and deploy -->
+    <!-- gen-compAPI and gen-common are necessary here because otherwise a cleanBuild 
+         would destroy the jar files created by invoking those tasks separately in order to build other
+         qiWorkbench projects -->
+    <target name="cleanBuild" depends="loadDefaultProperties,setDirectories,setClassPaths,clean,gen-compAPI-jar,gen-common-jar,compileApp,dist"/>
+
+    <!-- Do-nothing targets that overrides cleanDistrib in qiwb_base.xml -->
+    <target name="cleanDistrib">
+      <echo>This target does nothing for the qiWb project.  It should not be called.</echo>
+    </target>
+
+    <!-- Compile anttasks -->
+    <target name="compile-anttasks">
+        <javac srcdir="${anttasks.path}" source="${jvm.source}" target="${jvm.target}" destdir="${classes.dir}" debug="on" deprecation="on" listfiles="true"/>
+    </target>
+
+    <target name="copy_resources" depends="run-anttasks" description="Copies runtime resources">
+        <copy todir="${server.lib.dir}" includeEmptyDirs="no">
+          <fileset dir="${qi.common.lib.dir}">
+          <patternset>
+            <include name="gwSeismicLib.jar"/>
+            <include name="geoIOlib.jar"/>
+            <include name="bhpsuIOlib.jar"/>
+          </patternset>
+          </fileset>
+          <fileset dir="${qi.thirdparty.lib.dir}">
+            <patternset>
+              <include name="xercesImpl.jar"/>
+            </patternset>
+          </fileset>
+        </copy>
+        
+        <copy todir="${client.lib.dir}" includeEmptyDirs="no">
+          <fileset dir="${qi.common.lib.dir}">
+            <patternset>
+              <include name="geoIOlib.jar"/>
+              <include name="bhpsuIOlib.jar"/>
+            </patternset>
+          </fileset>
+          <fileset dir="${qi.thirdparty.lib.dir}">
+            <patternset>
+              <include name="xercesImpl.jar"/>
+            </patternset>
+          </fileset>
+        </copy>
+
+        <copy todir="${classes.dir}" includeEmptyDirs="no">
+            <fileset dir="${src.dir}">
+            <patternset>
+                <include name="${help.path}/**"/>
+                <include name="**/*.conf"/>
+                <include name="**/*.properties"/>
+                <include name="**/*.xml"/>
+                <include name="**/*.gif"/>
+                <include name="**/*.dtd"/>
+                <include name="**/*.xsl"/>
+                <include name="**/*.form"/>
+                <include name="**/*.ccf"/>
+            </patternset>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="deploy" depends="compileApp,dist">
+        <echo>Deploying ${dist.dir}/${project.distname}.war to ${tomcat.deploy.dir}</echo>
+        <copy file="${dist.dir}/${project.distname}.war" todir="${tomcat.deploy.dir}"/>
+    </target>
+
+    <!-- Create binary distribution -->
+    <target name="dist" depends="gen-server-job-asciiIO-jar,gen-server-jar,gen-compAPI-jar,gen-client-jar,sign-jar"
+        description="Create binary distribution">
+
+      <war
+        basedir="${web.dir}"
+        warfile="${dist.dir}/${project.distname}.war"
+        webxml="${webinf.dir}/web.xml">
+        <exclude name="${dist.dir}/${project.distname}.war"/>
+        <exclude name="**/src/"/>
+        <exclude name="**/build.xml"/>
+        <exclude name="**/tests/"/>
+        <exclude name="**/build/"/>
+        <exclude name="**/.*"/>
+        <exclude name="**/.*.*"/>
+       </war>
+
+      <!-- finally, copy the build xml files into the QIDEP_DIR in case they were modified in the qiWb project-->
+      <echo>Copying qidep_dir/qiwb_base.xml to ${env.QIDEP_DIR}</echo>
+      <copy file="qidep_dir/qiwb_base.xml" todir="${env.QIDEP_DIR}"/>
+      <echo>Copying qidep_dir/qicomp_base.xml to ${env.QIDEP_DIR}</echo>
+      <copy file="qidep_dir/qicomp_base.xml" todir="${env.QIDEP_DIR}"/>
+    </target>
+
+    <!-- These findbugs targets must override those defined in qiwb_Base.xml because 
+         the jars to be analyzed are not in the 'dist' directory, but rather in the client.lib.dir
+         and server.lib.dir, from whence they are packaged into the war which is distributed
+         to the dist directory. -->
+    <target name="findbugs_xml" depends="newJarFileName">
+        <taskdef name="findbugs" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" classpathref="findbugs.classpath"/>
+        <!-- qietErrors=true supresses warnings about missing classes linked to from qiwbCompAPI.jar -->
+        <findbugs home="${env.FINDBUGS_HOME}"
+              output="xml"
+              outputFile="reports/findbugs.xml"
+              quietErrors="true" >
+            <sourcePath path="${src.dir}" />
+            <class location="${client.lib.dir}/${new.jarfile.name}.jar" />
+            <class location="${server.lib.dir}/${server.distname}.jar" />
+        </findbugs>
+    </target>
+
+    <target name="findbugs_html" depends="newJarFileName">
+        <taskdef name="findbugs" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" classpathref="findbugs.classpath"/>
+        <!-- qietErrors=true supresses warnings about missing classes linked to from qiwbCompAPI.jar -->
+        <findbugs home="${env.FINDBUGS_HOME}"
+              output="html"
+              outputFile="reports/findbugs.html"
+              quietErrors="true" >
+            <sourcePath path="${src.dir}" />
+            <class location="${client.lib.dir}/${new.jarfile.name}.jar" />
+            <class location="${server.lib.dir}/${server.distname}.jar" />
+    </findbugs>
+    </target>
+
+    <!-- Create anttasks jar file -->
+    <target name="gen-anttasks-jar" depends="loadDefaultProperties,setDirectories,setClassPaths,compile-anttasks">
+        <jar destfile="${server.lib.dir}/anttasks.jar" whenempty="create" index="true">
+             <fileset dir="${classes.dir}">
+               <include name="**/anttasks/createWorkbenchBuild.class"/>
+               <include name="**/anttasks/createComponentUpdaters.class"/>
+               <include name="**/anttasks/createNewCatalog.class"/>
+             </fileset>
+        </jar>
+        <copy todir="${qi.common.lib.dir}" file="${server.lib.dir}/anttasks.jar" />
+
+    </target>
+
+        <!-- Create client-side filechooser-job-asciiIO jar files -->
+        <!--target name="gen-client-filechooser-job-asciiIO-jar" description="Generate client-side File Chooser, JOB, ASCII IO services JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths">
+        <jar destfile="${client.lib.dir}/${clientFileChooserJobAsciiIO.jar}" whenempty="create" index="true">
+          <fileset dir="${classes.dir}">
+            <include name="**/${app.pkg}/client/util/FileChooserService*.class"/>
+            <include name="**/${app.pkg}/client/util/FileChooserDialog*.class"/>
+            <include name="**/${app.pkg}/client/util/GenericFileFilter.class"/>
+            <include name="**/${app.pkg}/client/services/IOService.class"/>
+            <include name="**/${app.pkg}/client/services/LocalGetFileList.class"/>
+            <include name="**/${app.pkg}/client/services/LocalReadFile.class"/>
+            <include name="**/${app.pkg}/client/services/LocalWriteFile.class"/>
+            <include name="**/${app.pkg}/client/services/JobService.class"/>
+          </fileset>
+          <fileset dir="${src.dir}">
+            <include name="version.properties"/>
+          </fileset>
+        </jar>
+        </target-->
+
+        <!-- Compile client-side class files. -->
+        <target name="compileClient" description="Compile classes for compAPI JAR file" depends="create_dirs">
+            <javac sourcepath="" srcdir="${src.dir}" destdir="${classes.dir}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true">
+                <classpath refid="compile.classpath"/>
+                <include name="${app.pkg}/messageFramework/**/*.java"/>
+                <include name="${app.pkg}/client/**/*.java"/>
+                <include name="${mail.pkg}/**/*.java"/>
+                <include name="${app.pkg}/updater/**/*.java"/>
+                <include name="${app.pkg}/util/**/*.java"/>
+                <include name="${app.pkg}/workbench/**/*.java"/>
+                <include name="${app.pkg}/ComponentLauncher.java"/>
+                <include name="${app.pkg}/compAPI/QiSpaceDescUtils.java"/>
+                <include name="${app.pkg}/compAPI/QiProjectDescUtils.java"/>
+                <include name="${app.pkg}/compAPI/MessagingManager.java"/>
+                <include name="${app.pkg}/compAPI/CompDescUtils.java"/>
+                <include name="${app.pkg}/compAPI/ComponentUtils.java"/>
+                <include name="${app.pkg}/compAPI/ComponentStateUtils.java"/>
+                <include name="${app.pkg}/compAPI/ControlConstants.java"/>
+                <include name="${app.pkg}/compAPI/XmlUtils.java"/>
+                <include name="${app.pkg}/compAPI/model/**/*.java"/>
+                <include name="${dist.pkg}/**/*.java"/>
+                <include name="${model.pkg}/**/*.java"/>
+            </javac>
+        </target>
+
+        <!-- Create client-side jar files -->
+        <target name="gen-client-jar" description="Generate client-side JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths,newJarFileName,copy_resources,compileClient">
+        <jar destfile="${client.lib.dir}/${new.jarfile.name}.jar" whenempty="create" index="true">
+          <fileset dir="${classes.dir}">
+            <include name="${app.pkg}/ComponentLauncher.class"/>
+            <include name="${app.pkg}/messageFramework/**/*.class"/>
+            <include name="${app.pkg}/client/**/*.class"/>
+            <include name="${mail.pkg}/**/*.class"/>
+            <include name="${app.pkg}/updater/**/*.class"/>
+            <include name="${app.pkg}/util/**/*.class"/>
+            <include name="${app.pkg}/workbench/**/*.class"/>
+            <include name="${app.pkg}/compAPI/QiProjectDescUtils.class"/>
+            <include name="${app.pkg}/compAPI/QiSpaceDescUtils.class"/>
+            <include name="${app.pkg}/compAPI/MessagingManager.class"/>
+            <include name="${app.pkg}/compAPI/CompDescUtils.class"/>
+            <include name="${app.pkg}/compAPI/ComponentUtils.class"/>
+            <include name="${app.pkg}/compAPI/ComponentStateUtils.class"/>
+            <include name="${app.pkg}/compAPI/ControlConstants.class"/>
+            <include name="${app.pkg}/compAPI/XmlUtils.class"/>
+            <include name="${app.pkg}/compAPI/model/**/*.class"/>
+            <include name="${dist.pkg}/**/*.class"/>
+            <include name="${model.pkg}/**/*.class"/>
+            <include name="**/*.gif"/>
+            <include name="${help.pkg}/**/*"/>
+            
+          </fileset>
+          <fileset dir="${src.dir}">
+            <include name="version.properties"/>
+            <include name="config.properties"/>
+            <include name="cache.ccf"/>
+            <!--AboutDialog has code which assumes the QIW_icon.gif is located in the same package-->
+            <!--Therefore it was moved to the fileset above -->
+            <!--include name="icon/**/*.*"/-->
+          </fileset>
+        </jar>
+      
+        <copy todir="${qi.common.lib.dir}" file="${client.lib.dir}/${new.jarfile.name}.jar" />
+        <!--copy todir="${qi.common.lib.dir}" file="${client.lib.dir}/${jobsvc.jar}" /-->
+
+        <copy file="${server.lib.dir}/gwSeismicLib.jar" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.HttpClient.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.Codec.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.Logging.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${XStream.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Activation.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${JMail.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${xom_1.1.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${XPP3.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${JHelp.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${SwingLayout.jar}" todir="${client.lib.dir}"/>
+        <copy file="${server.lib.dir}/${javaws.jar}" todir="${client.lib.dir}"/>
+
+        <!-- copy the qiWorkbench.jar deps into the common lib dir
+             so that qiComponent JUnit tests can use them -->
+        <copy file="${server.lib.dir}/gwSeismicLib.jar" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.HttpClient.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.Codec.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Jakarta.Logging.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${XStream.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${Activation.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${JMail.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${xom_1.1.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${XPP3.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${JHelp.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${SwingLayout.jar}" todir="${qi.common.lib.dir}"/>
+        <copy file="${server.lib.dir}/${javaws.jar}" todir="${qi.common.lib.dir}"/>
+
+        <!-- finally, the client jar is now an explicit dependency of the server,
+             rathe than allowing the same class files to be put into both jars -->
+        <copy todir="${server.lib.dir}" file="${client.lib.dir}/${new.jarfile.name}.jar" />
+        </target>
+
+        <!-- Create server jar file, i.e., jar needed to compile services. -->
+        <target name="compileServer" description="Compile classes for compAPI JAR file" depends="create_dirs">
+            <javac sourcepath="" srcdir="${src.dir}" destdir="${classes.dir}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true">
+                <classpath refid="compile.classpath"/>
+                <include name="${app.pkg}/server/**/*.java"/>
+
+                <!-- This class is now part of the qiwbCompCommon.jar and should be moved -->
+                <exclude name="${app.pkg}/server/SocketManager.java"/>
+                <exclude name="${app.pkg}/server/util/WriteDataToSocket.java"/>
+
+                <include name="${app.pkg}/messaging/**/*.java"/>
+            </javac>
+        </target>
+        
+        <!-- Create common jar file, i.e., jar needed to build and run client or server. -->
+        <target name="compileCommon" description="Compile classes for compAPI JAR file" depends="create_dirs">
+            <javac sourcepath="" srcdir="${src.dir}" destdir="${classes.dir}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true">
+                <classpath refid="compile.classpath"/>
+                <include name="${app.pkg}/compAPI/MsgUtils.java"/>
+                <include name="${app.pkg}/compAPI/MsgStatus.java"/>
+                <include name="${app.pkg}/compAPI/QIWConstants.java"/>
+                <include name="${app.pkg}/compAPI/BooleanSettings.java"/>               
+                <include name="${app.pkg}/compAPI/CommonUtil.java"/>
+                <include name="${app.pkg}/compAPI/JobSvcOutputWorker.java"/>                
+                <include name="${app.pkg}/compAPI/JobSvcOutputWorker1.java"/>                       
+                <include name="${app.pkg}/compAPI/JobManager.java"/>
+                <include name="${app.pkg}/compAPI/JobMonitor.java"/>
+                <include name="${app.pkg}/compAPI/JobSvcOutputWorker.java"/>
+                <include name="${app.pkg}/compAPI/DataDataDescriptor.java"/>
+                <include name="${app.pkg}/compAPI/MDIDesktopPane.java"/>
+                <include name="${app.pkg}/compAPI/MDIDesktopManager.java"/>
+                <include name="${app.pkg}/compAPI/DataDataDescriptorTransferable.java"/>
+                <include name="${app.pkg}/QiWorkbenchMsg.java"/>
+                <include name="${app.pkg}/ComponentDescriptor.java"/>
+                <include name="${app.pkg}/AllPermissionsClassLoader.java"/>
+                <include name="${app.pkg}/QiProjectDescriptor.java"/>
+                <include name="${app.pkg}/QiSpaceDescriptor.java"/>
+                <include name="${app.pkg}/QiwbPreferences.java"/>
+                <include name="${app.pkg}/QiwIOException.java"/>
+                <include name="${app.pkg}/QiwJobException.java"/>
+                <include name="${app.pkg}/JobAdapter.java"/>
+                <include name="${app.pkg}/JobStreamDigester.java"/>
+                <include name="${app.pkg}/FileChooserDescriptor.java"/>
+                <include name="${app.pkg}/compAPI/FileChooserDescUtils.java"/>
+                <include name="${app.pkg}/compAPI/ProgressUtil.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$1.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$2.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$3.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$1.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$2.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$3.java"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$4.java"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor.java"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor2.java"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor2$1.java"/>
+                <include name="${app.pkg}/compAPI/MonitorListener.java"/>
+                <include name="${app.pkg}/compAPI/IconResource.java"/>
+                <include name="${app.pkg}/server/SocketManager.java"/>
+                <include name="${app.pkg}/server/util/WriteDataToSocket.java"/>
+            </javac>
+        </target>
+
+        <!-- Create component API jar file, i.e., jar needed to compile core/commercial components. -->
+        <target name="compileCompAPI" description="Compile classes for compAPI JAR file" depends="create_dirs">
+	    <echo>jvm source is ${jvm.source} target ${jvm.target}</echo>
+            <javac sourcepath="" srcdir="${src.dir}" destdir="${classes.dir}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true">
+                <classpath refid="compile.classpath"/>
+                <include name="${app.pkg}/api/*.java"/>
+                <include name="**/${app.pkg}/messageFramework/IMsgHandler.java"/>
+                <include name="**/${app.pkg}/IqiMessageHandler.java"/>
+                <include name="**/${app.pkg}/IqiWorkbenchComponent.java"/>
+            </javac>
+        </target>
+        
+        <!-- Create component API jar file, i.e., jar needed to compile core/commercial components. -->
+        <target name="gen-compAPI-jar" description="Generate compAPI JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths,newJarFileName,compileCompAPI">
+        <jar destfile="${dist.dir}/${compapi.jarfile.name}.jar" whenempty="create" index="true">
+          <fileset dir="${classes.dir}">
+            <include name="**/${app.pkg}/api/*.class"/>
+            <include name="**/${app.pkg}/messageFramework/IMsgHandler.class"/>
+            <include name="**/${app.pkg}/IqiMessageHandler.class"/>
+            <include name="**/${app.pkg}/IqiWorkbenchComponent.class"/>
+          </fileset>
+          <!--fileset dir="${src.dir}">
+            <include name="version.properties"/>
+          </fileset-->
+        </jar>
+        <copy todir="${qi.common.lib.dir}" file="${dist.dir}/${compapi.jarfile.name}.jar" />
+        <copy todir="${client.lib.dir}" file="${dist.dir}/${compapi.jarfile.name}.jar" />
+        <copy todir="${server.lib.dir}" file="${dist.dir}/${compapi.jarfile.name}.jar" />
+        </target>
+
+        <!-- Create server-side job-asciiIO jar files -->
+        <target name="gen-server-job-asciiIO-jar" description="Generate server-side JOB, ASCII IO services JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths">
+            <jar destfile="${server.lib.dir}/${serverJobAsciiIO.jar}" whenempty="create" index="true">
+                <fileset dir="${classes.dir}">
+                    <include name="**/${app.pkg}/server/services/IOService.class"/>
+                    <include name="**/${app.pkg}/server/services/RemoteGetFileList.class"/>
+                    <include name="**/${app.pkg}/server/services/RemoteReadFile.class"/>
+                    <include name="**/${app.pkg}/server/services/RemoteWriteFile.class"/>
+                    <include name="**/${app.pkg}/server/services/JobService.class"/>
+                </fileset>
+                <!--fileset dir="${src.dir}">
+                    <include name="version.properties"/>
+                </fileset-->
+            </jar>
+        </target>
+
+    <!-- Create server-side jar file qiWorkbenchServer.jar -->
+    <!-- now copies servlet-api.jar from tomcat to common dir because this API jar
+         is also required by many components which need qiWorkbenchServer.jar...
+         (Generally service implementations). -->
+    <target name="gen-server-jar" description="Generate server-side JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths,copy_resources,compileServer">
+        <jar destfile="${server.lib.dir}/${server.distname}.jar" whenempty="create" manifest="web/META-INF/MANIFEST.MF">
+            <fileset dir="${classes.dir}">
+                <include name="${app.pkg}/server/**/*.class"/>
+                <include name="xml/qiWbconfig.xml"/>
+
+                <!-- This class is now part of the qiwbCompCommon.jar and should be moved -->
+                <exclude name="${app.pkg}/server/SocketManager.class"/>
+                <exclude name="${app.pkg}/server/SocketManager$BoundIOSocket.class"/>
+                <exclude name="${app.pkg}/server/util/WriteDataToSocket.class"/>
+
+                <include name="${app.pkg}/messaging/**/*.class"/>
+            </fileset>
+            <fileset dir="${src.dir}">
+                <include name="version.properties"/>
+                <include name="config.properties"/>
+                <include name="cache.ccf"/>
+            </fileset>
+        </jar>
+        <copy todir="${qi.common.lib.dir}" file="${servlet.jar}" />
+        <copy todir="${qi.common.lib.dir}" file="${server.lib.dir}/${server.distname}.jar" />
+    </target>
+
+    <!-- Create jar file of classes common to qiWb client and server -->
+    <target name="gen-common-jar" description="Generate qiwbCompCommon JAR file" depends="loadDefaultProperties,setDirectories,setClassPaths,compileCommon">
+        <jar destfile="${server.lib.dir}/${common.jarname}.jar" whenempty="create" manifest="web/META-INF/MANIFEST.MF">
+            <fileset dir="${classes.dir}">
+                <include name="${app.pkg}/compAPI/MsgUtils.class"/>
+                <include name="${app.pkg}/compAPI/MsgStatus.class"/>
+                <include name="${app.pkg}/compAPI/QIWConstants.class"/>
+                <include name="${app.pkg}/compAPI/CommonUtil.class"/>
+                <include name="${app.pkg}/compAPI/BooleanSettings.class"/>              
+                <include name="${app.pkg}/compAPI/JobManager.class"/>
+                <include name="${app.pkg}/compAPI/JobSvcOutputWorker.class"/>
+                <include name="${app.pkg}/compAPI/JobSvcOutputWorker1.class"/>      
+                <include name="${app.pkg}/compAPI/JobMonitor.class"/>
+                <include name="${app.pkg}/compAPI/DataDataDescriptor.class"/>
+                <include name="${app.pkg}/compAPI/DataDataDescriptorTransferable.class"/>
+                <include name="${app.pkg}/compAPI/MDIDesktopPane.class"/>
+                <include name="${app.pkg}/compAPI/MDIDesktopManager.class"/>
+                <include name="${app.pkg}/QiWorkbenchMsg.class"/>
+                <include name="${app.pkg}/ComponentDescriptor.class"/>
+                <include name="${app.pkg}/AllPermissionsClassLoader.class"/>
+                <include name="${app.pkg}/QiProjectDescriptor.class"/>
+                <include name="${app.pkg}/QiSpaceDescriptor.class"/>
+                <include name="${app.pkg}/QiwbPreferences.class"/>
+                <include name="${app.pkg}/QiwIOException.class"/>
+                <include name="${app.pkg}/QiwJobException.class"/>
+                <include name="${app.pkg}/JobAdapter.class"/>
+                <include name="${app.pkg}/JobStreamDigester.class"/>
+                <include name="${app.pkg}/FileChooserDescriptor.class"/>
+                <include name="${app.pkg}/compAPI/FileChooserDescUtils.class"/>
+                <include name="${app.pkg}/compAPI/ProgressUtil.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$1.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$2.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog$3.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$1.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$2.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$3.class"/>
+                <include name="${app.pkg}/compAPI/ProgressDialog2$4.class"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor.class"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor2.class"/>
+                <include name="${app.pkg}/compAPI/ProgressMonitor2$1.class"/>
+                <include name="${app.pkg}/compAPI/MonitorListener.class"/>
+                <include name="${app.pkg}/compAPI/IconResource.class"/>
+                <include name="${app.pkg}/server/SocketManager.class"/>
+                <include name="${app.pkg}/server/SocketManager$BoundIOSocket.class"/>
+                <include name="${app.pkg}/server/util/WriteDataToSocket.class"/>
+            </fileset>
+            <fileset dir="${src.dir}">
+                <include name="version.properties"/>
+            </fileset>
+        </jar>
+        <copy todir="${qi.common.lib.dir}" file="${server.lib.dir}/${common.jarname}.jar" />
+        <copy todir="${client.lib.dir}" file="${server.lib.dir}/${common.jarname}.jar" />
+        <copy todir="${dist.dir}" file="${server.lib.dir}/${common.jarname}.jar" />
+    </target>
+
+    <!-- Run anttasks and create version.properties -->
+    <target name="run-anttasks" depends="gen-anttasks-jar">
+        <java classname="anttasks.createWorkbenchBuild" classpath="${qi.common.lib.dir}/anttasks.jar" fork="true"/>
+    </target>
+
+    <!-- Gets the properties out of the updated properties file -->
+    <target name="newJarFileName">
+        <property file="./src/version.properties" prefix="new"/>
+        <property name="new.jarfile.name" value="${project.distname}"/>
+        <property name="compapi.jarfile.name" value="${compapi.distname}"/>
+    </target>
+
+    <target name="post-jar">
+    </target>
+
+    <target name="sign-jar" depends="newJarFileName">
+        <signjar jar="${client.lib.dir}/${new.jarfile.name}.jar"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${Jakarta.HttpClient.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${Jakarta.Logging.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${Jakarta.Codec.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${XStream.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+
+        <signjar jar="${client.lib.dir}/${Activation.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${JMail.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${xom_1.1.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${XPP3.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/${JHelp.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <!--signjar jar="${client.lib.dir}/${clientFileChooserJobAsciiIO.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        /-->
+        <signjar jar="${client.lib.dir}/${SwingLayout.jar}"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/qiwbCompAPI.jar"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/qiwbCompCommon.jar"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        <signjar jar="${client.lib.dir}/xercesImpl.jar"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}"
+        />
+        </target>
+
+    <!-- differs from qiwb_base zipSrc in that it also includes qidep_dir -->
+    <target name="zipSrc">
+      <zip destfile="${dist.dir}/${jarfile.name}-${version.suffix}_src.zip">
+        <zipfileset dir="." prefix="dev">
+          <include name="build.properties"/>
+          <include name="build.xml"/>
+          <include name="README_LICENSE"/>
+          <include name="*.txt"/>
+        </zipfileset>
+
+        <zipfileset dir="${src.dir}" prefix="dev/src">
+          <include name="**/*.form"/>
+          <include name="**/*.gif"/>
+          <include name="**/*.htm"/>
+          <include name="**/*.java"/>
+          <include name="**/*.jhm"/>
+          <include name="**/*.jpg"/>
+          <include name="**/*.MF"/>
+          <include name="**/*.properties"/>
+          <include name="**/*.txt"/>
+          <include name="**/*.xwd"/>
+        </zipfileset>
+
+        <zipfileset dir="lib" prefix="dev/lib"/>
+
+        <zipfileset dir="qidep_dir" prefix="dev/qidep_dir"/>
+        
+        <zipfileset dir="anttasks" prefix="dev/anttasks"/>
+
+        <zipfileset dir="${test.src}" prefix="dev/test"/>
+        
+        <zipfileset dir="${web.dir}" prefix="dev/web"/>
+      </zip>
+    </target>
+   
+    <!-- This is needed to execute all_ci_tasks if gen-filechooser-job-asciiIO-jar has never been run (hudson) -->
+    <!-- above comment is out of date.  removal of filechooser-job-asciiIO-jar is now in testing -->
+    <target name="copy_test_resources" depends="compileApp">
+    </target>
+
+    <!-- End Ant target definitions -->
+</project>

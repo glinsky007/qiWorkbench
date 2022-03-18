@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+
+<!--
+ @(#)IdeHelpTOC.xml 1.16 06/10/30
+ 
+ Copyright (c) 2006 Sun Microsystems, Inc.  All Rights Reserved.
+ 
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 
+ - Redistribution of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ 
+ - Redistribution in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+ 
+ Neither the name of Sun Microsystems, Inc. or the names of
+ contributors may be used to endorse or promote products derived
+ from this software without specific prior written permission.
+ 
+ This software is provided "AS IS," without a warranty of any
+ kind. ALL EXPRESS OR IMPLIED CONDITIONS, REPRESENTATIONS AND
+ WARRANTIES, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT, ARE HEREBY
+ EXCLUDED. SUN MICROSYSTEMS, INC. ("SUN") AND ITS LICENSORS SHALL
+ NOT BE LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF
+ USING, MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS
+ DERIVATIVES. IN NO EVENT WILL SUN OR ITS LICENSORS BE LIABLE FOR
+ ANY LOST REVENUE, PROFIT OR DATA, OR FOR DIRECT, INDIRECT, SPECIAL,
+ CONSEQUENTIAL, INCIDENTAL OR PUNITIVE DAMAGES, HOWEVER CAUSED AND
+ REGARDLESS OF THE THEORY OF LIABILITY, ARISING OUT OF THE USE OF OR
+ INABILITY TO USE THIS SOFTWARE, EVEN IF SUN HAS BEEN ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGES.
+ 
+ You acknowledge that this software is not designed, licensed or
+ intended for use in the design, construction, operation or
+ maintenance of any nuclear facility. 
+-->
+
+<!DOCTYPE toc
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 2.0//EN"
+         "http://java.sun.com/products/javahelp/toc_2_0.dtd">
+<toc version="2.0">
+<tocitem text="qiWorkbench" image="toplevelfolder">
+
+   <tocitem text="Introduction to qiWorkbench Online Help" target="qiwb.intro"/>
+
+   <tocitem text="qiWorkbench Overview" target="overview.starttoc" expand="true">
+       <tocitem text="Basic Concepts" target="overview.concepts"/>
+       <tocitem text="Software Requirements" target="overview.swreqs"/>
+   </tocitem>
+
+   <tocitem text="Launching the qiWorkbench" target="launch.qiwbtoc">
+        <tocitem text="Main Webpage" target="launch.webpage"/>
+        <tocitem text="Project Selector" target="selector.selectortoc">
+            <tocitem text="Project Selector Dialog" target="selector.dialog"/>
+            <tocitem text="Selecting a Runtime Server" target="selector.server"/>
+            <tocitem text="Selecting a Project" target="selector.project"/>
+            <tocitem text="Selecting a Saved Session" target="selector.saveset"/>
+        </tocitem>
+   </tocitem>
+   
+   <tocitem text="Menus" target="menus.menustoc">
+      <tocitem text="Workbench Menu" target="menus.workbench"/>
+      <tocitem text="Components Menu" target="menus.qicomps"/>
+      <tocitem text="Service Menu" target="menus.service"/>
+      <tocitem text="Help Menu" target="menus.help"/>
+      <tocitem text="Context Menus" target="menus.context"/>
+   </tocitem>
+   
+   <tocitem text="Launching a qiComponent" target="launch.qicomptoc">
+        <tocitem text="Launch from the Component Explorer" target="launch.explorer"/>
+        <tocitem text="Launch from the Components Menu" target="launch.menu"/>
+   </tocitem>
+
+   <tocitem text="State" target="state.statetoc">
+      <tocitem text="State Concepts" target="state.concepts"/>
+      <tocitem text="Saving State" target="state.saving"/>
+      <tocitem text="Restoring State" target="state.restoring"/>
+      <tocitem text="Exporting State" target="state.exporting"/>
+      <tocitem text="Importing State" target="state.importing"/>
+   </tocitem>
+
+   <tocitem text="Preferences" target="prefs.prefstoc">
+        <tocitem text="Preference Dialog" target="prefs.dialog"/>
+        <tocitem text="Runtime Server Manager" target="prefs.server"/>
+        <tocitem text="qiSpace Manager" target="prefs.qispace"/>
+        <tocitem text="Saveset Manager" target="prefs.saveset"/>
+   </tocitem>
+   
+   <tocitem text="Quitting" target="quit.quittoc">
+        <tocitem text="Quit a qiComponent" target="quit.qicomp"/>
+        <tocitem text="Quit the qiWorkbench" target="quit.qiwb"/>
+   </tocitem>
+
+</tocitem>
+</toc>

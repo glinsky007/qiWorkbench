@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoNameSpace PUBLIC "-//BHP Billiton Petroleum//DTD GEONAMESPACE 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoNameSpace-1.0.dtd"-->
+<geoNameSpace name="SEGYrev0_BinaryHeader_NameSpace" version="1.0">
+    <fields>
+        <field genericName="JobID" actualName="BH1-4"/>
+		<field genericName="LineNum" actualName="BH5-8"/>
+		<field genericName="Volume" actualName="BH9-12"/>
+		<field genericName="TracesSize" actualName="BH13-14"/>
+		<field genericName="AuxTracesSize" actualName="BH15-16"/>
+		<field genericName="VolInterval" actualName="BH17-18"/>
+		<field genericName="FieldInterval" actualName="BH19-20"/>
+		<field genericName="VolSamplesPerTrace" actualName="BH21-22"/>
+		<field genericName="FieldSamplesPerTrace" actualName="BH23-24"/>
+		<field genericName="TraceFormat" actualName="BH25-26"/>
+		<field genericName="TracesPerCDP" actualName="BH27-28"/>
+		<field genericName="TraceSortingCode" actualName="BH29-30"/>
+		<field genericName="VerticalSumCode" actualName="BH31-32"/>
+		<field genericName="StartSweepFreq" actualName="BH33-34"/>
+		<field genericName="EndSweepFreq" actualName="BH35-36"/>
+		<field genericName="SweepLength" actualName="BH37-38"/>
+		<field genericName="SweepTypeCode" actualName="BH39-40"/>
+		<field genericName="TraceNum" actualName="BH41-42"/>
+		<field genericName="StartTraceTaper" actualName="BH43-44"/>
+		<field genericName="EndTraceTaper" actualName="BH45-46"/>
+		<field genericName="TaperType" actualName="BH47-48"/>
+		<field genericName="IsTracesCorrelated" actualName="BH49-50"/>
+		<field genericName="IsGainRecovered" actualName="BH51-52"/>
+		<field genericName="AmpRecoveryMethod" actualName="BH53-54"/>
+		<field genericName="MeasurementSystem" actualName="BH55-56"/>
+		<field genericName="SignalPolarity" actualName="BH57-58"/>
+		<field genericName="VibPolarity" actualName="BH59-60"/>
+		<field genericName="BinHeaderOptInfo" actualName="BH61-400"/>
+    </fields>
+</geoNameSpace>

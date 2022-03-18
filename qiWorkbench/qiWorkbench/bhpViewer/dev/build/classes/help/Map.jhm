@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+    <mapID target="introhtml" url="html/introduction.html"/>
+    <mapID target="map_viewer" url="UIComponents/map_viewer.html"/>
+    <mapID target="xsection_viewer" url="UIComponents/xsection_viewer.html"/>
+    <mapID target="layers_list" url="UIComponents/layers.html"/>
+    <mapID target="file_open_dataset_map" url="File/open_dataset_map.html"/>
+    <mapID target="file_open_datatset_xsection" url="File/open_dataset_xsection.html"/>
+    <mapID target="file_open_session" url="File/open_session.html"/>
+    <mapID target="file_save_session" url="File/save_session.html"/>
+    <mapID target="file_stop_loading_data" url="File/stop_loading_data.html"/>
+
+    <mapID target="layers_increment_plus" url="Layer/increment_plus.html"/>
+    <mapID target="layers_increment_minus" url="Layer/increment_minus.html"/>
+    <mapID target="layers_ensemble_plus" url="Layer/ensemble_plus.html"/>
+    <mapID target="layers_add_new_layer" url="Layer/add_new_layer.html"/>
+    <mapID target="layers_create_event" url="Layer/create_event.html"/>
+    <mapID target="layers_save_event" url="Layer/save_event.html"/>
+    <mapID target="layers_delete_layers" url="Layer/delete_layers.html"/>
+    <mapID target="layers_show_layers" url="Layer/show_layers.html"/>
+    <mapID target="layers_hide_layers" url="Layer/hide_layers.html"/>
+    <mapID target="layers_move_layers_up" url="Layer/move_layers_up.html"/>
+    <mapID target="layers_move_layers_down" url="Layer/move_layers_down.html"/>
+    <mapID target="layers_property" url="Layer/property.html"/>
+    <mapID target="layers_property_dataset" url="Properties/dataset.html"/>
+    <mapID target="layers_property_subset" url="Properties/local_subset.html"/>
+    <mapID target="layers_property_display" url="Properties/display_parameters.html"/>
+    <mapID target="layers_property_synchronization" url="Properties/synchronization.html"/>
+
+    <mapID target="window_scale" url="Window/scale.html"/>
+    <mapID target="window_synchronization" url="Window/synchronization.html"/>
+    <mapID target="window_horizongraph" url="Window/HorizonGraph.html"/>
+    <mapID target="window_annotation" url="Window/annotation.html"/>
+    <mapID target="annotation_misc" url="Annotation/misc.html"/>
+    <mapID target="annotation_axes" url="Annotation/axes.html"/>
+    <mapID target="annotation_horizontal" url="Annotation/horizontal.html"/>
+    <mapID target="annotation_vertical" url="Annotation/vertical.html"/>
+
+    <mapID target="window_zoom_in" url="Window/zoom_in.html"/>
+    <mapID target="window_zoom_out" url="Window/zoom_out.html"/>
+    <mapID target="window_zoom_reset" url="Window/zoom_reset.html"/>
+    <mapID target="window_zoom_rubber" url="Window/zoom_rubber.html"/>
+    <mapID target="window_view_all" url="Window/view_all.html"/>
+    <mapID target="window_cascade_all" url="Window/cascade_all.html"/>
+    <mapID target="window_tile_all" url="Window/tile_all.html"/>
+
+    <mapID target="tools_movie" url="Tools/movie.html"/>
+    <mapID target="tools_movie_avi" url="Tools/movie_avi.html"/>
+    <mapID target="tools_movie_jpeg" url="Tools/movie_jpeg.html"/>
+    <mapID target="tools_movie_frames" url="Tools/movie_frames.html"/>
+    <mapID target="tools_movie_preferences" url="Tools/movie_preferences.html"/>
+    <mapID target="tools_movie_autocapture" url="Tools/movie_autocapture.html"/>
+    <mapID target="tools_snapshot" url="Tools/snapshot.html"/>
+    <mapID target="tools_execute_tool" url="Tools/execute_tool.html"/>
+    <mapID target="tools_change_tool_path" url="Tools/change_tool_path.html"/>
+
+    <mapID target="toolbar_checkbox" url="Preferences/toolbar.html"/>
+    <mapID target="statusbar_checkbox" url="Preferences/statusbar.html"/>
+    <mapID target="preferences_picking" url="Preferences/picking.html"/>
+    <mapID target="preferences_horizon_highlight" url="Preferences/horizon_highlight.html"/>
+    <mapID target="preferences_tracking_cursor" url="Preferences/tracking_cursor.html"/>
+
+    <!-- context sensitive -->
+    <mapID target="Zoom In" url="Window/zoom_in.html"/>
+    <mapID target="Zoom Out" url="Window/zoom_out.html"/>
+    <mapID target="Zoom Rubber" url="Window/zoom_rubber.html"/>
+    <mapID target="View All" url="Window/view_all.html"/>
+    <mapID target="Increment +" url="Layer/move_layers_up.html"/>
+    <mapID target="Increment -" url="Layer/move_layers_down.html"/>
+    <mapID target="Show Layers" url="Layer/show_layers.html"/>
+    <mapID target="Hide Layers" url="Layer/hide_layers.html"/>
+    <mapID target="Context Sensitive Help" url="UIComponents/context_sensitive.html"/>
+</map>

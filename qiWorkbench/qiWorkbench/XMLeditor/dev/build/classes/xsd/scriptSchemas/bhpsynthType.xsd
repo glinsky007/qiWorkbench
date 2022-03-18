@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpsynthType">
+    <xsd:all>
+      <xsd:element name="verbose" minOccurs="0" type="bitBoolType" default="1"/>
+      <xsd:element name="depth" minOccurs="0" type="yes_no_Type" default="no"/>
+      <xsd:element name="wavelet" type="subbable_anyURI" minOccurs="0" default="mexh.su"/>
+      <xsd:element name="min" type="subbable_float" minOccurs="0" default="0"/>
+      <xsd:element name="max" type="subbable_float" minOccurs="0" default="4000"/>
+      <xsd:element name="dt" type="subbable_float" minOccurs="0" default="1"/>
+      <xsd:element name="freq" type="subbable_float" minOccurs="0" default="40"/>
+      <xsd:element name="null" type="subbable_float" minOccurs="0" default="-999.25"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

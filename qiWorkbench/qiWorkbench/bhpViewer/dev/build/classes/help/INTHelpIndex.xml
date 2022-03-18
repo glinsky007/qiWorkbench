@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+<!DOCTYPE index
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/index_1_0.dtd">
+
+<index version="1.0">
+    <indexitem text="Introduction" target="introhtml"/>
+
+    <indexitem text="Add Layer" target="layers_add_new_layer"/>
+    <indexitem text="Annotation ..." target="window_annotation"/>
+    <indexitem text="Axes" target="annotation_axes"/>
+
+    <indexitem text="Cascade All" target="window_cascade_all"/>
+    <indexitem text="Change Tool Path ..." target="tools_change_tool_path"/>
+    <indexitem text="Create New Horizon ..." target="layers_create_event"/>
+    <indexitem text="Dataset" target="layers_property_dataset"/>
+    <indexitem text="Delete Layers" target="layers_delete_layers"/>
+    <indexitem text="Display Parameters" target="layers_property_display"/>
+
+    <indexitem text="Ensemble +" target="layers_ensemble_plus"/>
+    <indexitem text="Execute Tool" target="tools_execute_tool"/>
+    <indexitem text="Hide Layers" target="layers_hide_layers"/>
+    <indexitem text="Horizon Graph" target="window_horizongraph"/>
+    <indexitem text="Horizon Highlight ..." target="preferences_horizon_highlight"/>
+    <indexitem text="Horizontal" target="annotation_horizontal"/>
+    <indexitem text="Increment +" target="layers_increment_plus"/>
+    <indexitem text="Increment -" target="layers_increment_minus"/>
+
+    <indexitem text="Layers List" target="layers_list"/>
+    <indexitem text="Local Subset" target="layers_property_subset"/>
+
+    <indexitem text="Map Window" target="map_viewer"/>
+    <indexitem text="Misc." target="annotation_misc"/>
+    <indexitem text="Move Layers To Top" target="layers_move_layers_up"/>
+    <indexitem text="Move Layers To Bottom" target="layers_move_layers_down"/>
+    <indexitem text="Movie ..." target="tools_movie"/>
+    <indexitem text="Movie Frames ..." target="tools_movie_frames"/>
+    <indexitem text="Movie Preferences..." target="tools_movie_preferences"/>
+    <indexitem text="Movie Automatic Capture..." target="tools_movie_autocapture"/>
+    <indexitem text="Movie Save As Multiple JPEG Files ..." target="tools_movie_jpeg"/>
+    <indexitem text="Movie Save As A AVI File ..." target="tools_movie_avi"/>
+
+    <indexitem text="Open Dataset in New Map Window ..." target="file_open_dataset_map"/>
+    <indexitem text="Open Dataset in New X-Section Window ..." target="file_open_datatset_xsection"/>
+    <indexitem text="Open Session ..." target="file_open_session"/>
+    <indexitem text="Picking ..." target="preferences_picking"/>
+    <indexitem text="Property..." target="layers_property"/>
+
+    <indexitem text="Save Horizon" target="layers_save_event"/>
+    <indexitem text="Save Session ..." target="file_save_session"/>
+    <indexitem text="Scale ..." target="window_scale"/>
+    <indexitem text="Show Layers" target="layers_show_layers"/>
+    <indexitem text="Snapshot" target="tools_snapshot"/>
+    <indexitem text="StatusBar Checkbox" target="statusbar_checkbox"/>
+    <indexitem text="Stop Loading Data" target="file_stop_loading_data"/>
+    <indexitem text="Synchronization" target="layers_property_synchronization"/>
+    <indexitem text="Synchronization ..." target="window_synchronization"/>
+    <indexitem text="Tile All" target="window_tile_all"/>
+    <indexitem text="Tracking Cursor ..." target="preferences_tracking_cursor"/>
+    <indexitem text="ToolBar Checkbox" target="toolbar_checkbox"/>
+
+    <indexitem text="Vertical" target="annotation_vertical"/>
+    <indexitem text="View All" target="window_view_all"/>
+    <indexitem text="X-Section Window" target="xsection_viewer"/>
+
+    <indexitem text="Zoom In" target="window_zoom_in"/>
+    <indexitem text="Zoom Out" target="window_zoom_out"/>
+    <indexitem text="Zoom Reset" target="window_zoom_reset"/>
+    <indexitem text="Zoom Rubber" target="window_zoom_rubber"/>
+</index>
+

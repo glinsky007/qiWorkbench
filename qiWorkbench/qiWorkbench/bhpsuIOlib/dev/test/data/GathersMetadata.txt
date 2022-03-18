@@ -1,0 +1,20 @@
+
+
+<BHP_SU File> METADATA:class com.bhpb.geoio.filesystems.metadata.SeismicFileMetadata,
+ file type=SEISMIC_GEOFILE,
+ file name=gathers,
+ file path=/Users/glinsky/qiProjects/demo///datasets/gathers.dat,
+ file suffix=.dat,
+ data order=CROSS_SECTION_ORDER,
+ endianess=BIG_ENDIAN,
+ key=ep
+ Discrete Range: min=3015.0, max=3016.0, incr=1.0, key type=REGULAR_TYPE,
+ key=cdp
+ Discrete Range: min=1350.0, max=1450.0, incr=1.0, key type=REGULAR_TYPE,
+ key=offset
+ Discrete Range: min=50.0, max=3950.0, incr=100.0, key type=IRREGULAR_TYPE,
+ key=tracl
+ Discrete Range: min=0.0, max=8000.0, incr=4.0, key type=NO_TYPE
+ <seismic file> METADATA:,
+  number of horizons=0,
+  Horizons:

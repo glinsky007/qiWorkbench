@@ -1,0 +1,5 @@
+#Mon Nov 19 11:25:49 CST 2007
+build.number=20071119-1125
+component.name=qiProjectManager.jar
+needs.restart=true
+jre.required=1.5.0

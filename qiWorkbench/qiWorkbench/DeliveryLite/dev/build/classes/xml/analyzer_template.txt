@@ -1,0 +1,213 @@
+#!/bin/bash
+source ~/.bashrc
+alias rm="rm -f"
+alias cp=cp
+
+#NOTE: It is assumed BHP_SU and SU are on the end-users PATH
+
+# Parameters specified in the qiProject
+# qiSpace containing one or more projects
+export QISPACE="<QISPACE>"
+# location of project relative to $QISPACE
+export QIPROJECT="<PROJECT_DIR>"
+# location of datasets relative to $QISPACE/$QIPROJECT
+export QIDATASETS="<DATASETS_DIR>"
+# location of seismic directory relative to $QISPACE/$QIPROJECT
+export QISEISMIC=<SEISMIC_DIR>
+
+datasets_dir=$QIDATASETS
+seismic_dir=$QISEISMIC
+model_dir=<MODEL_DIR>
+xml_model=<XML_MODEL>
+analyzer_in=<INV_OUT_DIR>
+analyzer_out=<OUTPUT_DIR>
+file_near_stack=<NEAR_STACK_FILEPATH>
+file_far_stack=<FAR_STACK_FILEPATH>
+file_wavelet=<WAVELET_FILEPATH>
+num_runs=<NUM_RUNS>
+prior_real=<NAME_PRIOR_REAL>
+post_real=<NAME_POST_REAL>
+prior_real_mean=<NAME_PRIOR_REAL>_mean
+post_real_mean=<NAME_POST_REAL>_mean
+prior_cube=<NAME_PRIOR_REAL>_cube
+post_cube=<NAME_POST_REAL>_cube
+prior_cube_mean=<NAME_PRIOR_REAL>_cube_mean
+post_cube_mean=<NAME_POST_REAL>_cube_mean
+ep=<MIN_EP>
+cdp=<MIN_CDP>
+nep=1
+ncdp=1
+incep=1
+inccdp=1
+minep=<MIN_EP>
+mincdp=<MIN_CDP>
+tmin=<START_TIME>
+tmax=<END_TIME>
+layers=<LITE_LAYERS>
+near_far=<NEAR_FAR_FLAG>
+
+process_id=$$
+
+echo "project_dir=" $QISPACE/$QIPROJECT
+echo "seismic_dir=" $QISPACE/$QIPROJECT/${seismic_dir}
+echo "model_dir=" $QISPACE/$QIPROJECT/${model_dir}
+echo "xml_model=" ${xml_model}
+echo "file_near_stack=" ${file_near_stack}
+echo "file_far_stack=" ${file_far_stack}
+echo "file_wavelet=" ${file_wavelet}
+echo "num_runs=" ${num_runs}
+echo "prior_realizations=" ${prior_realizations}
+echo "post_realizations=" ${post_realizations}
+echo "tmin=" ${tmin}
+echo "tmax=" ${tmax}
+
+dirname=`pwd`
+echo "$0 running from ${dirname}"
+cd $QISPACE/$QIPROJECT
+echo "pwd=" `pwd`
+
+echo "window the first 50 priors and posts"
+
+echo "model prior"
+deliveryAnalyser -s 0 4 R_near ${file_wavelet} < ${analyzer_in}/${prior_real}.su |\
+suswapbytes | suwind tmin=${tmin} tmax=${tmax} key=mark min=1 max=50 >\
+${analyzer_out}/model_prior_near_50_traces.su
+
+if [ ${near_far} = "Y" ]
+then
+deliveryAnalyser -s 0 4 R_far ${file_wavelet} < ${analyzer_in}/${prior_real}.su |\
+suswapbytes | suwind tmin=${tmin} tmax=${tmax} key=mark min=1 max=50 >\
+${analyzer_out}/model_prior_far_50_traces.su
+fi
+
+echo "model post"
+deliveryAnalyser -s 0 4 R_near ${file_wavelet} < ${analyzer_in}/${post_real}.su |\
+suswapbytes | suwind tmin=${tmin} tmax=${tmax} key=mark min=1 max=50 >\
+${analyzer_out}/model_post_near_50_traces.su
+
+if [ ${near_far} = "Y" ]
+then
+deliveryAnalyser -s 0 4 R_far ${file_wavelet} < ${analyzer_in}/${post_real}.su |\
+suswapbytes | suwind tmin=${tmin} tmax=${tmax} key=mark min=1 max=50 >\
+${analyzer_out}/model_post_far_50_traces.su
+fi
+
+echo "make the Spaghetti plots"
+
+echo "window the inversion trace to match the sample number of delivery"
+suwind tmin=${tmin} tmax=${tmax} < ${file_near_stack} > ${analyzer_out}/inversion_wind_near.su
+if [ ${near_far} = "Y" ]
+then
+suwind tmin=${tmin} tmax=${tmax} < ${file_far_stack} > ${analyzer_out}/inversion_wind_far.su
+fi
+
+echo "graph priors"
+cat ${analyzer_out}/inversion_wind_near.su ${analyzer_out}/model_prior_near_50_traces.su |\
+suxgraph reverse=1 linewidth=5,1 title="Priors"
+if [ ${near_far} = "Y" ]
+then
+cat ${analyzer_out}/inversion_wind_far.su ${analyzer_out}/model_prior_far_50_traces.su |\
+suxgraph reverse=1 linewidth=5,1 title="Priors"
+fi
+
+echo "graph posts"
+cat ${analyzer_out}/inversion_wind_near.su ${analyzer_out}/model_post_near_50_traces.su |\
+suxgraph reverse=1 linewidth=5,1 title="Posts"
+if [ ${near_far} = "Y" ]
+then
+cat ${analyzer_out}/inversion_wind_far.su ${analyzer_out}/model_post_far_50_traces.su |\
+suxgraph reverse=1 linewidth=5,1 title="Posts"
+fi
+
+echo "load realizsation into a cube"
+cp ${datasets_dir}/default.dat ${datasets_dir}/${prior_cube}.dat
+bhpio delete=yes pathlist=${datasets_dir}/${prior_cube}.dat filename=${prior_cube}
+cp ${datasets_dir}/default.dat ${datasets_dir}/${post_cube}.dat
+bhpio delete=yes pathlist=${datasets_dir}/${post_cube}.dat filename=${post_cube}
+
+cat ${analyzer_in}/${prior_real}.su | suswapbytes |\
+bhpwritecube init=yes pathlist=${datasets_dir}/${prior_cube}.dat\
+filename=${prior_cube} key1=cdp,${mincdp},${inccdp},${ncdp}\
+key2=ep,${minep},${incep},${nep} ke3=mark,1,1,${num_runs} \
+'cat ${analyzer_in}/{prior_real}.txt'
+
+cat ${analyzer_in}/${post_real}.su | suswapbytes |\
+bhpwritecube init=yes pathlist=${datasets_dir}/${post_cube}.dat\
+filename=${post_cube} key1=cdp,${mincdp},${inccdp},${ncdp}\
+key2=ep,${minep},${incep},${nep} ke3=mark,1,1,${num_runs} \
+'cat ${analyzer_in}/{post_real}.txt'
+
+echo "extract the mean models"
+cp ${datasets_dir}/default.dat ${datasets_dir}/${prior_cube_mean}.dat
+cp ${datasets_dir}/default.dat ${datasets_dir}/${post_cube_mean}.dat
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${datasets_dir}/${prior_cube}.dat\
+filename=${prior_cube} | deliveryAnalyser --wait\
+--BHPcommand ${seismic_dir}/{prior_mean}.txt --full-means > ${analyzer_out}/${prior_mean}.su
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${datasets_dir}/${post_cube}.dat\
+filename=${post_cube} | deliveryAnalyser --wait\
+--BHPcommand ${seismic_dir}/{post_mean}.txt --full-means > ${analyzer_out}/${post_mean}.su
+
+echo "write mean cubes"
+cp ${datasets_dir}/default.dat ${datasets_dir}/${prior_cube_mean}.dat
+cp ${datasets_dir}/default.dat ${datasets_dir}/${post_cube_mean}.dat
+
+bhpio delete=yes pathlist=${datasets_dir}/${prior_cube_mean}.dat filename=${prior_cube_mean}
+bhpio delete=yes pathlist=${datasets_dir}/${post_cube_mean}.dat filename=${post_cube_mean}
+
+bhpwritecube < ${analyzer_out}/${prior_mean}.su stdin_endian=1 endian=1 key1=ep,${minep},${incep},${nep}\
+key2=cdp,${mincdp},${inccdp},${ncdp} pathlist=${datasets_dir}/${prior_cube_mean}.dat\
+init=yes filename=${prior_cube_mean}
+
+bhpwritecube < ${analyzer_out}/${post_mean}.su stdin_endian=1 endian=1 key1=ep,${minep},${incep},${nep}\
+key2=cdp,${mincdp},${inccdp},${ncdp} pathlist=${datasets_dir}/${post_cube_mean}.dat\
+init=yes filename=${post_cube_mean}
+
+echo "Geostatistical Analysis"
+echo "Net Sand and Net Hydrocarbon Distribution"
+echo "Obtain P10, P50 and P90"
+echo "Only analyze selected layers"
+prop1=net-sand
+prop2=net-hydrocarbon
+min1=0
+max1=50
+min2=0
+max2=60
+
+for ((  jj = 0 ;  jj < ${#layers[*]};  jj++  ))
+do
+  echo "layers ${layers[$jj]}"
+  analyze = ${layers[$jj]}
+  if analyze = "yes"
+  then
+    layernum=jj
+
+    echo "Priors"
+    deliveryAnalyser --histogram ${prop1} ${layernum} < ${analyzer_in}/${prior_real}.su > layer_${layernum}_prior_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 10 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P90_prior_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 50 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P50_prior_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 90 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P10_prior_NS.txt
+    deliveryAnalyser --mean ${prop1} ${layernum} 90 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_mean_prior_NS.txt
+
+    dliveryAnalyser --histogram ${prop2} ${layernum} < ${analyzer_in}/${prior_real}.su > layer_${layernum}_prior_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 10 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P90_prior_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 50 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P50_prior_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 90 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_P10_prior_HC.txt
+    deliveryAnalyser --mean ${prop2} ${layernum} 90 < ${analyzer_in}/${prior_real}.su > layer_${layernum}_mean_prior_HC.txt
+
+    echo "Posts"
+    deliveryAnalyser --histogram ${prop1} ${layernum} < ${analyzer_in}/${post_real}.su > layer_${layernum}_post_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 10 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P90_post_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 50 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P50_post_NS.txt
+    deliveryAnalyser --quantile ${prop1} ${layernum} 90 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P10_post_NS.txt
+    deliveryAnalyser --mean ${prop1} ${layernum} 90 < ${analyzer_in}/${post_real}.su > layer_${layernum}_mean_post_NS.txt
+
+    dliveryAnalyser --histogram ${prop2} ${layernum} < ${analyzer_in}/${post_real}.su > layer_${layernum}_post_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 10 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P90_post_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 50 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P50_post_HC.txt
+    deliveryAnalyser --quantile ${prop2} ${layernum} 90 < ${analyzer_in}/${post_real}.su > layer_${layernum}_P10_post_HC.txt
+    deliveryAnalyser --mean ${prop2} ${layernum} 90 < ${analyzer_in}/${post_real}.su > layer_${layernum}_mean_post_HC.txt
+
+  if
+done

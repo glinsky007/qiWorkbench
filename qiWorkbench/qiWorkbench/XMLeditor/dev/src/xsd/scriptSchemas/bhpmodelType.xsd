@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpmodelType">
+    <xsd:all>
+      <xsd:element name="verbose" type="bitBoolType" minOccurs="0" default="0"/>
+      <xsd:element name="null" type="subbable_float" minOccurs="0" default="-999.25"/>
+      <xsd:element name="mfile" type="subbable_anyURI" minOccurs="1" default=""/>
+      <xsd:element name="hfile" type="subbable_anyURI" minOccurs="0" default="horizons"/>
+      <xsd:element name="tmodel" type="subbable_anyURI" minOccurs="0" default="time_model"/>
+      <xsd:element name="dmodel" type="subbable_anyURI" minOccurs="0" default="depth_model"/>
+      <xsd:element name="pathlist" type="subbable_anyURI" minOccurs="0" default="time_model.dat"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,299 @@
+Buildfile: build.xml
+     [echo] Checking tag.name propety...
+     [echo] property tag.name is not set, defaulting to 'dev'
+     [echo] Checking keystore.name propety...
+     [echo] property keystore.name is not set, defaulting to 'thawte_houpet'
+
+copy_test_resources:
+
+create_dirs:
+
+copy_resources:
+
+compileApp:
+    [javac] Compiling 1 source file to /scratch/repos/geographics/dev/build/classes
+    [javac] /scratch/repos/geographics/dev/src/com/bhpb/geographics/GeoPanel.java
+
+compileTests:
+
+test:
+     [echo] Setting sysproperty java.awt.headless=${java.awt.headless}
+    [junit] Running com.bhpb.geographics.GeoPanelFactoryTest
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] WARNING: Cannot set geoPanel.visRect to a Rectangle with width or height == 0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] WARNING: Cannot set geoPanel.visRect to a Rectangle with width or height == 0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ResizeListener2 componentResized
+    [junit] INFO: Received null or 0 height/width VisibleRect, skipping panel.setVisibleRect
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Original affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Previous visibleRect was: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc lr: 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: at: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc lr: 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in view coords) is: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in world coords) is: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: changeScale == false
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Original affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Previous visibleRect was: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc lr: 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: at: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc lr: 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in view coords) is: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in world coords) is: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: changeScale == false
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Original affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Previous visibleRect was: x: 0.0, 0.0, 500.0, 500.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc lr: 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: at: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc lr: 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in view coords) is: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in world coords) is: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: changeScale == false
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: New JScrollPane value picked, repainting GeoPanel...
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: Setting visRect: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Original affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Previous visibleRect was: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc lr: 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: at: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc loc: 0.0, 0.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc lr: 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in view coords) is: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in world coords) is: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: changeScale == false
+    [junit] Apr 10, 2008 2:06:13 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.GeoPanel zoom
+    [junit] INFO: Zoom detected: 163.0, 209.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.GeoPanel zoom
+    [junit] INFO: Zooming to: 163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Original affineTransform: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: Previous visibleRect was: x: 0.0, 0.0, 535.0, 515.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc loc: 163.0, 209.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc lr: 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: at: 0.0, 0.0, 1.0, 1.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc loc: 163.0, 209.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc lr: 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: vc: x: 163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 getWC
+    [junit] INFO: wc: x: 163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in view coords) is: x: 163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New visibleRect (in world coords) is: x: 163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: changeScale == true
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.rasterizer.RasterizerContext2 setVisibleRect
+    [junit] INFO: New affineTransform: -163.0, -209.0, 4.0, 3.4722222222222223
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.GeoPanel zoom
+    [junit] INFO: new scaled width, height: 2000, 1736
+    [junit] Apr 10, 2008 2:06:15 PM com.bhpb.geographics.GeoPanel zoom
+    [junit] INFO: Scrolling to:163.0, 209.0, 125.0, 144.0
+    [junit] Apr 10, 2008 2:06:16 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:16 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:16 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:16 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint
+    [junit] Apr 10, 2008 2:06:20 PM com.bhpb.geographics.ScrollPaneAdjustmentListener adjustmentValueChanged
+    [junit] INFO: geoPanel transform change locked, skipping repaint

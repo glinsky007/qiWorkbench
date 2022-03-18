@@ -1,0 +1,5 @@
+#Thu Jan 24 18:34:08 CST 2008
+build.number=20080124-1834
+needs.restart=true
+component.name=waveletDecomp.jar
+jre.required=1.5.0

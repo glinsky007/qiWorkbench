@@ -1,0 +1,111 @@
+<!-- Delegating build script, used by buildWar's build.xml to build the qiWorkbench.
+     Note that the basedir is set to the checked out project -->
+
+<project name="build-qiWorkbench1.0"
+        default="build"
+        basedir="../../../qiWb/dev">
+
+<!-- svnant lib -->
+<property name="svnant.lib" value="/opt/ant/lib" />
+<property name="svnant.jar" value="${svnant.lib}/svnant.jar" />
+<property name="svnClientAdapter.jar" value="${svnant.lib}/svnClientAdapter.jar" />
+<property name="svnjavahl.jar" value="${svnant.lib}/svnjavahl.jar" />
+
+<!-- path to the svnant libraries. Usually they will be located in ANT_HOME/lib -->
+<path id="svn.classpath">
+<pathelement location="${svnjavahl.jar}" />
+<pathelement location="${svnant.jar}" />
+<pathelement location="${svnClientAdapter.jar}" />
+</path>
+
+<!-- load the svn task -->
+<taskdef name="svn" classname="org.tigris.subversion.svnant.SvnTask"/>
+
+    <target name="build">
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Get the latest from SVN -->
+        <svn>
+          <update dir="." />
+        </svn>
+
+	<!-- now, override appserver.properties with one suitable for the cruisecontrol system -->
+        <!-- (the appserver.properties file in SVN is for Windows) -->
+	<echo message="Copying appserver.properties from ${qiwbBuilder.dir}/appserver.properties to appserver.properties"/>
+        <copy file="${qiwbBuilder.dir}/appserver.properties" tofile="${basedir}/appserver.properties" />
+
+        <!-- Call the target that does everything -->
+        <!-- TODO: invoke 'test' target which currently break build in cruisecontrol (without test info) -->
+        <!-- ant antfile="build.xml" target="compileApp"/-->
+        <ant antfile="build.xml" target="cleanDeploy"/>
+
+	<!-- finally, copy the built war into ../buildWar/dist -->
+        <copy file="dist/qiWorkbench.war" tofile="${qiwbBuilder.dir}/dist/qiWorkbench.war" />
+        <copy file="${qiwbBuilder.dir}/config/qiWbconfig.xml" tofile="${qiwbBuilder.dir}/dist/qiWbconfig.xml" />
+    </target>
+
+    <target name="gen-compAPI-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Get the latest from SVN -->
+        <svn>
+          <update dir="." />
+        </svn>
+
+        <ant antfile="build.xml" target="gen-compAPI-jar"/>
+
+	<!-- finally, copy the compAPI jar into all the project lib directories -->
+        <delete file="${basedir}/../../AmpExt/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../Delivery/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../DeliveryLite/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../WaveletDecomp/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../bhp2Dviewer/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../bhpViewer/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../qiDataConverter/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../qiProjectManager/dev/lib/qiwbCompAPI.jar" />
+        <delete file="${basedir}/../../XmlEditor/dev/lib/qiwbCompAPI.jar" />
+
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../AmpExt/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../Delivery/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../DeliveryLite/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../WaveletDecomp/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../bhp2Dviewer/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../bhpViewer/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../qiDataConverter/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../qiProjectManager/dev/lib/" />
+        <copy file="${basedir}/dist/qiwbCompAPI.jar" todir="${basedir}/../../XmlEditor/dev/lib/" />
+    </target>
+
+    <target name="gen-anttasks-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Get the latest from SVN -->
+        <svn>
+          <update dir="." />
+        </svn>
+
+        <ant antfile="build.xml" target="gen-anttasks-jar"/>
+
+	<!-- finally, copy the anttasks jar into all the project lib directories -->
+        <delete file="${basedir}/../../AmpExt/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../Delivery/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../DeliveryLite/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../WaveletDecomp/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../bhp2Dviewer/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../bhpViewer/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../qiDataConverter/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../qiProjectManager/dev/lib/anttasks.jar" />
+        <delete file="${basedir}/../../XmlEditor/dev/lib/anttasks.jar" />
+
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../AmpExt/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../Delivery/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../DeliveryLite/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../WaveletDecomp/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../bhp2Dviewer/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../bhpViewer/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../qiDataConverter/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../qiProjectManager/dev/lib/" />
+        <copy file="${basedir}/dist/anttasks.jar" todir="${basedir}/../../XmlEditor/dev/lib/" />
+    </target>
+
+</project>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="superbandsnrType">
+    <xsd:all>
+      <xsd:element name="verbose" minOccurs="0" type="bitBoolType" default="1"/>
+      <xsd:element name="beg" type="subbable_float" minOccurs="0" default="0.0"/>
+      <xsd:element name="end" type="subbable_float" minOccurs="0" default="1.0"/>
+      <xsd:element name="nbbands" type="subbable_integer" minOccurs="0" default="1"/>
+      <xsd:element name="band" type="subbable_integer" minOccurs="0" default="1"/>
+      <xsd:element name="suwav" type="subbable_anyURI" minOccurs="0" default=""/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

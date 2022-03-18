@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+    <mapID target="Introhtml" url="html/introduction.html"/>
+
+    <mapID target="NewLogWinOption" url="file/Item_OpenNewLogWin_Option.html"/>
+	<mapID target="LoadDataOption" url="file/Item_LoadData_Option.html"/>
+	<mapID target="SaveProjectOption" url="file/Item_SaveProject_Option.html"/>
+	<mapID target="LoadProjectOption" url="file/Item_LoadProject_Option.html"/>
+	
+	<mapID target="EditCurveOption" url="edit/Item_EditCurve_Option.html"/>
+	<mapID target="EditTrackOption" url="edit/Item_EditTrack_Option.html"/>
+	<mapID target="EditMarkerOption" url="edit/Item_EditMarker_Option.html"/>
+	
+	<mapID target="ViewAllOption" url="view/Item_ViewAll_Option.html"/>
+	<mapID target="ZoomInOption" url="view/Item_ZoomIn_Option.html"/>
+	<mapID target="ZoomOutOption" url="view/Item_ZoomOut_Option.html"/>
+	<mapID target="VerticalAxisOption" url="view/Item_verticalAxis_Option.html"/>	
+			
+	<mapID target="CreateTrackOption" url="action/Item_CreateTrack_Option.html"/>
+	<mapID target="CreateMarkerOption" url="action/Item_CreateMarker_Option.html"/>
+	<mapID target="CreateFillOption" url="action/Item_CreateFill_Option.html"/>
+	<mapID target="CreateLithOption" url="action/Item_CreateLith_Option.html"/>	
+	
+	<mapID target="MeasureOption" url="tool/Item_Measure_Option.html"/>
+	<mapID target="ScaleOption" url="tool/Item_Scale_Option.html"/>
+	<mapID target="TemplatesOption" url="tool/Item_Template_Option.html"/>
+</map>

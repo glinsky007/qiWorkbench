@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Build file for the DeliveryLite qiComponent -->
+
+<!--  Tasks:
+    This ant script defines project-specific variables and the targets:
+
+    sign-jar - sign the jar produced by gen-jar using the Thawte certificate.
+
+    See ${proj.dep.dir}/qiwb_base.xml for general targets such as findbugs, javadoc, pmd, zipSrc
+-->
+
+<!-- Attn: the following project element declares several xml namespaces.  These are copied from Netbeans'
+     nbproject/build-impl.xml Ant build script, and serve as a workaround for a bug which would
+     otherwise not allow a Netbeans project to be created from this build script, because it would
+     fail validation in that IDE.  These namespaces serve no other purpose here.  -->
+
+<project name="delivery" default="cleanDistrib" basedir="." xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:j2seproject2="http://www.netbeans.org/ns/j2se-project/2" xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+
+    <!-- External property file used in the build -->
+    <property file="./build.properties"/>
+    <property environment="env"/>
+    <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+
+    <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+    <import file="${proj.dep.dir}/qicomp_base.xml"/>
+    <property name="xml.path"         value="xml"/>
+    <property name="icon.path"        value="images"/>
+    <!-- Rebuilding the jaxb files requires the Java Web Services Platform 2.0 -->
+    <property name="jaxb.home"       location="/scratch/jaxb-ri-20070917"/>
+
+    <!-- see ${proj.dep.dir}/qicompbase.xml and qiwb_base.xml for ant target definitions -->
+
+    <!-- Ant Targets listed in alphabetical order       -->
+    <!-- See the top of this script for a complete list -->
+
+    <target name="post-jar">
+        <copy todir="${dist.dir}">
+            <fileset dir="${qi.common.lib.dir}">
+                <include name="geoGraphicsLib.jar"/>
+            </fileset>
+            <fileset dir="${lib.dir}">
+                <include name="commons-validator-1.3.1.jar"/>
+                <include name="jaxb-api.jar"/>
+                <include name="jaxb-impl.jar"/>
+                <include name="jsr173_1.0_api.jar"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="copy_resources" depends="run-anttasks" description="Copies runtime resources">
+      <copy todir="${classes.dir}" includeEmptyDirs="no">
+        <fileset dir="${src.dir}">
+        <patternset>
+          <include name="**/*.properties"/>
+          <include name="${icon.path}/**"/>
+          <include name="${xml.path}/**"/>
+        </patternset>
+        </fileset>
+      </copy>
+    </target>
+
+    <taskdef name="xjc" classname="com.sun.tools.xjc.XJCTask">
+        <classpath>
+            <fileset dir="${lib.dir}" includes="jaxb-xjc.jar"/>
+        </classpath>
+    </taskdef>
+
+    <!-- TODO use removeOldOutput attribute to remove classes which no longer
+         correspond to schema elements -->
+    <target name="jaxb">
+        <xjc
+            schema="${src.dir}/xsd/deliveryLite.xsd"
+            package="com.bhpb.xsdparams.delivery"
+            destdir="${src.dir}"/>
+    </target>
+
+    <!-- End Ant target definitions -->
+</project>

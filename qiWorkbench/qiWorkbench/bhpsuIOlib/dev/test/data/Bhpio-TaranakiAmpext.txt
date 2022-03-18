@@ -1,0 +1,15 @@
+Opening taranaki_ampext.dat
+FILE: path=/scratch/qiProjects/demo///seismic, filename=taranaki_ampext exists
+taranaki_ampext is HORIZON data, stored in CROSS-SECTION order
+taranaki_ampext is written in LITTLE_ENDIAN format
+UNITS are seconds
+Traces per Bin: 1
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /scratch/qiProjects/demo///seismic/taranaki_ampext_0001.su
+Number of Horizons: 6
+Number of Header Keys: 3
+  Name: ep, Min: 1, Max: 1, Incr: 1
+  Name: cdp, Min: 1, Max: 12859, Incr: 1
+  Name: tracl, Min: 1, Max: 6, Incr: 1
+HORIZONS: area  width  amp  p1  p2  p3

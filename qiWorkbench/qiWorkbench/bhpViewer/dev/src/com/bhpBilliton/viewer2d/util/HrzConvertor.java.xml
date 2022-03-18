@@ -1,0 +1,195 @@
+
+package com.bhpBilliton.viewer2d.util;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.util.StringTokenizer;
+
+import com.gwsys.xmlhorizon.reader.DataConstants;
+import com.gwsys.xmlhorizon.reader.HorizonDataWriter;
+import com.gwsys.xmlhorizon.reader.HorizonDescription;
+import com.gwsys.xmlhorizon.reader.HorizonField;
+import com.gwsys.xmlhorizon.reader.HorizonMetaData;
+import com.gwsys.xmlhorizon.reader.SimpleHorizon;
+import com.gwsys.xmlhorizon.reader.SimpleHorizonDataSource;
+
+/**
+ *  Convertor from Hrz format to XML data horizon
+ *
+ * @author     not attributable
+ * @created    July 7, 2003
+ * @version    1.0
+ */
+public class HrzConvertor
+{
+
+  private String _from = null;
+  private String _to = null;
+
+  /**
+   *  Creates convertor
+   */
+  public HrzConvertor() { }
+
+  /**
+   *  Description of the Method
+   *
+   * @param  str  Description of the Parameter
+   * @return      Description of the Return Value
+   */
+  private HorizonDescription parseHeader( String str )
+  {
+    HorizonDescription desc = new HorizonDescription();
+
+    StringTokenizer stk = new StringTokenizer( str, ">" );
+    int id = 0;
+    System.out.println( "Header" );
+    while ( stk.hasMoreTokens() )
+    {
+      String strTmp = stk.nextToken();
+      int index = strTmp.indexOf( "<" ) + 1;
+      if ( index > 0 && index < strTmp.length() )
+      {
+        strTmp = strTmp.substring( index ).trim();
+
+        if ( strTmp.length() > 0 )
+        {
+          if ( strTmp.indexOf( " " ) != -1 )
+          {
+            System.out.println( "Can't use space in the key!!! " + strTmp );
+            return null;
+          }
+          desc.addField( new HorizonField( strTmp, DataConstants.CG_DF_DOUBLE, id++ ) );
+          System.out.println( "Field" + id + ": " + strTmp );
+        }
+
+      }
+    }
+
+    return desc;
+  }
+
+  /**
+   *  Convert data
+   *
+   * @param  args  args
+   */
+  public void convert( String[] args )
+  {
+    if ( !parseArgs( args ) )
+    {
+      return;
+    }
+    HorizonDescription desc = null;
+    SimpleHorizon horizon = null;
+
+    try
+    {
+      FileReader inputFile = new FileReader( _from );
+      BufferedReader in = new BufferedReader( inputFile );
+
+      if ( in.ready() )
+      {
+        desc = parseHeader( in.readLine() );
+
+        if ( desc != null )
+        {
+          horizon = new SimpleHorizon( "Horizon", desc );
+        }
+      }
+
+      int id = 0;
+      int countFields = desc.size();
+
+      while ( in.ready() )
+      {
+
+        String line = in.readLine();
+        HorizonMetaData meta = new HorizonMetaData( id++, countFields );
+
+        StringTokenizer stk = new StringTokenizer( line, " " );
+        int index = 0;
+
+        while ( stk.hasMoreTokens() )
+        {
+
+          String strTmp = stk.nextToken().trim();
+          if ( strTmp.length() == 0 )
+          {
+            continue;
+          }
+
+          if ( index < countFields )
+          {
+            meta.putFieldValue( index++, Double.valueOf( strTmp ).doubleValue() );
+          }
+        }
+        horizon.addMetaData( meta );
+      }
+    }
+    catch ( java.io.FileNotFoundException e )
+    {
+      System.out.println( e.getMessage() );
+      return;
+    }
+    catch ( java.io.IOException e )
+    {
+      System.out.println( e.getMessage() );
+      return;
+    }
+    if ( horizon != null && desc != null )
+    {
+
+      SimpleHorizonDataSource source = new SimpleHorizonDataSource( desc );
+      source.getHorizons().add( horizon );
+
+      HorizonDataWriter writer = new HorizonDataWriter();
+
+      try
+      {
+        writer.saveDataSource( _to, source );
+      }
+      catch ( java.io.IOException e )
+      {
+        System.out.println( e.getMessage() );
+        return;
+      }
+      System.out.println( "Done!" );
+    }
+  }
+
+  /**
+   *  Description of the Method
+   *
+   * @param  args  Description of the Parameter
+   * @return       Description of the Return Value
+   */
+  private boolean parseArgs( String[] args )
+  {
+
+    if ( args.length < 2 )
+    {
+      System.out.println(
+          "Usage: HrzConvertor <input_file> <output_file>" );
+      System.out.println( "Example: java -ms128m -mx384m -cp xmlhorizon.jar HrzConvertor top.hrz top.xnt" );
+      return false;
+    }
+    else
+    {
+      _from = args[0];
+      _to = args[1];
+    }
+    return true;
+  }
+
+  /**
+   *  The main program for the HrzConvertor class
+   *
+   * @param  args  The command line arguments
+   */
+  public static void main( String[] args )
+  {
+    HrzConvertor convertor = new HrzConvertor();
+    convertor.convert( args );
+  }
+
+}

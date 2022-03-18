@@ -1,0 +1,1 @@
+This is a jar included to allow Matisse to utilize custom Swing components found in the geoGraphicsLib.jar, such as LineColorButton.  It is automatically updated by the build script.

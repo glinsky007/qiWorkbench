@@ -1,0 +1,44 @@
+<!-- Delegating build script, used by buildWar's build.xml to build the qiWorkbench.
+     Note that the basedir is set to the checked out project -->
+
+<project name="build-qiProjectManager"
+        default="build"
+        basedir="../../../qiProjectManager/dev">
+
+<!-- svnant lib -->
+<property name="svnant.lib" value="/opt/ant/lib" />
+<property name="svnant.jar" value="${svnant.lib}/svnant.jar" />
+<property name="svnClientAdapter.jar" value="${svnant.lib}/svnClientAdapter.jar" />
+<property name="svnjavahl.jar" value="${svnant.lib}/svnjavahl.jar" />
+
+<!-- path to the svnant libraries. Usually they will be located in ANT_HOME/lib -->
+<path id="svn.classpath">
+<pathelement location="${svnjavahl.jar}" />
+<pathelement location="${svnant.jar}" />
+<pathelement location="${svnClientAdapter.jar}" />
+</path>
+
+<!-- load the svn task -->
+<taskdef name="svn" classname="org.tigris.subversion.svnant.SvnTask"/>
+
+    <target name="build">
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Get the latest from SVN -->
+        <svn>
+          <update dir="." />
+        </svn>
+
+        <!-- Call the target that does everything -->
+        <ant antfile="build.xml" target="cleanDistrib"/>
+
+	<!-- finally, copy the distribution files into ../buildWar/dist/qiComponents -->
+        <copy todir="${qiwbBuilder.dir}/dist/qiComponents">
+          <fileset dir="${basedir}/dist">
+            <include name="**/*.xml"/>
+            <include name="**/*.jar"/>
+          </fileset>
+        </copy>
+    </target>
+
+</project>

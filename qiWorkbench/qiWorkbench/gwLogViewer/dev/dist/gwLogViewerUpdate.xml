@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component timestamp="20071108-2153" downloadsize="591983" needsrestart="true" codenamebase="com.gwsys.welllog.LogViewAgent">
+   <manifest QiWorkbench-Component="gwLogViewer.jar" QiWorkbench-Component-Name="gwLogViewer" QiWorkbench-Component-Specification-Version="1.1" QiWorkbench-Component-Workbench-Version-Dependencies="1.2" QiWorkbench-Component-Provider="g-w-systems.com" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Log Data Analysis." QiWorkbench-Component-Component-Dependencies="qiDataIO-1.0.jar,jxl.jar,gwRockModule.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+   ]]>
+   </license>
+</component>

@@ -1,0 +1,176 @@
+package com.bhpBilliton.viewer2d.dataAdapter;
+
+import java.awt.Frame;
+import javax.swing.filechooser.FileFilter;
+import java.awt.Container;
+import javax.swing.JFileChooser;
+import java.io.File;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+
+import com.bhpBilliton.viewer2d.data.EventDataSaver;
+import com.bhpBilliton.viewer2d.ui.OpenDataPanel;
+import com.bhpBilliton.viewer2d.util.GenericFileFilter;
+//import java.io.OutputStream;
+//import java.io.BufferedOutputStream;
+//import java.io.FileOutputStream;
+//import java.io.PrintWriter;
+//import java.io.IOException;
+//import java.awt.FileDialog;
+//import java.io.FilenameFilter;
+
+/**
+ *  A fileChooser for only XML -Horizon Files. This chooser allows to open a
+ *  Horizon data file and also persist an Horizon data into a file in XML format
+ *
+ * @author     Ruby Varghese
+ * @created    June 16, 2003
+ * @version    1.0
+ */
+
+public class XmlHorizonChooser extends LocalSeismicChooser implements EventDataSaver
+{
+  private JFileChooser _fc;
+
+  /**
+   *  Constructs the XmlHorizonChooser for the specified OpenDataPanel
+   *
+   * @param  parent  Container
+   * @param  p       OpenDataPanel
+   */
+  // Changed Frame to Container
+  public XmlHorizonChooser(Container parent, OpenDataPanel p )
+  {
+    super( parent, p );
+  }
+
+  /**
+   *  Sets the dataChooserVisible attribute of the XmlHorizonChooser
+   *
+   * @param  v  The new dataChooserVisible value
+   */
+  public void setDataChooserVisible( boolean v )
+  {
+    if ( v )
+    {
+
+      String[] eventExtensions = new String[]{"xhz"};
+      FileFilter eventFilter = new GenericFileFilter( eventExtensions, "Horizon data (*.xhz)" );
+
+      if ( _fc == null )
+      {
+
+        _fc = new JFileChooser();
+        if (com.gwsys.viewer3d.util.ViewerUtils.getDataDirectory()!=null)
+          _fc.setCurrentDirectory(com.gwsys.viewer3d.util.ViewerUtils.getDataDirectory());
+        _fc.addChoosableFileFilter( eventFilter );
+      }
+
+      _fc.setDialogTitle( "Select Horizon Data Files or Events" );
+      _fc.setMultiSelectionEnabled( false );
+
+      _fc.showOpenDialog( this.getParent() );
+
+      _fc.approveSelection();
+
+      File selFile = _fc.getSelectedFile();
+
+      this.setFilename( null );
+
+      if ( selFile != null && ( eventFilter.accept( selFile ) ) )
+      {
+        //set the basepath
+        this.setFilename( selFile.getAbsolutePath() );
+
+        openSelectedData();
+      }
+
+    }
+  }
+
+  /**
+   *  Saves the eventDataSource into an xml format inside a file
+   *
+   * @param  headers     ArrayList of headers
+   * @param  eventData   ArrayList of eventData. Each eventData has an array of
+   *      doubles
+   * @param  cgAttr      Description of the Parameter
+   * @param  fileName    Description of the Parameter
+   * @return             Description of the Return Value
+   * @throws  Exception  Description of the Exception
+   */
+
+  public String saveEventDataToFile(ArrayList layers, String fileName)
+       throws Exception
+  {
+
+    Frame parentFrame = new Frame();
+    String[] eventExtensions = new String[]{"xhz"};
+    FileFilter eventFilter = new GenericFileFilter( eventExtensions, "Horizon data (*.xhz)" );
+
+    JFileChooser fc = new JFileChooser();
+    if ( fileName != null )
+    {
+      fc.setSelectedFile( new File( fileName ) );
+    }else
+      fc.setCurrentDirectory(com.gwsys.viewer3d.util.ViewerUtils.getDataDirectory());
+    fc.addChoosableFileFilter( eventFilter );
+    fc.setDialogTitle( "Save Horizon Data Files or Events" );
+    fc.setMultiSelectionEnabled( false );
+    int fcReturn = fc.showSaveDialog( parentFrame );
+
+    if ( fcReturn == JFileChooser.CANCEL_OPTION )
+    {
+      return fileName;
+    }
+    File selFile = fc.getSelectedFile();
+    if ( selFile == null )
+    {
+      throw ( new Exception( "Null selected file." ) );
+    }
+    if ( !selFile.getName().endsWith( ".xhz" ) && !selFile.exists() )
+    {
+      selFile = new File( selFile.getAbsolutePath() + ".xhz" );
+    }
+    //System.out.println( "selected file = " + selFile );
+
+    if ( selFile.exists() )
+    {
+      int saveApproval = JOptionPane.showConfirmDialog(
+          parentFrame, selFile.getAbsolutePath() + " already exits. \n" + "Do you want to replace it?",
+          "Save Horizon as.....", JOptionPane.YES_NO_OPTION );
+
+      if ( saveApproval == JOptionPane.NO_OPTION )
+      {
+        return fileName;
+      }
+      if ( eventFilter.accept( selFile ) )
+      {
+        XmlHorizonWriter.writeHorizons(selFile.getAbsolutePath(), layers);
+        return selFile.getAbsolutePath();
+      }
+      else
+      {
+        throw ( new Exception( "Bad file name." ) );
+      }
+
+    }
+    else
+    {
+      //create a new file if this file does not already exit
+      selFile.createNewFile();
+      if ( eventFilter.accept( selFile ) )
+      {
+        XmlHorizonWriter.writeHorizons(selFile.getAbsolutePath(), layers);
+        return selFile.getAbsolutePath();
+      }
+      else
+      {
+        //delete the new file if not acceptable by the filter
+        selFile.delete();
+        throw ( new Exception( "Bad file name." ) );
+      }
+
+    }
+  }
+}

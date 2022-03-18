@@ -1,0 +1,1 @@
+jarsigner -keystore ~/thawte_houpet -storepass 4openSeismic qiwb_2Dviewer.jar getKey

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoNameSpace PUBLIC "-//BHP Billiton Petroleum//DTD GEONAMESPACE 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoNameSpace-1.0.dtd"-->
+<geoNameSpace name="SEGYrev0_ASCIIHeader_NameSpace" version="1.0">
+    <fields>
+        <field genericName="ShotpointInfo" actualName="SP1-40"/> 
+    </fields>
+</geoNameSpace>

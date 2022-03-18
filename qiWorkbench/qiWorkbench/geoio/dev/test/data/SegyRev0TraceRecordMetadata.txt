@@ -1,0 +1,667 @@
+
+data record METADATA:class com.bhpb.geoio.datasystems.metadata.DataRecordMetadata,
+ record name=SEGYrev0_TraceBlock,
+ instances=-1,
+ description=
+            Trace header + block of sample traces.
+        ,
+ data format def'n=SEGYrev0_Format.xml<data> METADATA:,
+ type=byte[],
+ item type=java.lang.Byte,
+ capacity=0,
+ offset=0
+
+ <data><fields> METADATA:
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace sequence number within line.,
+ recommended=no,
+ actual name=TH1-4,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=0,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace sequence number within reel - each reel starts with trace number one.,
+ recommended=no,
+ actual name=TH5-8,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=4,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Original field record number.,
+ recommended=no,
+ actual name=TH9-12,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=8,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace number within the original field record,
+ recommended=no,
+ actual name=TH13-16,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=12,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Energy source point number,
+ recommended=no,
+ actual name=TH17-20,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=16,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=CDP ensemble numer,
+ recommended=no,
+ actual name=TH21-24,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=20,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace number within the CDP ensemble - each ensemble starts with trace number one.,
+ recommended=no,
+ actual name=TH25-28,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=24,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace identification code,
+ recommended=no,
+ actual name=TH29-30,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=28,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Number of vertically summed traces yielding this trace.,
+ recommended=no,
+ actual name=TH31-32,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=30,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Number of horizontally stacked traces yielding this trace.,
+ recommended=no,
+ actual name=TH33-34,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=32,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Data use,
+ recommended=no,
+ actual name=TH35-36,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=34,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Distance from source point to receiver group (negative if opposite to direction in which line is shot).,
+ recommended=no,
+ actual name=TH37-40,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=34,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Receiver group elevation,
+ recommended=no,
+ actual name=TH41-44,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=40,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Surface elevation at source,
+ recommended=no,
+ actual name=TH45-48,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=44,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Source depth below surface.,
+ recommended=no,
+ actual name=TH49-52,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=48,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Datum elevation at receiver group,
+ recommended=no,
+ actual name=TH53-56,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=52,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Datum elevation at source,
+ recommended=no,
+ actual name=TH57-60,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=56,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Water depth at source,
+ recommended=no,
+ actual name=TH61-64,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=60,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Water depth at group,
+ recommended=no,
+ actual name=TH65-68,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=64,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Scaler to be applied to all elevations and depths specified in bytes 41-68 to give the real value.,
+ recommended=no,
+ actual name=TH69-70,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=68,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Scaler to be applied to all coordinates specified in bytes 73-99 to give the real value,
+ recommended=no,
+ actual name=TH71-72,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=70,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Source coordinate - X,
+ recommended=no,
+ actual name=TH73-76,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=72,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Source coordinate - Y,
+ recommended=no,
+ actual name=TH77-80,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=76,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Group coordinate - X,
+ recommended=no,
+ actual name=GrpCoordX,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=80,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Group coordinate - Y,
+ recommended=no,
+ actual name=TH85-88,
+ generic type=int,
+ impl type=java.lang.Integer,
+ offset=84,
+ length=4
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Coordinate units,
+ recommended=no,
+ actual name=TH89-90,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=88,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Weathering velocity,
+ recommended=no,
+ actual name=TH91-92,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=90,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Subweathering velocity,
+ recommended=no,
+ actual name=TH93-94,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=92,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Uphole time at source,
+ recommended=no,
+ actual name=TH95-96,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=94,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Uphole time at group,
+ recommended=no,
+ actual name=TH97-98,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=96,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Source static correction,
+ recommended=no,
+ actual name=TH99-100,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=98,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Group static correction,
+ recommended=no,
+ actual name=TH101-102,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=100,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Total static applied.,
+ recommended=no,
+ actual name=TH103-104,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=102,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Lag time A,
+ recommended=no,
+ actual name=TH105-106,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=104,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Lag time B,
+ recommended=no,
+ actual name=TH107-108,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=106,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Delay according time.,
+ recommended=no,
+ actual name=TH109-110,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=108,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Mute time - start,
+ recommended=no,
+ actual name=TH111-112,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=110,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Mute time - end,
+ recommended=no,
+ actual name=TH113-114,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=112,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Number of samples in this trace,
+ recommended=no,
+ actual name=TH115-116,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=114,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sample interval in microseconds for this trace.,
+ recommended=no,
+ actual name=TH117-118,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=116,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Gain type of field instruments,
+ recommended=no,
+ actual name=TH119-120,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=118,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Instrument gain constant.,
+ recommended=no,
+ actual name=TH121-122,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=120,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Instrument early or initial gain (db),
+ recommended=no,
+ actual name=TH123-124,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=122,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Correlated,
+ recommended=no,
+ actual name=TH125-126,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=124,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep frequency at start,
+ recommended=no,
+ actual name=TH127-128,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=126,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep frequency at end,
+ recommended=no,
+ actual name=TH129-130,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=128,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep length in ms.,
+ recommended=no,
+ actual name=TH131-132,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=130,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep type,
+ recommended=no,
+ actual name=TH133-134,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=132,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep trace taper length at start in ms.,
+ recommended=no,
+ actual name=TH135-136,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=134,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Sweep trace taper length at end in ms.,
+ recommended=no,
+ actual name=TH137-138,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=136,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Taper type,
+ recommended=no,
+ actual name=TH139-140,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=138,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Alias filter frequency, if used.,
+ recommended=no,
+ actual name=TH141-142,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=140,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Alias filter slope,
+ recommended=no,
+ actual name=TH143-144,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=142,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Notch filter frequency, if used,
+ recommended=no,
+ actual name=TH145-146,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=144,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Notch filter slope,
+ recommended=no,
+ actual name=TH147-148,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=146,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Low cut frequency, if used,
+ recommended=no,
+ actual name=TH149-150,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=148,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=High cut frequency, if used,
+ recommended=no,
+ actual name=TH151-152,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=150,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Low cut slope,
+ recommended=no,
+ actual name=TH153-154,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=152,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=High cut slope,
+ recommended=no,
+ actual name=TH155-156,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=154,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Year data recorded,
+ recommended=no,
+ actual name=TH157-158,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=156,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Day of year,
+ recommended=no,
+ actual name=TH159-160,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=158,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Hour of day (24 hour clock),
+ recommended=no,
+ actual name=TH161-162,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=160,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Minute of hour,
+ recommended=no,
+ actual name=TH163-164,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=162,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Second of minute,
+ recommended=no,
+ actual name=TH165-166,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=164,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Time basis code,
+ recommended=no,
+ actual name=TH167-168,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=166,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Trace weighting factor,
+ recommended=no,
+ actual name=TH169-170,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=168,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Geophone group number of roll switch position one.,
+ recommended=no,
+ actual name=TH171-172,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=170,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Geophone group number of trace number one within original field record.,
+ recommended=no,
+ actual name=TH173-174,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=172,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Geophone group number of last trace within original field record,
+ recommended=no,
+ actual name=TH175-176,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=174,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Gap size (total number of groups dropped),
+ recommended=no,
+ actual name=TH177-178,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=176,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Overtravel associated with taper at beginning or end of line,
+ recommended=no,
+ actual name=TH179-180,
+ generic type=short,
+ impl type=java.lang.Short,
+ offset=178,
+ length=2
+<field> METADATA:class com.bhpb.geoio.datasystems.metadata.FieldMetadata:
+ kind of field=Vector:
+ description=Unassigned - for optional information,
+ recommended=no,
+ actual name=TH81-240,
+ generic type=byte[],
+ impl type=java.lang.Array,
+ offset=180,
+ length=1<data> METADATA:,
+ type=
+                        ,
+ item type=java.lang.Array,
+ capacity=0,
+ offset=240

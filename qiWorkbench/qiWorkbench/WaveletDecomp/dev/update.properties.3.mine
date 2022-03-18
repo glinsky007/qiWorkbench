@@ -1,0 +1,8 @@
+#Thu May 15 21:12:13 CDT 2008
+build.number=20080515-2112
+>>>>>>>=.r109
+component.name=waveletDecomp.jar
+needs.restart=true
+jre.required=1.5.0
+<<<<<<<=.mine
+=\=\=\=\=\=\=

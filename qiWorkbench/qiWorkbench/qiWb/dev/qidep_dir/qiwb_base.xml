@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Base build file for all qiWorkbench projects -->
+<!-- NOTE: Many targets wil NOT execute without a defined ${proj.dep.dir} (in the project-specific script) -->
+
+<!--  Tasks:
+    clean - Remove classes, build, dist directories
+    cleanDistrib - Deploy a clean build
+    compileApp - Compile application code only.
+    create_dirs - Create the build, dist and javadoc irectories
+    distribute - Distribute signed jar file to qiWorkbench for deployment.
+    findbugs_html - performs static bytecode analysis with Findbugs and generates human-readable output
+    findbugs_xml - performs static bytecode analysis with Findbugs and generates output needed by hudson plugin
+    gen-dist - Create binary distribution: jar files.
+    gen-jar - Generate the component's JAR file
+    groovy - Example target which can inline Groovy or reference Groovy source files
+    javadoc - Build Javadocs for the application.
+    pmd - alternative static code analysis which produces html output in reports/pmd_report.html
+    test - execute the JUnit test suites located in the '${test.src}' directory
+    zipDist - Generate and zip the distribution files.
+    zipDocs - Generate and zip the JavaDocs.
+    zipSrc - Zip the source for the component.
+-->
+
+<project name="qiwb_base">
+
+    <description>Defines the common ant targets used to build and test qiWb and all qiComponents</description>
+
+    <!-- Set up the 'env' prefix for environment variables -->
+    <property environment="env"/>
+
+    <available file="${env.QIDEP_DIR}/property_defaults.xml" property="isFileAvail" />
+    <!-- JE FIELD added echo to see what QIDEP_DIR is -->
+    <echo>env.QIDEP_DIR is ${env.QIDEP_DIR}  ${keystore.name}</echo>
+    <fail unless="isFileAvail" message="Unable to build because the file ${env.QIDEP_DIR}/property_defaults.xml cannot be found.  Please update the qiWb main project and ensure that the contents of its qidep_dir directory have been copied to your $QIDEP_DIR directory." />
+    <!-- JE FIELD needed to import one directory down here if you are building
+	 just inside the qiWb directory. But it is OK if you are building
+         from qiwbBuilder -->
+    <!--    <import file="${env.QIDEP_DIR}/..property_defaults.xml"/> -->
+    <import file="${env.QIDEP_DIR}/property_defaults.xml"/>
+
+    <!-- Needed for ant 'if' task -->
+    <property name="ant-contrib.jar" location="lib/ant-contrib.jar"/>
+    <taskdef resource="net/sf/antcontrib/antcontrib.properties" classpath="${ant-contrib.jar}"/>
+
+    <!-- set the os family for use by the distribute target -->
+    <!-- TODO: why not just use is.windows and is.unix instead? -->
+    <condition property="is.windows">
+        <os family="windows"/>
+    </condition>
+    <condition property="is.unix">
+        <os family="unix"/>
+    </condition>
+
+    <!-- External property file used in the build -->
+    <property file="./src/META-INF/MANIFEST.MF"/>
+
+    <!-- Pulled from the MANIFEST file -->
+    <property name="project.distname" value="${Display-Name}"/>
+    <property name="project.version"  value="${Version}"/>
+
+    <!-- all directories used by base targets, compileApp and compileTests should be defined here -->
+    <property name="build.dir"         location="build"/>
+    <property name="classes.dir"       location="${build.dir}/classes"/>
+    <property name="dist.dir"          location="dist"/>
+    <property name="groovy_test.src"   location="test/groovy"/>
+    <property name="javadoc.dir"       location="doc/api"/>
+    <property name="java.awt.headless" value="${java.awt.headless}"/>
+    <property name="instr.dir"         location="${build.dir}/instrumented_classes"/>
+    <property name="lib.dir"           location="lib"/>
+    <property name="qiw.dir"           location="${qiwb.project}"/>
+    <property name="qiw.lib.dir"       location="${qiw.dir}/web/WEB-INF/lib"/>
+    <property name="report.dir"        location="reports"/>
+    <property name="src.dir"           location="src"/>
+    <property name="test.classes.dir"  location="${build.dir}/testclasses"/>
+    <property name="test.src"          value="test"/>
+    <property name="resources.dir"     value="resources"/>
+    <echo>Variables classes.dir ${classes.dir}  proj.dep.dir ${proj.dep.dir}</echo>
+
+    <!-- test.lib.dir is set to lib for projects which do not have a testlib directory -->
+    <!-- projects which need a seprate test.lib.dir should override this property in the build.xml -->
+    <property name="test.lib.dir"      location="lib"/>
+
+    <property name="update.decriptor"  value="${Display-Name}Update.xml"/>
+
+    <!-- additional variables set from environment variables or properties file -->
+    <property name="groovy.home"       value="${env.GROOVY_HOME}"/>
+    <echo>Groovy home is ${env.GROOVY_HOME}</echo>
+    <property name="jar.cache"         value=".qiworkbench/qicomponents"/>
+    <property name="jarfile.name"      value="${project.distname}"/>
+
+    <!-- build timestamp used by update descriptor for qiComponents -->
+    <tstamp>
+        <format property="buildnumber" pattern="yyyyMMdd-HHmm" />
+    </tstamp>
+
+    <!-- Moved these definitions into qiwb_base.xml as they are now used
+         by component unit tests as well as the qiWb build -->
+
+    <!-- Jakarta Commons JAR files needed by the client -->
+    <property name="Jakarta.HttpClient.jar" value="commons-httpclient-3.0.jar"/>
+    <property name="Jakarta.Codec.jar" value="commons-codec-1.3.jar"/>
+    <property name="Jakarta.Logging.jar" value="commons-logging.jar"/>
+    <property name="XStream.jar" value="xstream-1.3.jar"/>
+    <property name="Activation.jar" value="activation.jar"/>
+    <property name="JMail.jar" value="mail.jar"/>
+    <property name="xom_1.1.jar" value="xom-1.1.jar"/>
+    <property name="XPP3.jar" value="xpp3-1.1.3.4.O.jar"/>
+    <property name="JHelp.jar" value="jhall.jar"/>
+    <property name="SwingLayout.jar" value="swing-layout-1.0.jar"/>
+    <property name="javaws.jar" value="javaws.jar"/>
+    <property name="jobsvc.jar" value="client_filechooser_job_asciiIO.jar"/>
+
+    <target name="setDirectories">
+      <!-- jars built by qiWorkbench projects -->
+      <property name="qi.common.lib.dir" location="${env.QIDEP_DIR}/${tag.name}_libs"/>
+      <!-- pre-built third party jars -->
+      <property name="qi.thirdparty.lib.dir" location="${env.QIDEP_DIR}/lib"/>
+      <echo>qi.common.lib.dir: ${qi.common.lib.dir}</echo>
+      <echo>qi.thirdparty.lib.dir: ${qi.thirdparty.lib.dir}</echo>
+    </target>
+
+    <target name="setClassPaths" depends="setDirectories">
+	    <echo>GOT HERE!</echo>
+
+    <!-- if this path and compile.classpath are not both used, remove one -->
+    <path id="build.classpath">
+        <pathelement path ="${classes.dir}"/>
+    </path>
+
+    <!-- classpath: compile (used by compileApp) -->
+    <path id="compile.classpath">
+        <pathelement path ="${classes.dir}"/>
+        <fileset dir="${qi.common.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="${qi.thirdparty.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+    <!-- classpath: groovy_test (used by compileTests) -->
+    <path id="groovy_test.classpath">
+	    <!-- JE FIELD modified location of groovy jar file for my install -->
+	    <!-- <path location="${groovy.home}/embeddable/groovy-all-1.1-rc-2.jar"/> -->
+        <path location="${groovy.home}/embeddable/groovy-all-2.4.21.jar"/>
+        <path location="${proj.dep.dir}/lib/junit.jar"/>
+        <pathelement path="${classes.dir}"/>
+    </path>
+
+    <!-- classpath: test (also used by compileTests) -->
+    <!-- includes the compilation classpath as well as any project-specific libraries in test.lib.dir -->
+    <path id="test.classpath">
+        <path refid="compile.classpath"/>
+        <fileset dir="${test.lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+    <!-- End classpath definitions -->
+    </target>
+
+    <!-- Begin testing and static code analysis definitions -->
+    <!-- EMMA coverage reports configuration -->
+    <property name="coverage.dir" location="reports/coverage"/>
+
+    <!-- Emma (test coverage) directory; contains emma.jar and emma_ant.jar -->
+    <property name="emma.dir" location="${proj.dep.dir}/lib"/>
+    <path id="emma.lib">
+      <pathelement location="${emma.dir}/emma.jar"/>
+      <pathelement location="${emma.dir}/emma_ant.jar"/>
+    </path>
+
+    <!-- groovy is used by some custom ant targets as well as unit tests -->
+    <property name="groovy.dir" location="${groovy.home}/lib"/>
+    <path id="groovy.lib">
+      <pathelement location="${groovy.dir}/groovy-1.0.jar"/>
+    </path>
+
+    <!-- PMD (static code analysis) directory; contains pmd-4.0.jar -->
+    <path id="pmd.classpath">
+        <fileset dir="${proj.dep.dir}/lib">
+            <include name="pmd-4.2.4.jar"/>
+            <include name="jaxen-1.1.1.jar"/>
+            <include name="asm-3.1.jar"/>
+        </fileset>
+    </path>
+
+    <!-- findbugs (static code analysis) directory; contains findbugs.jar and findbugs-ant.jar -->
+    <path id="findbugs.classpath">
+        <fileset dir="${env.FINDBUGS_HOME}/lib">
+            <include name="findbugs.jar"/>
+            <include name="findbugs-ant.jar"/>
+        </fileset>
+    </path>
+
+    <!-- TEST COVERAGE task definition -->
+    <taskdef resource="emma_ant.properties" classpathref="emma.lib"/>
+    <!-- End testing and static code analysis definitions -->
+
+    <!-- Ant Targets listed in alphabetical order       -->
+    <!-- See the top of this script for a complete list -->
+
+    <target name="all_ci_tasks" description="Perform all tasks related to continuous integration builds, testing and reporting" depends="clean,loadDefaultProperties,setClassPaths,compileApp,compileTests,javadoc,setup_coverage,instrument,pmd,gen-jar,sign-jar,post-jar,findbugs_all,test">
+    </target>
+
+    <!-- create a .dot file showing a graph of ant target dependencies, then createa .ps file from it -->
+    <typedef resource="net/ggtools/grand/antlib.xml" classpath="${proj.dep.dir}/lib/grand-1.8.jar"/>
+    <target name="ant-dep-graph">
+        <grand output="build.dot" buildfile="build_thawte.xml"/>
+        <exec executable="dot" >
+            <arg line="-Tsvg -Gsize=11.69,8.27 -Grotate=90 -o build.svg build.dot"/>
+        </exec>
+    </target>
+
+    <target name="clean" description="delete the build and distribution directories" >
+        <!-- Delete the ${build.dir} and ${dist.dir} directory trees -->
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <delete dir="${report.dir}"/>
+        <delete dir="${javadoc.dir}"/>
+    </target>
+
+    <target name="cleanDistrib" depends="clean,loadDefaultProperties,setClassPaths,gen-dist,distribute">
+
+      <tstamp> 
+        <format property="buildTime" pattern="hh:mm:ss" />
+      </tstamp>
+
+      <echo>Build finished at ${buildTime}</echo>
+    </target>
+
+    <target name="compileApp" depends="create_dirs,copy_resources" description="compile the source " >
+        <echo>tag.name: ${tag.name}</echo>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" source="${jvm.source}" target="${jvm.target}" debug="on" deprecation="on" listfiles="true">
+            <!--To enable specific verbose warnings, uncomment this line -->
+            <!--compilerarg value="-Xlint:unchecked"/-->
+            <classpath refid="compile.classpath"/>
+        </javac>
+    </target>
+
+    <!-- Compile unit and integration tests -->
+    <target name="compileTests" depends="compileApp">
+    <!--echo>groovy.home is: ${groovy.home}</echo>
+    <echo>groovy_test.classpath is: ${groovy_test.classpath}</echo-->
+    
+    <!-- To run groovy unit tests, you must install Groovy and GroovyAnt,
+         then uncomment the following taskdef element -->
+    <!--taskdef name="groovyc" classname="org.codehaus.groovy.ant.Groovyc">
+        <classpath>
+          <path location="${groovy.home}/embeddable/groovy-all-1.1-rc-2.jar"/>
+        </classpath>
+    </taskdef-->
+
+    <!-- To run groovy unit tests, you must install Groovy and GroovyAnt,
+         then uncomment the following groovyc element -->
+        <!--groovyc srcdir="${groovy_test.src}" destdir="${classes.dir}">
+            <classpath refid="groovy_test.classpath"/>
+        </groovyc-->
+        <javac source="${jvm.source}" target="${jvm.target}" debug="true" listfiles="true" srcdir="${test.src}" destdir="${test.classes.dir}">
+            <compilerarg value="-Xlint:unchecked"/>
+            <classpath refid="test.classpath"/>
+        </javac>
+    </target>
+
+    <!-- TODO: if this target is redundant with init, remove one -->
+    <!-- Check timestamp on files -->
+    <target name="create_dirs" depends="">
+        <!-- Create the build directory structure used by compile and dist -->
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${test.classes.dir}"/>
+        <mkdir dir="${report.dir}"/>
+    </target>
+
+    <!-- Distribute the component's JAR, dependent JAR(s) and update descriptor XML (if any) to qiWorkbench for deployment -->
+    <target name="distribute">
+        <if>
+            <os family="windows"/>
+            <then>
+                <copy todir="${env.USERPROFILE}/${jar.cache}">
+                  <fileset dir="${dist.dir}">
+                    <include name="**/*"/>
+                  </fileset>
+                </copy>
+            </then>
+        </if>
+        <if>
+            <os family="unix"/>
+            <then>
+                <copy todir="${env.HOME}/${jar.cache}">
+                  <fileset dir="${dist.dir}">
+                    <include name="**/*"/>
+                  </fileset>
+                </copy>
+            </then>
+        </if>
+    </target>
+
+    <target name="findbugs_all" depends="findbugs_html,findbugs_xml" />
+    <target name="findbugs_xml" >
+        <taskdef name="findbugs" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" classpathref="findbugs.classpath"/>
+        <!-- qietErrors=true supresses warnings about missing classes linked to from qiwbCompAPI.jar -->
+        <findbugs home="${env.FINDBUGS_HOME}"
+              output="xml"
+              outputFile="reports/findbugs.xml"
+              quietErrors="true" >
+            <sourcePath path="${src.dir}" />
+            <class location="${dist.dir}/${jarfile.name}.jar" />
+        </findbugs>
+    </target>
+
+    <target name="findbugs_html" >
+        <taskdef name="findbugs" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" classpathref="findbugs.classpath"/>
+        <!-- qietErrors=true supresses warnings about missing classes linked to from qiwbCompAPI.jar -->
+        <findbugs home="${env.FINDBUGS_HOME}"
+              output="html"
+              outputFile="reports/findbugs.html"
+              quietErrors="true" >
+            <sourcePath path="${src.dir}" />
+            <class location="${dist.dir}/${jarfile.name}.jar" />
+        </findbugs>
+    </target>
+
+    <!-- Create binary distribution -->
+    <target name="gen-dist" depends="gen-jar,sign-jar,post-jar"
+        description="Create binary distribution">
+    </target>
+
+    <!-- Generate component's JAR file -->
+    <target name="gen-jar" depends="compileApp" description="Create component's jar file for distribution">
+        <!-- Create the distribution directory -->
+        <jar destfile="${dist.dir}/${jarfile.name}.jar" whenempty="create" manifest="src/META-INF/MANIFEST.MF">
+          <fileset dir="${classes.dir}"/>
+          <fileset dir="${build.dir}">
+                <include name="**/*.gif"/>
+                <include name="**/*.png"/>
+                <include name="**/*.html"/>
+          </fileset>
+        </jar>
+    </target>
+
+    <!-- sample target demonstrating how to reference a Groovy script from ant -->
+    <target name="groovy" >
+    <taskdef name="groovy" classname="org.codehaus.groovy.ant.Groovy" classpathref="groovy_test.classpath">
+    </taskdef>
+        <groovy src="sample.groovy"/>
+        <groovy>
+          println "This is output from a groovy script included within an ant build script"
+        </groovy>
+    </target>
+
+    <!-- Instrument the application's classes (if coverage enabled) -->
+    <target name="instrument" description="Instrument the source code">
+        <emma enabled="${emma.enabled}">
+            <instr instrpathref="build.classpath"
+                   destdir="${instr.dir}"
+                   metadatafile="${coverage.dir}/metadata.emma"
+                   merge="false">
+                <filter excludes="*Test*"/>
+                <filter excludes="*Suite*"/>
+            </instr>
+        </emma>
+    </target>
+
+    <target name="javadoc" description="Generate API" depends="loadDefaultProperties,setClassPaths">
+        <javadoc destdir="${javadoc.dir}" 
+        packagenames="*" 
+        source="1.5" 
+        failonerror="true"
+            header="&lt;b&gt;QI Workbench Application ${new.project.version}&lt;/b&gt;"
+            windowtitle="${project.title} API Specification"
+            doctitle="qiWorkbench&lt;sup&gt;&lt;font size=-2&gt;TM&lt;/font&gt;&lt;/sup&gt; API Specification (Version ${new.project.version})"
+            bottom="&lt;font size=-1&gt;qiWorkbench is a trademark of BHP Billiton in the US and other countries.&lt;br&gt;Copyright &#169; 2009. All Rights Reserved.&lt;p&gt;Created by BHP Billiton Petroleum.&lt;br&gt;Copyright &#169; 2004-2009. All Rights Reserved.&lt;/font&gt;">
+            <classpath refid="compile.classpath"/>
+            <fileset dir="${src.dir}" >
+                <!-- omit many types of files used by Java help -->
+                <exclude name="help/**/*" />
+                <exclude name="com/bhpb/qiwbHelp/**/*" />
+                <exclude name="**/*.bmp" />
+                <exclude name="**/*.db" />
+                <exclude name="**/*.dtd" />
+                <exclude name="**/*.form" />
+                <exclude name="**/*.gif" />
+                <exclude name="**/*.hs" />
+                <exclude name="**/*.htm" />
+                <exclude name="**/*.html" />
+                <exclude name="**/*.jhm" />
+                <exclude name="**/*.jpg" />
+                <exclude name="**/*.png" />
+                <exclude name="**/*.pl" />
+                <exclude name="**/*.txt" />
+                <exclude name="**/*.xml" />
+                <exclude name="**/*.cmp" />     
+                <exclude name="**/*.xsd" />
+                <exclude name="**/*.xwd" />
+                <exclude name="**/*.properties" />
+                <exclude name="**/*.ccf" />
+                <exclude name="META-INF/MANIFEST.MF" />
+            </fileset>
+        </javadoc>
+    </target>
+
+    <target name="pmd">
+        <taskdef name="pmd" classname="net.sourceforge.pmd.ant.PMDTask" classpathref="pmd.classpath"/>
+        <pmd shortFilenames="true">
+            <ruleset>rulesets/favorites.xml</ruleset>
+            <ruleset>basic</ruleset>
+            <formatter type="html" toFile="reports/pmd_report.html" linePrefix=".line"/>
+            <formatter type="xml" toFile="reports/pmd_report.xml" linePrefix=".line"/>
+            <fileset dir="src">
+                <include name="com/bhpb/**/*.java"/>
+            </fileset>
+        </pmd>
+    </target>
+
+    <target name="run-anttasks" description="Empty target for non-component builds, do nothing">
+    </target>
+
+    <!-- Set up EMMA test coverage -->
+    <target name="setup_coverage" description="Turn on EMMA instrumentation/reporting">
+        <!-- instrumented classes -->
+        <property name="emma.enabled" value="true"/>
+        <delete dir="${instr.dir}"/>
+        <mkdir dir="${instr.dir}"/>
+    </target>
+
+    <!-- As of 12/21/2007, the keystore_path property is no longer used.
+         Instead, this file is to be copied into $QIDEP_DIR by an external process -->
+    <!-- This allows both dev and tags, which are at different depths in the source repository,
+         to both find the security certificate. -->
+    <target name="sign-jar">
+        <signjar jar="${dist.dir}/${jarfile.name}.jar"
+            alias="${keyentry_name}"
+            keystore="${env.QIDEP_DIR}/${keystore.name}"
+            storepass="${keystore_password}" />
+    </target>
+
+    <!-- Run all JUnit tests -->
+    <target name="test" depends="loadDefaultProperties,setClassPaths,copy_test_resources,compileTests">
+        <mkdir dir="${report.dir}/alltests"/>
+        <echo>Setting sysproperty java.awt.headless=${java.awt.headless}</echo>
+        <junit printsummary="true" fork="true" haltonfailure="false"
+        errorproperty="test.errors" failureproperty="tests.failed" showoutput="true">
+            <sysproperty key="basedir" value="${basedir}"/>
+            <sysproperty key="java.awt.headless" value="${java.awt.headless}"/>
+            <classpath>
+                <pathelement location="${instr.dir}"/>
+                <pathelement location="${test.classes.dir}"/>
+                <path refid="test.classpath"/>
+                <path refid="emma.lib"/>
+		<!-- JE FIELD something is wrong with this line so we removed it -->
+		<!--    <path refid="groovy_test.classpath"/> -->
+            </classpath>
+            <jvmarg value="-Demma.coverage.out.file=${coverage.dir}/coverage.emma"/>
+            <jvmarg value="-Demma.coverage.out.merge=true"/>
+            <formatter type="xml" usefile="true"/>
+            <test name="${testcase}" if="testcase" todir="${report.dir}/alltests"/>
+            <batchtest unless="testcase" todir="${report.dir}/alltests">
+                <fileset dir="${test.classes.dir}">
+                    <include name="**/*Test.class"/>
+                </fileset>
+            </batchtest>
+        </junit>
+
+        <!-- generate comprehensive coverage report -->
+        <emma enabled="${emma.enabled}">
+            <property name="report.html.out.encoding" value="UTF-8" />
+            <report sourcepath="${src.dir}" depth="method">
+                <fileset dir="${coverage.dir}">
+                    <include name="metadata.emma"/>
+                    <include name="coverage.emma"/>
+                </fileset>
+                <html outfile="${coverage.dir}/coverage.html"/>
+                <xml outfile="${coverage.dir}/coverage.xml"/>
+            </report>
+        </emma>
+
+        <fail if="test.errors">
+        **** One or more tests have errors. Check the output... ****
+        </fail>
+    </target>
+
+    <target name="zipDist" depends="compileApp">
+      <zip destfile="${dist.dir}/${jarfile.name}-${version.suffix}.zip">
+        <zipfileset dir="dist">
+          <include name="**/*.jar"/>
+          <include name="**/*.xml"/>
+          <!-- do not include this proprietary jar -->
+          <exclude name="**/lmJNIBridge.jar"/>
+        </zipfileset>
+      </zip>
+    </target>
+
+    <target name="zipDocs" depends="compileApp, javadoc">
+      <zip destfile="${dist.dir}/${jarfile.name}-${version.suffix}-apidoc.zip">
+        <zipfileset dir="${javadoc.dir}" prefix="${javadoc.dir}"/>
+      </zip>
+    </target>
+
+    <target name="zipSrc">
+      <zip destfile="${dist.dir}/${jarfile.name}-${version.suffix}_src.zip">
+        <zipfileset dir="." prefix="dev">
+          <include name="build.properties"/>
+          <include name="build.xml"/>
+          <include name="README_LICENSE"/>
+          <include name="*.txt"/>
+          <exclude name="build/**"/>
+          <include name="${resources.dir}/**/*"/>
+        </zipfileset>
+
+        <zipfileset dir="${src.dir}" prefix="dev/src">
+          <include name="**/*.form"/>
+          <include name="**/*.gif"/>
+          <include name="**/*.htm"/>
+          <include name="**/*.java"/>
+          <include name="**/*.jhm"/>
+          <include name="**/*.jpg"/>
+          <include name="**/*.MF"/>
+          <include name="**/*.properties"/>
+          <include name="**/*.txt"/>
+          <include name="**/*.xwd"/>
+        </zipfileset>
+
+        <zipfileset dir="${test.src}" prefix="dev/test">
+          <include name="**/*"/>
+        </zipfileset>
+
+        <zipfileset dir="lib" prefix="dev/lib"/>
+      </zip>
+    </target>
+
+    <!-- dummy goal for projects which do not use unit tests -->
+    <target name="copy_test_resources">
+    </target>
+    <!-- End Ant target definitions -->
+</project>

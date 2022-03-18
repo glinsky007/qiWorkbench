@@ -1,0 +1,22 @@
+#!/bin/sh
+
+project=/home/lilt9/qiProjects/neptune
+output=lm_test
+
+minep=2063
+maxep=2073
+mincdp=8294
+maxcdp=8304
+epinc=1
+cdpinc=1
+nep=`expr ${maxep} - ${minep}`
+nep=`expr ${nep} + 1`
+ncdp=`expr ${maxcdp} - ${mincdp}`
+ncdp=`expr ${ncdp} + 1`
+
+cd ${project}
+
+bhpio filename=${output} pathlist=int_datasets/${output}.dat delete=yes
+
+lmread lm_project=ggt_tst lm_ptype=3 lm_brickname=POSTM_16flt.bri inline=${minep}:${maxep}:${epinc} xline=${mincdp}:${maxcdp}:${cdpinc} | bhpwritecube init=yes filename=${output} pathlist=int_datasets/${output}.dat key1=ep,${minep},${epinc},${nep} key2=cdp,${mincdp},${cdpinc},${ncdp}
+

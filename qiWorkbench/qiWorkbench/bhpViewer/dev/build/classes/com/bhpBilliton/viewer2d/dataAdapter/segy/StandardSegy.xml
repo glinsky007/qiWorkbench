@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<Segy>
+   <Header Name="Ebcdic" Format="EBCDIC" Size="3200" Place="Line"></Header>
+
+   <Header Name="BinaryHeader" Format="BINARY" Size="400" Place="Line" Fields="Segy"></Header>
+
+   <Header Name="TraceHeader" Format="BINARY" Size="240" Place="Trace">
+		<Field Name="TSSN" Format="UINT32" Offset="0"></Field>
+		<Field Name="FIELD REC" Format="UINT32" Offset="8"></Field>
+		<Field Name="FIELD TR" Format="UINT32" Offset="12"></Field>
+		<Field Name="SHTPT ID" Format="UINT32" Offset="16"></Field>
+		<Field Name="CDP" Format="UINT32" Offset="20"></Field>
+		<Field Name="CDPTR" Format="UINT32" Offset="24"></Field>
+		<Field Name="TRACE ID" Format="UINT32" Offset="28"></Field>
+		<Field Name="RCV ELEV" Format="UINT32" Offset="40"></Field>
+		<Field Name="SRCX" Format="UINT32" Offset="72"></Field>
+		<Field Name="SRCY" Format="UINT32" Offset="76"></Field>
+		<Field Name="RCVX" Format="UINT32" Offset="80" ></Field>
+		<Field Name="RCVY" Format="UINT32" Offset="84" ></Field>
+		<Field Name="START TIME" Format="UINT16" Offset="108" ></Field>
+		<Field Name="SAMPLES IN TRACE" Format="UINT32" Offset="114" ></Field>
+		<Field Name="SAMPLE RATE" Format="UINT32" Offset="116" ></Field>
+		<Field Name="CDPX" Format="UINT32" Offset="180" ></Field>
+		<Field Name="CDPY" Format="UINT32" Offset="184" ></Field>
+
+		<Field Name="INLINE" Format="UINT32" Offset="188" ></Field>
+		<Field Name="XLINE" Format="UINT32" Offset="192" ></Field>
+		<Field Name="SHTPT NUM" Format="UINT32" Offset="196" ></Field>
+
+	</Header>
+</Segy>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoDataFormat PUBLIC "-//BHP Billiton Petroleum//DTD GEODATAFORMAT 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoDataFormat-1.0.dtd"-->
+<geoDataFormat version="1.0">
+    <dataFormat name="SEGY" version="rev0" url="http://www.seg.org/publications/tech-stand/seg_y_rev0.pdf">
+        <description>A standard file format developed by the Society of Exploration 
+            Geophysicists in 1975 for storing geophysical data.
+        </description>
+        
+        <!-- Data records occur in order specified -->
+        <dataRecords>
+            <!-- Applies to all enclosed data records unless overridden in a data record's definition -->
+            <dataAttributes>
+                <charEncoding>EBCDIC</charEncoding>
+                <floatingFormat>IBM</floatingFormat>
+                <endian>Big Endian</endian>
+            </dataAttributes>
+            
+            <!-- Field units. Applies to all enclosed data records. -->
+            <units>
+                <unit measurement="time">milliseconds</unit>
+                <unit measurement="time">microseconds</unit>
+                <unit measurement="frequency">hertz</unit>
+                <unit measurement="frequencySlope">dB/octave</unit>
+                <unit measurement="distance">meters</unit>
+                <unit measurement="distance">feet</unit>
+                <unit measurement="length">meters</unit>
+                <unit measurement="length">feet</unit>
+                <unit measurement="coordinate">meters</unit>
+                <unit measurement="coordinate">feet</unit>
+                <unit measurement="coordinate">secondsOfArc</unit>
+                <unit measurement="velocity">feet/sec</unit>
+                <unit measurement="velocity">meters/sec</unit>
+            </units>
+            
+            <dataRecord name="SEGYrev0_ASCIIHeader" instances ="1">
+                <!-- Reference to defining record. -->
+                <dataRecordDef>SEGYrev0_ASCIIHeader_Record.xml</dataRecordDef>
+				<dataRecordNameSpaceDef>SEGYrev0_ASCIIHeader_StdNameSpace.xml</dataRecordNameSpaceDef>
+                <data>
+                    <type>string[]</type>
+                    <capacity>40</capacity>
+                    <length>80</length>
+                </data>
+            </dataRecord>
+            
+            <dataRecord name="SEGYrev0_BinaryHeader" instances ="1">
+                <!-- Reference to defining record. -->
+                <dataRecordDef>SEGYrev0_BinaryHeader_Record.xml</dataRecordDef>
+				<dataRecordNameSpaceDef>SEGYrev0_BinaryHeader_StdNameSpace.xml</dataRecordNameSpaceDef>
+                <data>
+                    <type>byte[]</type>
+                    <capacity>400</capacity>
+                </data>
+            </dataRecord>
+            
+            <!-- arbitrary number of trace blocks -->
+            <dataRecord name="SEGYrev0_TraceBlock" instances ="-1">
+                <!-- Reference to defining record. -->
+                <dataRecordDef>SEGYrev0_TraceBlock_Record.xml</dataRecordDef>
+				<dataRecordNameSpaceDef>SEGYrev0_TraceBlock_StdNameSpace.xml</dataRecordNameSpaceDef>
+                <data name="TraceHeader">
+                    <type>byte[]</type>
+                    <capacity>240</capacity>
+                </data>
+                <data name="TraceData">
+                    <!-- array of elements of the same type -->
+                    <type>array[]</type>
+                    <!-- variable, but fixed number of samples -->
+                    <capacity>-1</capacity>
+                </data>               
+            </dataRecord>
+        </dataRecords>
+    </dataFormat>
+</geoDataFormat>

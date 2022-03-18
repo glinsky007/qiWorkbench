@@ -1,0 +1,57 @@
+Host Name:                 IBM-LAPTOP
+OS Name:                   Microsoftr Windows VistaT Ultimate
+OS Version:                6.0.6000 N/A Build 6000
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Standalone Workstation
+OS Build Type:             Multiprocessor Free
+Registered Owner:          IBM
+Registered Organization:
+Product ID:                89580-OEM-7332132-00031
+Original Install Date:     6/27/2007, 4:24:27 AM
+System Boot Time:          9/14/2007, 7:44:35 PM
+System Manufacturer:       IBM
+System Model:              2889RU1
+System Type:               X86-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: x86 Family 6 Model 13 Stepping 6 GenuineIntel ~ 1700 Mhz
+BIOS Version:              IBM 1VET71WW (1.29 ), 12/1/2006
+Windows Directory:         C:\Windows
+System Directory:          C:\Windows\system32
+Boot Device:               \Device\HarddiskVolume1
+System Locale:             en-us;English (United States)
+Input Locale:              en-us;English (United States)
+Time Zone:                 (GMT-06:00) Central Time (US & Canada)
+Total Physical Memory:     1,014 MB
+Available Physical Memory: 602 MB
+Page File: Max Size:       2,284 MB
+Page File: Available:      1,734 MB
+Page File: In Use:         550 MB
+Page File Location(s):     C:\pagefile.sys
+Domain:                    WORKGROUP
+Logon Server:              \\IBM-LAPTOP
+Hotfix(s):                 20 Hotfix(s) Installed.
+                           [01]: 933246
+                           [02]: 932926
+                           [03]: 932925
+                           [04]: KB905866
+                           [05]: KB925902
+                           [06]: KB929399
+                           [07]: KB929735
+                           [08]: KB930178
+                           [09]: KB930857
+                           [10]: KB931099
+                           [11]: KB932471
+                           [12]: KB935652
+                           [13]: KB936825
+                           [14]: KB928089
+                           [15]: KB929123
+                           [16]: KB931213
+                           [17]: KB931836
+                           [18]: KB932246
+                           [19]: KB933566
+                           [20]: KB936824
+Network Card(s):           2 NIC(s) Installed.
+                           [01]: Intel(R) PRO/100 VE Network Connection
+                                 Connection Name: Local Area Connection
+                                 Status:          Media disconnected
+                           [02]: Intel(R) PRO/Wireless 2200BG Network Connection

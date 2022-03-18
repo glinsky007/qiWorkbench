@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpcopyhdrType">
+    <xsd:all>
+      <xsd:element name="hdrs" minOccurs="0">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="hdr" minOccurs="1" maxOccurs="unbounded" type="headerWord" default="d2"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="samples" minOccurs="0">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sample" minOccurs="1" maxOccurs="unbounded" type="subbable_integer" default="1"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="dir" minOccurs="0" default="htos">
+        <xsd:complexType>
+          <xsd:simpleContent>
+            <xsd:restriction base="subbable_string">
+              <xsd:enumeration value="htos"/>
+              <xsd:enumeration value="stoh"/>
+            </xsd:restriction>
+          </xsd:simpleContent>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="scalar" type="subbable_float" minOccurs="0" default="1."/>
+      <xsd:element name="bias" type="subbable_float" minOccurs="0" default="0."/>
+      <xsd:element name="verbose" type="bitBoolType" minOccurs="0" default="0"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

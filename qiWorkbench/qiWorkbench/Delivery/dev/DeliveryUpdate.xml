@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE component PUBLIC "-//qiWorkbench//DTD Update Component Info 1.0//EN" "http://localhost:8080/DTD/autoupdate-info-1_0.dtd">
+<component distribution="http://localhost:8080/ComponentJars/Delivery-1.0.jar" downloadsize="216634" needsrestart="true" codenamebase="com.bhpb.delivery.DeliveryPlugin">
+   <manifest QiWorkbench-Component="Delivery-1.0.jar" QiWorkbench-Component-Name="Delivery" QiWorkbench-Component-Specification-Version="1.0" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Single-trace Delivery." QiWorkbench-Component-Component-Dependencies="jaxb-api.jar,jaxb-impl.jar,jsr173_1.0_api.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+   ]]>
+   </license>
+</component>

@@ -1,0 +1,57 @@
+#!/bin/sh
+source ~/.bashrc
+alias rm="rm -f"
+#set -x
+PATH=${PATH}:${SGE_O_PATH}
+
+# Parameters specified in the qiProject
+# qiSpace containing one or more projects
+export QISPACE="<QI_SPACE>"
+# location of project relative to $QISPACE
+export QIPROJECT="<QI_PROJECT_LOCATION>"
+# location of datasets relative to $QISPACE/$QIPROJECT
+export QIDATASETS="<QI_DATASETS>"
+
+# location of tmp directory relative to $QISPACE/$QIPROJECT
+export QITMP="<QI_TMP>"
+
+project_directory=$QISPACE/$QIPROJECT
+tmp=${QITMP}
+near_stack_name=<STACK_NAME>
+ep=<EP>
+cdp=<CDP>
+output_file_name=<OUTPUT_BASENAME>
+min_time=<MIN_TIME>
+max_time=<MAX_TIME>
+type=<RUN_TYPE>
+stack_type=<STACK_TYPE>
+
+cd ${project_directory}
+
+# FORM SPAGHETTI PLOT
+
+ii=0
+IFS=_
+for i in ${stack_type}
+do 
+   stack_array[${ii}]=$i
+   ii=`expr ${ii} + 1`
+done
+IFS=
+
+# FORM SPAGHETTI PLOT
+for ((  jj = 0 ;  jj < ${#stack_array[*]};  jj++  ))
+do
+	bhpread keys=ep,cdp,mark keylist=${ep}:${cdp}:* \
+	pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_array[${jj}]}_seismic_realizations.dat \
+	filename=${output_file_name}_${type}_${stack_array[${jj}]}_seismic_realizations \
+	| suwind count=50 tmax=${max_time} tmin=${min_time} \
+	> ${tmp}/model_seismic${jj}.su
+	
+	bhpread keys=ep,cdp keylist=${ep}:${cdp} pathlist=${QIDATASETS}/${near_stack_name}.dat filename=${near_stack_name} \
+	| suwind count=50 tmax=${max_time} tmin=${min_time} \
+	> ${tmp}/seismic${jj}.su
+	
+	cat ${tmp}/seismic${jj}.su ${tmp}/model_seismic${jj}.su \
+	| suxgraph reverse=1 width=300 height=600 linewidth=5,1 title=${output_file_name}_${type}_${stack_array[${jj}]} &
+done

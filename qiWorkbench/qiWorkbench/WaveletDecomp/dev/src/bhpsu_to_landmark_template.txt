@@ -1,0 +1,19 @@
+#!/bin/sh
+
+project=/home/lilt9/qiProjects/neptune
+input=lm_test
+output=lm_test
+lm_project=ggt_tst
+lm_ptype=3
+lm_brickname=${output}.bri
+minep=2063
+maxep=2073
+mincdp=8294
+maxcdp=8304
+incep=1
+inccdp=1
+
+cd ${project}
+
+bhpread filename=${input} pathlist=int_datasets/${input}.dat keys=ep,cdp keylist=${minep}-${maxep}[${incep}]:${mincdp}-${maxcdp}[${inccdp}] | lmwrite lm_project=${lm_project} lm_ptype=${lm_ptype} lm_brickname=${lm_brickname}
+

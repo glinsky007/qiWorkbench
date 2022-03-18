@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpmakeeventType">
+    <xsd:all>
+      <xsd:element name="filename" type="subbable_anyURI" minOccurs="0" default="stack"/>
+      <xsd:element name="pathlist" type="subbable_anyURI" minOccurs="0" default="stack.dat"/>
+      <xsd:element name="endian" minOccurs="0" default="2">
+        <xsd:complexType>
+          <xsd:simpleContent>
+            <xsd:restriction base="xsd:integer">
+              <xsd:enumeration value="0"/>
+              <xsd:enumeration value="1"/>
+              <xsd:enumeration value="2"/>
+            </xsd:restriction>
+          </xsd:simpleContent>
+          <xsd:attribute name="substitution_string" type="xsd:string" default=""/>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="type" minOccurs="0" default="new">
+        <xsd:complexType>
+          <xsd:simpleContent>
+            <xsd:restriction base="xsd:string">
+              <xsd:enumeration value="new"/>
+              <xsd:enumeration value="append"/>
+            </xsd:restriction>
+          </xsd:simpleContent>
+          <xsd:attribute name="substitution_string" type="xsd:string" default=""/>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ename" type="subbable_string" minOccurs="0" default="null"/>
+      <xsd:element name="num" minOccurs="0" type="subbable_integer" default="20"/>
+      <xsd:element name="null" minOccurs="0" type="subbable_float" default="-999.25"/>
+      <xsd:element name="verbose" minOccurs="0" type="bitBoolType" default="0"/>
+    </xsd:all>
+    <xsd:attribute name="run_in_background" type="xsd:boolean" default="false"/>
+  </xsd:complexType>
+</xsd:schema>

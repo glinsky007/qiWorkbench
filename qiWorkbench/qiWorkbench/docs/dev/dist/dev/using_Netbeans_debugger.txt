@@ -1,0 +1,13 @@
+Using the Netbeans integrated debugger with the qiWorkbench
+Last modified by Woody Folsom 9/11/2008
+
+1) Install Netbeans (obviously).  I have tested this with both Netbeans 5.5 and 6.0.1.  The debugger uses the JPDA interface, so the version of Netbeans doesn't really matter.  In fact, you can use a command line debugger with these scripts, and I have done this successfully.
+
+2) Check out http://www.qiworkbench.org/repos/scripts.  The essential ones are debug.sh and debug_qiwb.jnlp.localhost.  The reason for this is that the script _must_ run against a file, not a URL.  Launching against a URL almost always causes the JVM to fork, aborting the debugger.  The debug.jnlp.* files are copies of the latest qiw_httpinvoker_jnlp.jsp files from the qiWorkbench application.  If the qiWorkench server is running on the same system as Netbeans, use the debug_qiwb.jnlp.localhost file.
+
+3) To start the debugger, execute: ./debug.sh localhost
+Note- Only one workbench can be started at a time.  Subsequent invocations of the same script will complain that the port 8888 is already in use.
+
+4) Open Netbeans.  Select from the toolbar: Run->Attach Debugger.  Select the options JPDA debugger, socket attach, and enter your hostname (or localhost) and port '8888'.
+
+5) The qiWorkbench should begin to launch.  You may now set breakpoints, inspect variables and perform other debugging tasks in Netbeans.

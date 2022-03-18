@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+<!DOCTYPE toc
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/toc_1_0.dtd">
+<toc version="1.0">
+  <tocitem text="BHP Amplitude Extraction" target="Secant Amplitude Extraction" />
+  <tocitem text="Help on File Input and Output" target="help_on_input_and_output"/>
+  <tocitem text="Help on Horizons" target="help_on_horizon"/>
+  <tocitem text="Help on Horizon Parameters" target="help_on_horizon_params"/>
+  <tocitem text="Help on Target Type" target="help_on_target"/>
+  <tocitem text="Help on Control Panel" target="help_on_control"/>
+</toc>

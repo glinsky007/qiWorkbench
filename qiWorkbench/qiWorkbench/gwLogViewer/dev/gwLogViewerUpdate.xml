@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE component PUBLIC "-//qiWorkbench//DTD Update Component Info 1.0//EN" "http://localhost:8080/DTD/autoupdate-info-1_0.dtd">
+<component distribution="http://localhost:8080/ComponentJars/gwLogViewer-1.0.jar" downloadsize="579351" needsrestart="true" codenamebase="com.gwsys.welllog.LogViewAgent">
+   <manifest QiWorkbench-Component="gwLogViewer-1.0.jar" QiWorkbench-Component-Name="gwLogViewer" QiWorkbench-Component-Specification-Version="1.1" QiWorkbench-Component-Provider="g-w-systems.com" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Log Data Analysis." QiWorkbench-Component-Component-Dependencies="qiDataIO-1.0.jar,jxl.jar,gwRockModule.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+   ]]>
+   </license>
+</component>

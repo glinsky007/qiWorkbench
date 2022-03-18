@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Base build file for qiComponent projects -->
+
+<!--  Tasks:
+    See qiwb_base.xml for template targets such as findbugs, javadoc, pmd, zipSrc
+-->
+
+<project name="qicomp_base">
+
+    <description>Defines tarets and variables used to build and test qiComponents but not libraries</description>
+    <import file="qiwb_base.xml"/>
+
+    <!-- Create part of the update.properties file (run-anttasks also modified this file) -->
+    <propertyfile file="./update.properties">
+        <entry key="component.name" value="${jarfile.name}.jar" />
+        <entry key="build.number" value="${buildnumber}" />
+    </propertyfile>
+    <!-- end properties config -->
+
+    <!-- Distribute the component's JAR and its dependent JAR(s) to qiWorkbench for deployment -->
+    <target name="distribute">
+        <if>
+            <os family="windows"/>
+            <then>
+                <copy todir="${env.USERPROFILE}/${jar.cache}">
+                  <fileset dir="${dist.dir}">
+                    <include name="**/*"/>
+                  </fileset>
+                </copy>
+            </then>
+        </if>
+        <if>
+            <os family="unix"/>
+            <then>
+                <copy todir="${env.HOME}/${jar.cache}">
+                  <fileset dir="${dist.dir}">
+                    <include name="**/*"/>
+                  </fileset>
+                </copy>
+            </then>
+        </if>
+    </target>
+
+    <target name="run-anttasks" description="Creating Component Update Descriptor">
+        <echo>Creating Component Update Descriptor</echo>
+	<java classname="anttasks.createWorkbenchBuild" classpath="${qi.common.lib.dir}/anttasks.jar" fork="true"/>
+        <java classname="anttasks.createComponentUpdaters" classpath="${qi.common.lib.dir}/anttasks.jar" fork="true"/>
+    </target>
+
+</project>

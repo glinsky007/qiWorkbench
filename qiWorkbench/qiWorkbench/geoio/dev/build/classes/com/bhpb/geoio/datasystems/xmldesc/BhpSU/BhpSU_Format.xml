@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoDataFormat PUBLIC "-//BHP Billiton Petroleum//DTD GEODATAFORMAT 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoDataFormat-1.0.dtd"-->
+<geoDataFormat version="1.0">
+    <dataFormat name="BHP-SU" version="1.0" url="">
+        <description>An indexed file format for SeismicUnix developed by BHP Petroleum.
+        </description>
+        
+        <!-- Data records occur in order specified -->
+        <dataRecords>
+            <!-- Applies to all enclosed data records unless overridden in a data record's definition -->
+            <dataAttributes>
+                <charEncoding>UNICODE</charEncoding>
+                <floatingFormat>IBM</floatingFormat>
+                <endian>Big Endian</endian>
+            </dataAttributes>
+            
+            <!-- Field units. Applies to all enclosed data records. -->
+            <units>
+                <unit measurement="time">milliseconds</unit>
+                <unit measurement="time">microseconds</unit>
+                <unit measurement="frequency">hertz</unit>
+                <unit measurement="frequencySlope">dB/octave</unit>
+                <unit measurement="distance">meters</unit>
+                <unit measurement="distance">feet</unit>
+                <unit measurement="length">meters</unit>
+                <unit measurement="length">feet</unit>
+                <unit measurement="coordinate">meters</unit>
+                <unit measurement="coordinate">feet</unit>
+                <unit measurement="coordinate">secondsOfArc</unit>
+                <unit measurement="velocity">feet/sec</unit>
+                <unit measurement="velocity">meters/sec</unit>
+            </units>
+            
+            <!-- arbitrary number of trace blocks -->
+            <dataRecord name="BhpSU_TraceBlock" instances ="-1">
+                <!-- Reference to defining record. -->
+                <dataRecordDef>BhpSU_TraceBlock_Record.xml</dataRecordDef>
+				<dataRecordNameSpaceDef>BhpSU_TraceBlock_StdNameSpace.xml</dataRecordNameSpaceDef>
+                <data name="TraceHeader">
+                    <type>byte[]</type>
+                    <capacity>240</capacity>
+                </data>
+                <data name="TraceData">
+                    <!-- array of elements of the same type -->
+                    <type>array[]</type>
+                    <!-- variable, but fixed number of samples -->
+                    <capacity>-1</capacity>
+                </data>               
+            </dataRecord>
+        </dataRecords>
+    </dataFormat>
+</geoDataFormat>

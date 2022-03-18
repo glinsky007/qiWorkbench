@@ -1,0 +1,162 @@
+
+
+ 16:06:34  up 6 min,  3 users,  load average: 0.13, 0.19, 0.10
+147 processes: 146 sleeping, 1 running, 0 zombie, 0 stopped
+CPU states:  cpu    user    nice  system    irq  softirq  iowait    idle
+           total    0.0%    0.0%    0.0%   0.0%     0.0%    0.0%  100.0%
+           cpu00    0.0%    0.0%    0.0%   0.0%     0.0%    0.0%  100.0%
+           cpu01    0.0%    0.0%    0.0%   0.0%     0.0%    0.0%  100.0%
+           cpu02    0.0%    0.0%    0.0%   0.0%     0.0%    0.0%  100.0%
+           cpu03    0.0%    0.0%    0.0%   0.0%     0.0%    0.0%  100.0%
+Mem:  3991652k av,  517560k used, 3474092k free,       0k shrd,   18656k buff
+       329020k active,              80472k inactive
+Swap: 12289716k av,       0k used, 12289716k free                  259764k cached
+
+  PID USER     PRI  NI  SIZE  RSS SHARE STAT %CPU %MEM   TIME CPU COMMAND
+    1 root      15   0   548  548   468 S     0.0  0.0   0:04   3 init
+    2 root      RT   0     0    0     0 SW    0.0  0.0   0:00   0 migration/0
+    3 root      RT   0     0    0     0 SW    0.0  0.0   0:00   1 migration/1
+    4 root      RT   0     0    0     0 SW    0.0  0.0   0:00   2 migration/2
+    5 root      RT   0     0    0     0 SW    0.0  0.0   0:00   3 migration/3
+    6 root      15   0     0    0     0 SW    0.0  0.0   0:00   3 keventd
+    7 root      34  19     0    0     0 SWN   0.0  0.0   0:00   0 ksoftirqd/0
+    8 root      34  19     0    0     0 SWN   0.0  0.0   0:00   1 ksoftirqd/1
+    9 root      34  19     0    0     0 SWN   0.0  0.0   0:00   2 ksoftirqd/2
+   10 root      34  19     0    0     0 SWN   0.0  0.0   0:00   3 ksoftirqd/3
+   13 root      25   0     0    0     0 SW    0.0  0.0   0:00   0 bdflush
+   11 root      15   0     0    0     0 SW    0.0  0.0   0:00   3 kswapd
+   12 root      15   0     0    0     0 SW    0.0  0.0   0:00   0 kscand
+   14 root      15   0     0    0     0 SW    0.0  0.0   0:00   1 kupdated
+   15 root      25   0     0    0     0 SW    0.0  0.0   0:00   0 mdrecoveryd
+   25 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_2
+   26 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_3
+   27 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_4
+   28 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_5
+   31 root      15   0     0    0     0 SW    0.0  0.0   0:00   0 kjournald
+   97 root      15   0     0    0     0 SW    0.0  0.0   0:00   1 khubd
+  500 root      23   0     0    0     0 SW    0.0  0.0   0:00   3 kjournald
+  501 root      25   0     0    0     0 SW    0.0  0.0   0:00   3 kjournald
+ 1879 root      15   0   664  664   548 S     0.0  0.0   0:00   1 syslogd
+ 1883 root      15   0   492  492   416 S     0.0  0.0   0:00   3 klogd
+ 1894 root      15   0   496  496   416 S     0.0  0.0   0:00   0 irqbalance
+ 1912 rpc       15   0   648  648   544 S     0.0  0.0   0:00   0 portmap
+ 1932 rpcuser   15   0   780  780   668 S     0.0  0.0   0:00   0 rpc.statd
+ 1944 root      15   0   444  444   368 S     0.0  0.0   0:00   2 mdadm
+ 1994 root      15   0  2980 2980  2552 S     0.0  0.0   0:00   0 vasd
+ 2009 root      25   0   900  900   724 S     0.0  0.0   0:00   0 ypbind
+ 2010 root      25   0   900  900   724 S     0.0  0.0   0:00   1 ypbind
+ 2012 root      15   0   900  900   724 S     0.0  0.0   0:00   0 ypbind
+ 2165 root      15   0   844  844   700 S     0.0  0.0   0:00   3 automount
+ 2288 root      15   0   832  832   700 S     0.0  0.0   0:00   2 automount
+ 2340 root      15   0   912  912   700 S     0.0  0.0   0:00   3 automount
+ 2413 root      15   0   872  872   700 S     0.0  0.0   0:00   1 automount
+ 2455 root      15   0   872  872   700 S     0.0  0.0   0:00   0 automount
+ 2513 daemon    15   0  3388 3388  2776 S     0.0  0.0   0:00   2 vasd
+ 2546 root      15   0   836  836   700 S     0.0  0.0   0:00   2 automount
+ 2634 root      15   0   776  776   652 S     0.0  0.0   0:00   2 automount
+ 2769 root      15   0   836  836   700 S     0.0  0.0   0:00   3 automount
+ 3001 root      24   0   584  584   496 S     0.0  0.0   0:00   3 acpid
+ 3013 root      15   0  3912 3912  1684 S     0.0  0.0   0:00   0 cupsd
+ 3041 root      25   0  1884 1884  1508 S     0.0  0.0   0:00   0 sshd
+ 3057 root      24   0   952  952   776 S     0.0  0.0   0:00   0 xinetd
+ 3068 ntp       15   0  3292 3292  2836 S     0.0  0.0   0:00   3 ntpd
+ 3087 root      25   0   492  492   404 S     0.0  0.0   0:00   0 vsftpd
+ 3108 root      15   0  3264 3264  2204 S     0.0  0.0   0:00   1 sendmail
+ 3117 smmsp     25   0  2904 2896  2072 S     0.0  0.0   0:00   2 sendmail
+ 3128 root      15   0   504  504   432 S     0.0  0.0   0:00   2 gpm
+ 3139 bin       15   0  2340 2340  1468 S     0.0  0.0   0:00   2 cannaserver
+ 3152 root      15   0  1048 1048   656 S     0.0  0.0   0:00   3 crond
+ 3164 wnn       25   0  4112 4112   608 S     0.0  0.1   0:00   3 jserver
+ 3201 xfs       15   0  6812 6812  1920 S     0.0  0.1   0:00   0 xfs
+ 3218 root      25   0  1368 1368  1056 S     0.0  0.0   0:00   3 uce_agent.sh
+ 3241 root      15   0 18488  18M  5152 S     0.0  0.4   0:02   0 uce_agent.bin
+ 3242 daemon    15   0   612  612   516 S     0.0  0.0   0:00   0 atd
+ 3253 root      25   0   592  592   520 S     0.0  0.0   0:00   1 rhnsd
+ 3263 root      15   0     0    0     0 SW    0.0  0.0   0:00   3 rpciod
+ 3264 root      23   0     0    0     0 SW    0.0  0.0   0:00   1 lockd
+ 3272 root      25   0  1228 1228  1044 S     0.0  0.0   0:00   3 S99flos_agent
+ 3273 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3281 root      23   0   464  464   396 S     0.0  0.0   0:00   1 mingetty
+ 3282 root      23   0   464  464   396 S     0.0  0.0   0:00   2 mingetty
+ 3283 root      23   0   464  464   396 S     0.0  0.0   0:00   3 mingetty
+ 3284 root      23   0   464  464   396 S     0.0  0.0   0:00   2 mingetty
+ 3285 root      23   0   464  464   396 S     0.0  0.0   0:00   3 mingetty
+ 3286 root      23   0   464  464   396 S     0.0  0.0   0:00   1 mingetty
+ 3287 root      15   0  4480 4480  3492 S     0.0  0.1   0:00   1 gdm-binary
+ 3338 root      16   0  7660 7660  6080 S     0.0  0.1   0:00   1 gdm-binary
+ 3339 root      15   0 54112  18M  5896 S     0.0  0.4   0:07   0 X
+ 3340 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3341 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   1 java
+ 3342 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   1 java
+ 3343 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3349 root      15   0 54056  52M 11228 S     0.0  1.3   0:03   2 java
+ 3350 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3351 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3352 root      22   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3353 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3354 root      15   0 54056  52M 11228 S     0.0  1.3   0:01   0 java
+ 3355 root      15   0 54056  52M 11228 S     0.0  1.3   0:01   2 java
+ 3356 root      24   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3357 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3367 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3368 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   1 java
+ 3377 root      22   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3378 root      16   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3379 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3380 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3381 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   1 java
+ 3382 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3387 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3388 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3389 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3390 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3391 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3392 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3393 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 3394 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3407 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   2 java
+ 3410 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   1 java
+ 3411 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   3 java
+ 3733 root      15   0 18488  18M  5152 S     0.0  0.4   0:00   3 uce_agent.bin
+ 3734 root      15   0 18488  18M  5152 S     0.0  0.4   0:00   0 uce_agent.bin
+ 3749 ahglim    16   0  1056 1056   872 S     0.0  0.0   0:00   0 startkde
+ 3851 ahglim    15   0  1296 1296  1000 S     0.0  0.0   0:00   2 ssh-agent
+ 3889 ahglim    18   0 13328  13M 10740 S     0.0  0.3   0:00   3 kdeinit
+ 3892 ahglim    15   0 13252  12M 10648 S     0.0  0.3   0:00   3 kdeinit
+ 3901 ahglim    15   0 14460  14M 11624 S     0.0  0.3   0:00   2 kdeinit
+ 3906 ahglim    15   0 17348  16M 13520 S     0.0  0.4   0:00   1 kdeinit
+ 3925 ahglim    15   0  8488 8488  6120 S     0.0  0.2   0:00   3 artsd
+ 3934 ahglim    15   0 20836  20M 16056 S     0.0  0.5   0:00   1 kdeinit
+ 3937 ahglim    15   0   368  368   292 S     0.0  0.0   0:00   1 kwrapper
+ 3939 ahglim    15   0 15748  15M 12368 S     0.0  0.3   0:00   2 kdeinit
+ 3942 ahglim    15   0 18904  18M 14576 S     0.0  0.4   0:00   0 kdeinit
+ 3944 ahglim    15   0  5284 5284  3332 S     0.0  0.1   0:00   1 nedit
+ 3945 ahglim    15   0  5192 5192  3332 S     0.0  0.1   0:00   2 nedit
+ 3946 ahglim    15   0  5232 5232  3332 S     0.0  0.1   0:00   3 nedit
+ 3948 ahglim    15   0 19812  19M 15468 S     0.0  0.4   0:00   3 kdeinit
+ 3954 ahglim    15   0 21124  20M 16156 S     0.0  0.5   0:00   3 kdeinit
+ 3956 ahglim    15   0 14768  14M 11876 S     0.0  0.3   0:00   3 kdeinit
+ 3964 ahglim    15   0 17772  17M 13980 S     0.0  0.4   0:00   2 kdeinit
+ 3966 ahglim    15   0  5652 5652  4544 S     0.0  0.1   0:00   1 pam-panel-icon
+ 3967 root      15   0  1588 1588  1252 S     0.0  0.0   0:00   0 pam_timestamp_c
+ 3968 ahglim    15   0  8936 8936  7052 S     0.0  0.2   0:00   2 eggcups
+ 3971 ahglim    25  10 20564  20M 10968 S N   0.0  0.5   0:01   0 rhn-applet-gui
+ 3973 ahglim    15   0  4896 4896  2876 S     0.0  0.1   0:00   2 gconfd-2
+ 3976 ahglim    15   0 16364  15M 12844 S     0.0  0.4   0:00   2 kalarmd
+ 3982 ahglim    23   0  1068 1068   876 S     0.0  0.0   0:00   1 firefox
+ 3985 ahglim    25   0  1124 1124   876 S     0.0  0.0   0:00   1 run-mozilla.sh
+ 3990 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:01   0 firefox-bin
+ 3993 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   0 firefox-bin
+ 3994 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   0 firefox-bin
+ 3998 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   2 firefox-bin
+ 3999 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   0 firefox-bin
+ 4003 ahglim    20   0 30396  28M 15776 S     0.0  0.7   0:00   1 firefox-bin
+ 4076 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   3 firefox-bin
+ 4077 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   0 firefox-bin
+ 4194 ahglim    15   0 20364  19M 15240 S     0.0  0.5   0:01   0 konsole
+ 4195 ahglim    15   0  2300 2300  1780 S     0.0  0.0   0:00   2 bash
+ 4534 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   1 firefox-bin
+ 4535 ahglim    15   0 30396  28M 15776 S     0.0  0.7   0:00   1 firefox-bin
+ 4749 root      15   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 4752 root      16   0 54056  52M 11228 S     0.0  1.3   0:00   0 java
+ 4813 ahglim    20   0  2172 2172  1632 R     0.0  0.0   0:00   2 top

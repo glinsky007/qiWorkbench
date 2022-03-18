@@ -1,0 +1,23 @@
+152 processes: 124 sleeping, 1 running, 0 zombie, 27 stopped
+CPU states:  cpu    user    nice  system    irq  softirq  iowait    idle
+           total    0.2%    0.0%    0.1%   0.1%     0.1%    0.0%   99.5%
+           cpu00    0.2%    0.0%    0.0%   0.0%     0.0%    0.0%   99.8%
+           cpu01    0.2%    0.0%    0.2%   0.2%     0.2%    0.0%   99.2%
+Mem:  16035476k av, 1273240k used, 14762236k free,       0k shrd,  134652k buff
+       690844k active,             114696k inactive
+Swap: 12289716k av,       0k used, 12289716k free                  435788k cached
+
+  PID USER     PRI  NI  SIZE  RSS SHARE STAT %CPU %MEM   TIME CPU COMMAND
+    1 root      15   0   552  552   472 S     0.0  0.0   0:06   0 init
+    2 root      RT   0     0    0     0 SW    0.0  0.0   0:00   0 migration/0
+    3 root      RT   0     0    0     0 SW    0.0  0.0   0:00   1 migration/1
+    4 root      15   0     0    0     0 SW    0.0  0.0   0:00   0 keventd
+    5 root      34  19     0    0     0 SWN   0.0  0.0   0:00   0 ksoftirqd/0
+    6 root      34  19     0    0     0 SWN   0.0  0.0   0:00   1 ksoftirqd/1
+    9 root      25   0     0    0     0 SW    0.0  0.0   0:00   0 bdflush
+    7 root      15   0     0    0     0 SW    0.0  0.0   0:00   0 kswapd
+    8 root      15   0     0    0     0 SW    0.0  0.0   0:27   1 kscand
+   10 root      15   0     0    0     0 SW    0.0  0.0   0:03   1 kupdated
+   11 root      25   0     0    0     0 SW    0.0  0.0   0:00   0 mdrecoveryd
+   21 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_2
+   22 root      21   0     0    0     0 SW    0.0  0.0   0:00   1 scsi_eh_3

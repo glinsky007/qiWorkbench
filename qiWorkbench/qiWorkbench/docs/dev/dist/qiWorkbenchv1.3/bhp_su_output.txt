@@ -1,0 +1,2166 @@
+Current Directory: /scratch/qiapps/bhp_su/dev
+=======================================================
+Output of file: ./bin/Linux/bhp3dnmo
+        					     
+ BHP3DNMO - NMO for multiple lines, using user-specified arbitrary velocity 
+            functions                                                       
+ bhp3dnmo is a multi-line adaptation of the SU sunmo program.                       
+        					     
+ bhp3dnmo <stdin >stdout [optional parameters]             
+        					     
+ Optional Parameters:        			     
+ veltype=par3d         Velocity file type. Use veltype=su for velocities
+                       from seismic traces. It is assumed that velocity
+                       traces are in correct line,cdp order, and that each 
+                       trace has the same sampling interval and trace length
+                       as the seismic data being corrected. Within a line,
+                       velocity traces will be linearly interpolated for 
+                       missing CDPs.                                        
+ velfile=vels.su       Velocity traces if veltype=su.                       
+ pardir=3dvels         Directory containing par file for each line, where   
+                       files are named line_'num'.par3d. 'num' corresponds  
+                       to 3D line number, which is matched against          
+                       lhdr value in trace data. Not used if veltype=su.    
+ lhdr=ep               Header used to locate par3d file containing correct  
+                       vnmo,tnmo,anis1,anis2, and cdp parameters. If        
+                       veltype=su, velocity trace header to use for line.   
+ tnmo=0                NMO times corresponding to velocities in vnmo       
+ vnmo=                 NMO velocities corresponding to times in tnmo       
+ anis1=0               two anisotropy coefficients making up quartic term   
+ anis2=0               in traveltime curve, corresponding to times in tnmo  
+ cdp=                  CDPs for which vnmo & tnmo are specified (see Notes) 
+ smute=1.5             samples with NMO stretch exceeding smute are zeroed  
+ lmute=25              length (in samples) of linear ramp for stretch mute  
+ sscale=1              =1 to divide output samples by NMO stretch factor    
+ invert=0              =1 to perform (approximate) inverse NMO               
+ ixoffset=0            do not consider cross-line offset                    
+                       =1 read cross-line offset from trace header          
+        					     
+ Notes:        				     
+        					     
+ For constant-velocity NMO, specify only one vnmo=constant and omit tnmo.   
+        					     
+ The anisotropy coefficients anis1, anis2 permit non-hyperbolicity due       
+ to layering, mode conversion, or anisotropy. Default is isotropic NMO.     
+        					     
+ For NMO with a velocity function of time only, specify the arrays       
+     vnmo=v1,v2,... tnmo=t1,t2,...      	     
+ where v1 is the velocity at time t1, v2 is the velocity at time t2, ...    
+ The times specified in the tnmo array must be monotonically increasing.    
+ Linear interpolation and constant extrapolation of the specified velocities
+ is used to compute the velocities at times not specified.         
+ The same holds for the anisotropy coefficients as a function of time only. 
+        					     
+ For NMO with a velocity function of time and CDP, specify the array       
+     cdp=cdp1,cdp2,...      			     
+ and, for each CDP specified, specify the vnmo and tnmo arrays as described 
+ above. The first (vnmo,tnmo) pair corresponds to the first cdp, and so on. 
+ Linear interpolation and constant extrapolation of 1/velocity^2 is used    
+ to compute velocities at CDPs not specified.             
+ The same holds for the anisotropy coefficients as a function of time and   
+ CDP.        					     
+        					     
+ Moveout is defined by        			     
+        					     
+   1     anis1    					     
+  --- x^2 + ------------- x^4.        		     
+  v^2       1 + anis2 x^2      			     
+        					     
+ Note: In general, the user should set the cdp parameter.  The default is   
+  to use tr.cdp from the first trace and assume only one cdp.          
+ Caveat:        				     
+ Nmo cannot handle negative moveout as in triplication caused by       
+ anisotropy. But negative moveout happens necessarily for negative anis1 at 
+ sufficiently large offsets. Then the error-negative moveout- is printed.   
+ Check anis1. An error (anis2 too small) is also printed if the       
+ denominator of the quartic term becomes negative. Check anis2. These errors
+ are prompted even if they occur in traces which would not survive the       
+ NMO-stretch threshold. Chop off enough far-offset traces (e.g. with suwind)
+ if anis1, anis2 are fine for near-offset traces.           
+        					     
+ NMO interpolation error is less than 1% for frequencies less than 60% of   
+ the Nyquist frequency.        		     
+        					     
+ Exact inverse NMO is impossible, particularly for early times at large     
+ offsets and for frequencies near Nyquist with large interpolation errors.  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpaliascube
+  BHPALIAS makes an aliased version of a BHPIO dataset.           
+  An aliased dataset is just a copy of the dataset header file    
+  with the suffix '_as_events'. An alias of trini_model would be  
+  trini_model_as_events. Aliasing allows a dataset to be treated  
+  as if each of it's samples is an event or horizon. The events   
+  are named 'layern_name', where n is the sample index, and name  
+  is the name of one of the properties in the data, or if the     
+  dataset is not model data, the layer names are just 'data'.     
+  Since an event dataset already has a name for every sample,     
+  it cannot be aliased.                                           
+                                                                  
+  bhpalias filename=file                                          
+  Required arguments:                                             
+    filename=file        The name of the BHPIO dataset being aliased
+  Optional arguments:                                             
+    pathlist='file'.dat  File containing dataset directories      
+    verbose=0            For debug print                          
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpaliasseq
+  BHPALIAS makes an aliased version of a BHPIO dataset.           
+  An aliased dataset is just a copy of the dataset header file    
+  with the suffix '_as_events'. An alias of trini_model would be  
+  trini_model_as_events. Aliasing allows a dataset to be treated  
+  as if each of it's samples is an event or horizon. The events   
+  are named 'layern_name', where n is the sample index, and name  
+  is the name of one of the properties in the data, or if the     
+  dataset is not model data, the layer names are just 'data'.     
+  Since an event dataset already has a name for every sample,     
+  it cannot be aliased.                                           
+                                                                  
+  bhpalias filename=file                                          
+  Required arguments:                                             
+    filename=file        The name of the BHPIO dataset being aliased
+  Optional arguments:                                             
+    pathlist='file'.dat  File containing dataset directories      
+    verbose=0            For debug print                          
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhparchive
+  BHPARCHIVE creates a tar archive of one or more BHPIO datasets. 
+                                                                  
+  Usage: bhparchive filename= archive= [optional parameters]      
+                                                                  
+  Required Parameters:                                            
+    filename=name           Name of one or more existing BHPIO    
+                            datasets, separated by commas.        
+                                                                  
+    archive=                File or device on which to write      
+                            archived data.                        
+  Optional Parameters:                                            
+    pathlist=name.dat       BHPIO pathlist - contains list of     
+                            directories where dataset partitions  
+                            are written. If unspecified, pathlist 
+                            names are constructed as 'filename.dat',
+                            and are assumed to be in the current  
+                            working directory.                    
+    size=                   Number of Gigabytes (1024*1024*1024)  
+                            at which to switch output volumes.    
+                            Individual files will NOT span archive
+                            volumes. Therefore, size, if specified,
+                            must be larger than the largest file  
+                            to be archived. If unspecified, all   
+                            data is archived to a single file or  
+                            volume.                               
+    stacker=no              Automatic stacker option. Default is to
+                            issue an end-of-tape message and wait 
+                            for user to respond when next tape is 
+                            loaded. If stacker=yes is specified,  
+                            a 'rewoffl' command is issued to go to
+                            the next tape automatically.          
+    verbose=0               Use verbose=1 to see extra printout.  
+                                                                  
+  BHPARCHIVE creates the archive using the UNIX tar command.      
+  The first file written to each archive is named 'Table_of_Contents'
+  and contains a list of all files written to that archive volume.
+  The filesystem names in the pathlist file are not written to the 
+  archive, so that data can be restored to a set of directories   
+  that are different from where it was archived.                  
+  See BHPRESTORE for restoring archived BHPIO datasets.           
+                                                                  
+  Error Conditions:                                               
+    The following conditions will cause bhparchive to abort.      
+  Filename unspecified.                                           
+  Number of pathlist entries does not match number of filename entries.
+  Pathlist file does not exist.                                   
+  Failure to find all of the .HDR files or data partitions for any
+   filename.                                                      
+  Failure to create archive file or failure to access archive device.
+                                                                  
+  Examples:                                                       
+    bhparchive filename=stack archive=/dev/rmt0                   
+      stack.dat is assumed to exist in the directory from which   
+      bhparchive was run. All HDR files and data partitions will be
+      written to a single tape. If not all data will fit, then    
+      one or more files could be split across tapes.              
+    bhparchive filename=stack,model pathlist=/data/x.dat,/data/y.dat \
+     archive=/scratch/x.tar size=2                                
+      Two BHPIO datasets will be archived. If not all data will   
+      fit in 2GB, additional archive files will be created as     
+      /scratch/x.tar.1, /scratch/x.tar.2, etc.                    
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpavg
+ 									
+ BHPAVG -  Compute the average ensemble for a dataset.                 
+ 									
+ bhpavg <input_data >average_data [optional parameters]                
+ 									
+ bhpavg computes the average of all ensembles for each trace.          
+        A single ensemble is output, in which the first trace is the   
+        average of all the first traces, the second trace is the average
+        of all the second traces etc. The output can be input to bhpnorm
+        to normalize the dataset.                                      
+ 									
+ Optional parameters:						        
+   nx=50              Input ensemble size. Each ensemble is expected   
+                      to have the same number of traces.               
+   verbose=0          Use verbose=1 for long printout                  
+                                                                       
+                                                                       
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpbin
+                                                                  
+ BHPBIN - assign inline/xline numbers to traces                   
+                                                                  
+  BHPBIN takes as parameters the x,y coordinates and associated   
+  inline,xline numbers for any three corner points of a 3D grid,  
+  calculates the inline/xline numbers of input traces from their  
+  x,y coordinates, and loads the inline/xline numbers to trace    
+  headers.                                                        
+                                                                  
+ bhpbin c1=x1,y1,il1,xl1 c2=x2,y2,il2,xl2 c3=x3,y3,il3,xl3 ilhdr=fldr xlhdr=cdp xhdr=sx yhdr=sy
+                                                                  
+                                                                  
+ Required Parameters:                                             
+  none                                                            
+ Optional Parameters:                                             
+    c1=1000,1000,1,1       Corner1 - xcoord,ycoord,iline,xline    
+    c2=1000,2000,1,200     Corner2 - xcoord,ycoord,iline,xline    
+    c3=2000,2000,200,200   Corner3 - xcoord,ycoord,iline,xline    
+    ilhdr=fldr             Header to use as inline                
+    xlhdr=cdp              Header to use as xline                 
+    xhdr=sx                Header to use as xcoord                
+    yhdr=sy                Header to use as ycoord                
+    verbose=0              For debug print                        
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpchw
+									
+ SUCHW - Change Header Word using one or two header word fields	
+									
+  suchw <stdin >stdout [optional parameters]				
+									
+ Required parameters:							
+ none									
+									
+ Optional parameters:							
+ key1=cdp,...	output key(s) 						
+ key2=cdp,...	input key(s) 						
+ key3=cdp,...	input key(s)  						
+ a=0,...		overall shift(s)				
+ b=1,...		scale(s) on first input key(s) 			
+ c=0,...		scale on second input key(s) 			
+ d=1,...		overall scale(s)				
+									
+ The value of header word key1 is computed from the values of		
+ key2 and key3 by:							
+									
+	val(key1) = (a + b * val(key2) + c * val(key3)) / d		
+									
+ Examples:								
+ Shift cdp numbers by -1:						
+	suchw <data >outdata a=-1					
+									
+ Add 1000 to tracr value:						
+ 	suchw key1=tracr key2=tracr a=1000 <infile >outfile		
+									
+ We set the receiver point (gx) field by summing the offset		
+ and shot point (sx) fields and then we set the cdp field by		
+ averaging the sx and gx fields (we choose to use the actual		
+ locations for the cdp fields instead of the conventional		
+ 1, 2, 3, ... enumeration):						
+									
+   suchw <indata key1=gx key2=offset key3=sx b=1 c=1 |			
+   suchw key1=cdp key2=gx key3=sx b=1 c=1 d=2 >outdata			
+									
+ Do both operations in one call:					
+									
+ suchw<indata key1=gx,cdp key2=offset,gx key3=sx,sx b=1,1 c=1,1 d=1,2 >outdata
+									
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpcopyamp
+                                                                       
+ BHPCOPYAMP                                                            
+ 									
+   bhpcopyamp copies amplitudes pointed to by header values to other   
+     headers.                                                          
+                                                                       
+   bhpcopyamp < stdin > stdout [optional parameters]                   
+ 									
+ Required Parameters:                                                  
+   None                                                                
+ 									
+ Optional parameters:						        
+   hdrs=d1,d2       List of headers to which amplitudes are copied.    
+                                                                       
+   pointers=igc,igi Headers containing horizon times from which        
+                    amplitudes are copied.                             
+                                                                       
+  Example: Assume header igc=1100 and dt=4000                          
+           The amplitude at 1100./(0.001)*dt is copied to header d1    
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpcopyhdr
+                                                                       
+ BHPCOPYHDR Copy Trace Header to Trace Sample or Trace Sample to Trace Header
+ 									
+   bhpcopyhdr < stdin > stdout [optional parameters]                  
+ 									
+ Required Parameters:                                                  
+   None                                                                
+ 									
+ Optional parameters:						        
+   hdrs=d2         Header to copy from/to                              
+   samples=1       Samples to copy to/from. 1 means first sample in trace
+                   NOTE: Multiple headers and samples may be specified 
+                   by using comma-separated list. If more than one is  
+                   specified, list lengths must be equal.              
+   dir=htos        Default direction of copy is header-to-sample.      
+                   To copy sample-to-header, use dir=stoh              
+   scalar=1        Scalar to apply to copied value.                    
+   bias=0          Bias to add to scaled destination value.            
+                                                                       
+   destination = bias + scalar * source , for each item in list        
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpcwt
+  BHPCWT generates wavelet transform coefficients for traces.     
+         bhpcwt is adapted from the Matlab cwt function.          
+                                                                  
+  bhpcwt < stdin > stdout                                         
+  Required Parameters: none                                       
+  Optional Parameters:                                            
+    base=10         Base value for wavelet transform scales       
+    first=0         First exponent value for wavelet transform scales
+    inc=0.1         Exponent increment for wavelet transform scales
+    last=1.5        Last exponent value for wavelet transform scales
+    nf=15           If nf= is specified, base, first, inc, and    
+                    last parameters are set automatically to the  
+                    following: base=10., first=0., last=1.5, and  
+                    inc is calculated such that last/inc = nf     
+    wavelet=wavelet File containing a Mexican hat wavelet         
+                    You can use bhpwavelet to generate the wavelet
+    hdr=f2          Trace header used to hold scale value for each trace
+                    In addition, the sequential number of each transform
+                    is stored in header cdpt, i.e. 1,2,,,         
+    velocity=2500   Velocity used to calculate value stored in hdr
+                    Calculation used is:                          
+                     dt-in-mills*velocity*base**exp*0.001         
+    verbose=0       Debug print                                   
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpfiletype
+ bhpfiletype determines if filename is type sequential or
+ type cube and calls the appropriate program. It is used
+ by the runbhpio script and is not intended to be used standalone
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhphorizon
+ 									
+ BHPHORIZON -  Build Horizon Trace                                     
+ 									
+ bhphorizon < stdin > stdout [optional parameters]                     
+ 									
+ bhphorizon builds 'horizon traces' by loading horizon times from      
+ an ASCII file to a trace as samples. Existing seismic data are deleted
+ from traces. The output from bhphorizon is a dataset consisting of    
+ trace headers with horizon times as samples.                          
+ 									
+ bhphorizon uses the trace header 'trid' to determine if input traces  
+ have already been populated with one or more horizons. If trid is not 
+ = 910, it is assumed that the input data is seismic. All trace values 
+ are replaced by horizon data, and the trid is set to 910.             
+ If the input data already have trid=910, the horizon value is         
+ added to the end of the trace. For horizon traces, the header 'ns' is 
+ set to the number of horizons, and 'dt' is set to 1000.               
+ 									
+ Required parameters: none                                             
+ 									
+ Optional parameters:						        
+ keys=ep,cdp   Trace headers to use as keys. At least 2 keys must be   
+               present, with no upper limit.                           
+    OR                                                                 
+ phdr=ep shdr=cdp Old-style key specification                          
+ npicks=1      Number of horizons/picks in each ASCII record           
+               Multiple horizons may be loaded in one pass             
+               The total number of fields expected in each ASCII record
+               is npicks plus the number of keys specified in keys=    
+ file=horz.dat ASCII file containing key values and horizon data       
+               on each line, separated by spaces.                      
+ extrap=no     For traces whose key values are outside the limits of   
+               the horizon data in the ASCII file, extrap=no returns a 
+               null horizon value. extrap=yes returns the nearest      
+               horizon value.                                          
+ interp=no     For traces whose key values are within the limits of the
+               data but for which there is no horizon value,           
+               interp=no returns a null horizon value. The value       
+               returned for interp=yes depends on the number of keys.    
+               For 2 keys, interp=yes returns a bilinearly-interpolated value.
+               For >2 keys, interp=yes returns the nearest non-null value.
+ bias=0        The bias value is added to each horizon time/depth.     
+ scalar=1      Each horizon value is multiplied by scalar before adding bias.
+ null=-999.25  Value to use as null for primaries,secondaries not found.
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpintegrate
+ 									
+ BHPINTEGRATE - Calculate the area of a peak or trough                 
+                at a user-specified time                               
+ 									
+ bhpintegrate < stdin > stdout [options]                               
+                                                                       
+ Required Parameters:                                                  
+  None                                                                 
+        								
+ Optional parameters:   					        
+ mode=edge     edge: Get P1,P2 from header, find Z                     
+               point: Get Z from header, find P1,P2                    
+ Z=sut         Trace header containing peak/trough time(ms)            
+ A=d2          Trace header in which to store calculated area          
+ L=f1          Trace header in which to store width(ms) of peak/trough 
+ H=f2          Trace header in which to store amplitude at peak/trough 
+ P1=igc        Trace header in which to store point m1 (ms)            
+ P2=igi        Trace header in which to store point m2 (ms)            
+ P3=corr       Trace header in which to store peak/trough point (ms)   
+ type=peak     peak, trough, or abs. Use abs to search for largest     
+               magnitude, regardless of sign. This is useful if the    
+               event of interest has polarity reversals.               
+               type=abs is available for mode=edge only                
+               When type=abs is used, the top horizon is first searched
+               for an absolute value peak. Then the bottom horizon is  
+               searched for a value of same sign as the top. The interior
+               is then searched for a value of opposite polarity.      
+ search=3,3,3,3 Up to 4 search values, in samples, can be used         
+               For mode=edge, up to 4 values can be specified          
+               to search above P1, below P1, above P2, and below P2.   
+               If less than 4 values are specified, the last-specified 
+               value is used for the unspecified values.               
+               For mode=point, up to 2 values can be specified for     
+               searching above Z and below Z. If only 1 value is       
+               specified, it is used above and below Z.                
+               To disable searching around P1, P2 and Z, specify all zeros.
+               Search values are in samples.                           
+ limit=25      Maximum distance to search, in samples, on each side of 
+               peak/trough for an upturn or downturn. limit applies to 
+               mode=point only.                                        
+ enforce=yes   Ensure that upturns are negative for type=peak, and that
+               downturns are positive for type=trough, unless the limit
+               number of samples have been reached on an edge search.  
+               enforce applies to mode=point only.                     
+                                                                       
+ nval=-999.25 Z NULL value; set L, A to zero                           
+                               					
+                               					
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpio
+                                                                  
+  BHPIO is a utility program used to display a summary of a BHPIO 
+  dataset, and optionally, to delete the dataset.                 
+                                                                  
+ Usage: bhpio filename=      [optional parameters]                
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+  delete=no               yes/no to delete an existing file       
+                                                                  
+ Trace Header Usage:                                              
+  bhpio uses dt and delrt from the first trace in the dataset to  
+  print vertical key information.                                 
+                                                                  
+ Example:                                                         
+  bhpio filename=newstack pathlist=/hou/data/D_169_002/ahmilb/test_data/int_datasets/newstack.dat
+                                                                  
+  Output from example:                                            
+Opening newstack.dat
+FILE: path=/hou/data/D_169_002/ahmilb/test_data/INT, filename=newstack exists
+newstack is SEISMIC data, stored in CROSS-SECTION order
+newstack is written in BIG_ENDIAN format
+UNITS are seconds
+Traces per Bin: 1
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /hou/data/D_169_005/ahmilb/test_data/INT/newstack_0001.su
+Number of Header Keys: 3
+  Name: ep, Min: 3014, Max: 3025, Incr: 1
+  Name: cdp, Min: 1350, Max: 1450, Incr: 1
+  Name: tracl, Min: 0.000, Max: 8000.000, Incr: 4.000
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpiocube
+                                                                  
+  BHPIO is a utility program used to display a summary of a BHPIO 
+  dataset, and optionally, to delete the dataset.                 
+                                                                  
+ Usage: bhpio filename=      [optional parameters]                
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+  delete=no               yes/no to delete an existing file       
+                                                                  
+ Trace Header Usage:                                              
+  bhpio uses dt and delrt from the first trace in the dataset to  
+  print vertical key information.                                 
+                                                                  
+ Example:                                                         
+  bhpio filename=newstack pathlist=/hou/data/D_169_002/ahmilb/test_data/int_datasets/newstack.dat
+                                                                  
+  Output from example:                                            
+Opening newstack.dat
+FILE: path=/hou/data/D_169_002/ahmilb/test_data/INT, filename=newstack exists
+newstack is SEISMIC data, stored in CROSS-SECTION order
+newstack is written in BIG_ENDIAN format
+UNITS are seconds
+Traces per Bin: 1
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /hou/data/D_169_005/ahmilb/test_data/INT/newstack_0001.su
+Number of Header Keys: 3
+  Name: ep, Min: 3014, Max: 3025, Incr: 1
+  Name: cdp, Min: 1350, Max: 1450, Incr: 1
+  Name: tracl, Min: 0.000, Max: 8000.000, Incr: 4.000
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpioseq
+                                                                  
+  BHPIO is a utility program used to display a summary of a BHPIO 
+  dataset, and optionally, to delete the dataset.                 
+                                                                  
+ Usage: bhpio filename=      [optional parameters]                
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+  delete=no               yes/no to delete an existing file       
+                                                                  
+ Trace Header Usage:                                              
+  bhpio uses dt and delrt from the first trace in the dataset to  
+  print vertical key information.                                 
+                                                                  
+ Example:                                                         
+  bhpio filename=newstack pathlist=/hou/data/D_169_002/ahmilb/test_data/int_datasets/newstack.dat
+                                                                  
+  Output from example:                                            
+Opening newstack.dat
+FILE: path=/hou/data/D_169_002/ahmilb/test_data/INT, filename=newstack exists
+newstack is SEISMIC data, stored in CROSS-SECTION order
+newstack is written in BIG_ENDIAN format
+UNITS are seconds
+Traces per Bin: 1
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /hou/data/D_169_005/ahmilb/test_data/INT/newstack_0001.su
+Number of Header Keys: 3
+  Name: ep, Min: 3014, Max: 3025, Incr: 1
+  Name: cdp, Min: 1350, Max: 1450, Incr: 1
+  Name: tracl, Min: 0.000, Max: 8000.000, Incr: 4.000
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhploadhdr
+ 									
+ BHPLOADHDR Load Trace Header(s) from ASCII file                       
+ 									
+ Required Parameters: None                                             
+ 									
+ Optional parameters:						        
+ keys=ep,cdp   Headers to use as keys for matching traces to picks file
+ hdrs=d1       Trace headers to which picks/horizons are loaded        
+               At least 2 keys must be specified, and any number of    
+               headers may be loaded at one time.                      
+   OR                                                                  
+ key=ep,cdp,d1 Old-style specification of keys and single header.      
+   OR                                                                  
+ key=key1,key2,hdr1,hdr2 Old-style specification of keys and 2 headers.
+ file=horz.dat ASCII file containing header key values and pick values 
+ extrap=no     For traces whose keys values are outside the limits of  
+               the horizon data in the ASCII file, extrap=no loads a   
+               null header value. extrap=yes loads the nearest         
+               header value                                            
+ interp=no     For traces whose key values are within the limits of the
+               data but for which there is no horizon value,           
+               interp=no returns a null horizon value. The value       
+               returned for interp=yes depends on the number of keys.    
+               For 2 keys, interp=yes returns a bilinearly-interpolated value.
+               For >2 keys, interp=yes returns the nearest non-null value.
+ bias=0        The bias value is added to each header value            
+ scalar=1      Each header value is multiplied by scalar before adding bias.
+ null=-999.25  Value to use as null                                    
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmakeevent
+ 									
+ BHPMAKEEVENT -  Build NULL Event Trace                                
+ 									
+ bhpmakeevent [optional parameters]                                    
+ 									
+ bhpmakeevent makes BHPIO event data consisting of all NULL events,    
+ or adds NULL events to an existing BHPIO event dataset.               
+ 									
+ Required parameters: none                                             
+ 									
+ Optional parameters:						        
+ filename=stack     Name of existing BHPIO cross-section cube dataset  
+ pathlist=stack.dat File containing filename partitions                
+                    The output dataset is created with bhpwritecube.   
+                    If output= is specified, it is used to name the    
+                    output dataset. If not, then the output is named   
+                    'filename'_events. A pathlist file is created      
+                    in the same directory as pathlist.                 
+ output=            Use for output name instead of 'filename'_events.  
+ endian=2           Use native endianness for output data. Specify     
+                    endian=0 to write LITTLE, or endian=1 to write BIG,
+                    regardless of the platform on which bhpmakeevent is
+                    running.                                           
+ type=new           Replace samples of input data with all NULLs.      
+                    Use type=append to add NULLs to existing input data.
+                    If type=new, input data must be in cross-section   
+                    order, but may be of any type: seismic, model, or  
+                    event. If type=append, input data must be event data
+                    in cross-section order.                            
+ ename=null         Partial name to use for new events. Actual names will
+                    be 'ename'1, 'ename'2,...                          
+ horizons=          Use horizons= to specify a list of horizons instead
+                    of using ename parameter. If neither ename nor     
+                    horizons is specified, ename=null is used. If both 
+                    are specified, horizons is used.                   
+ num=20             Number of NULL events to create or append. Ignored 
+                    if horizons is specified.                          
+ null=-999.25       Value to use for null                              
+ verbose=0          Use verbose=1 for long printout                    
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmakehdr
+ 									
+ bhpmakehdr > stdout                                                   
+ 									
+ bhpmakehdr calls SU modules suaddhead and sushw to construct trace    
+ headers for C binary or Fortran direct access data.                   
+ 									
+ Required parameters: none                                             
+ 									
+ Optional parameters:						        
+ 									
+ data=data.bin Input data                                              
+ dt=4000       Sampling interval(micro-seconds)                        
+ ns=1001       Samples per trace                                       
+ line=ep       Trace header to use as primary key                      
+ trace=cdp     Trace header to use as secondary key                    
+ line1=1       First primary value, e.g. line number                   
+ trace1=1      First secondary value, e.g. CDP number                  
+ traces=100    Secondaries per primary, e.g. CDPs per line             
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmakemodel
+ 									
+ BHPMAKEMODEL -  Make BHP-SU Model Traces                              
+ 									
+ bhpmakemodel combines depths from a BHPIO horizon dataset with
+              velocity and other information in an ASCII file to build 
+              a BHPIO horizon-based model dataset.                     
+ bhpmakemodel < stdin avgvel=                             
+ 									
+ Required Parameters: 
+   avgvel=            velocity to use for depth-time conversion of top layer
+ Optional Parameters: 
+   null=-999.25       null value. The horizon data may contain nulls   
+                      where no picks were made
+   verbose=0          debug print
+   shift1=0           amount to shift time model after depth-time conversion
+   file=model.dat     ASCII file containing model velocity etc.
+   tmodel=time_model.su      Output time model 
+   dmodel=depth_model.su     Output depth model 
+        
+   EXAMPLE MODEL FILE - NB: Layout is IMPORTANT
+ 
+shift	enumber	lnumber	name		facies	N/G	vp	vs	rho	rho*vp
+2000	3	1	top_shale	1	0.00	2836	1241	2.32	21576
+2000	4	2	lam2		2	0.50	2707	1168	2.23	19752
+2000	2	3	sand1		3	0.80	2644	1133	2.17	18799
+2000	1	4	lam1		2	0.40	2730	1181	2.24	20091
+2000	5	5	bot_shale	1	0.00	2836	1241	2.32	21576
+2000	6	bottom							
+					avg_vel =	9300			
+                                                                       
+			vp	vs	rho				
+		sand	8550	3650	2.13				
+		shale	9300	4070	2.32				
+                                                                       
+  The heading line is required, and the order of columns is required. The first 
+  field(shift) is not used but must be input as a place-holder
+                                                              
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmakerc
+  BHPMAKERC converts a time model built by BHPMAKEMODEL to a reflection-coefficient
+            model, which can then be used to make time synthetics
+                          
+  bhpmakerc < stdin > stdout    
+  stdin and stdout are both assumed to be BHP horizon-based model datasets
+  Required Parameters: none                                               
+  Optional Parameters:                                                    
+  verbose=0          Debug print=1                                        
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmod2seis
+ BHPMOD2SEIS converts horizon-based velocities to SU velocity traces
+  bhpmod2seis < stdin > stdout maxdepth=                    
+  Required Parameters:   
+    maxdepth=          Used to set output trace length 
+    verbose=0          Debug print                     
+    fill=no            Don't fill in missing values
+                       Use fill=ext to extrapolate
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmodel
+ 									
+ BHPMODEL - Make BHPIO Time and Depth Models                           
+ 									
+ bhpmodel combines depths from a BHPIO horizon dataset with            
+ velocity and other information from an ASCII model description        
+ file to build BHPIO horizon-based time and depth model datasets.      
+                                                                       
+ USAGE: bhpmodel mfile=                                                
+ 									
+ Required Parameters:                                                  
+   mfile=             Location of ASCII model description (see below)  
+ Optional Parameters:                                                  
+   null=-999.25            null value. The horizon data may contain    
+                           null values where no picks were made        
+   hfile=horizons          BHPIO dataset containing model depths       
+   tmodel=time_model       BHPIO output time model                     
+   dmodel=depth_model      BHPIO output depth model                    
+   pathlist=time_model.dat BHPIO pathlist file used to locate datasets 
+   verbose=0               debug print                                 
+                                                                       
+ Trace Header Usage:                                                   
+                                                                       
+ ASCII Model Description Example:                                      
+shift event   layer   name     faces   N/G	vp	vs	rho	vp*rho
+250	1	1    top_cover	2	65	2674	1150	2.20	5873
+250	2	2    slope1	2	65	2674	1150	2.20	5873
+250	3	3    drape1	4	15	2793	1217	2.29	6400
+250	4	4    slope2	2	65	2674	1150	2.20	5873
+250	5	5    slope3	2	45	2718	1174	2.23	6073
+250	6	6    slope4	2	30	2754	1195	2.26	6232
+250	7	7    channel1	3	100	2607	1113	2.13	5552
+250	8	8    slope5	2	30	2754	1195	2.26	6232
+250	9	9    slope6	2	65	2674	1150	2.20	5873
+250	10	10   debri1	5	0	2977	1303	2.44	7252
+250	11	11   slope7	2	65	2674	1150	2.20	5873
+250	12	12   drape2	4	15	2793	1217	2.29	6400
+250	13	13   background 1	3	2827	1236	2.31	6542
+250	14	bottom                                                      
+        avgvel = 2760                                                      
+                                                                       
+ Rules for Constructing Model Descriptions:                            
+Column separators must be spaces or tabs.                              
+First non-blank line in file is assumed to be heading line.            
+Each column heading is limited to one word, e.g.                       
+time-shift or time_shift, or shift, but not time shift                 
+Columns may be in any order                                            
+                                                                       
+Certain columns are required:                                          
+  Keyword         Contents                                             
+  -------         --------                                             
+  shift           time-shift each layer                                
+  event           event number                                         
+  layer           layer number                                         
+  name            layer name                                           
+  vp              compressional velocity                               
+  rho             density                                              
+                                                                       
+Headings containing the above strings in any combination of upper and  
+ lower case are required to construct model and synthetic datasets.    
+                                                                       
+Any other headings in the model file are used as property names and    
+ their respective column contents are loaded into the time and depth models.
+                                                                       
+A line with bottom anywhere on the line is bottom-model event          
+The bottom-model record must have information in fixed columns as follows:
+ Column 1 = time-shift, Column 2 = event-number, Column 3 = bottom     
+                                                                       
+First non-blank line after bottom is parsed for:                       
+  string = value, and value is used as vp for top layer                
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmodup
+ BHPMODUP   - upscale a BHPIO layer-based model                   
+                                                                  
+ bhmodup properties=    [optional parameters]                     
+                                                                  
+ Required Parameters:                                             
+  properties=           Properties in input data. Must be listed  
+                        in the order they occur. ntg, vp_eff, and 
+                        float must be included.                   
+                                                                  
+ Optional Parameters:                                             
+                                                                  
+  layers=layers.txt     Name of ASCII file containing layers to use
+                        in output data.                           
+                                                                  
+  tout=properties.su    Time trace output. Properties are intermingled
+                        with header mark set to the property index.                                                                  
+  dt=4                  Sample interval in milliseconds of trace  
+                        output.                                   
+                                                                  
+  gate=8                Gate length in milliseconds over which    
+                        to combine input properties.              
+                                                                  
+  start=                Start time of output traces, in milliseconds.
+                        If unspecified, start is assigned the first
+                        time in the first input trace plus dt.     
+                                                                  
+  end=                  End time of output traces, in milliseconds.
+                        If unspecified, number of samples per output
+                        trace is calculated as                    
+                        (last-time-in-first-trace - start + dt) / dt.
+                        Then end is calculated as start + (nsamp - 1) * dt.
+                        A consistency check is made to verify that
+                        nsamp = (end - start + dt) / dt. For example,
+                        start=264, end=283, dt=4 would fail the check,
+                        but start=263, end=284, dt=4 would be OK. 
+                                                                  
+  null=-999.25          Value to use for null. Null values in the 
+                        input are not used in calculating the     
+                        output data.                              
+                                                                  
+  verbose=0             Debug print                               
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpmodvel
+ BHPMODVEL - Convert ROFF model traces from depth to time, using
+             a user-supplied velocity function                  
+                                                                
+ bhpmodvel < input > output                                     
+                                                                
+ Required Parameters: none                                      
+                                                                
+ Optional Parameters:                                           
+   vels=vel.su          SU data file containing interval-in-depth 
+                        velocity function to use for conversion
+                        Currently, only a single velocity function
+                        is used for the depth-time mapping 
+   nprop=1              Number of properties contained in the
+                        ROFF model traces
+                                                                
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpnavmerge
+                                                                  
+                                                                  
+ bhpnavmerge < input p190=file [optional parameters] > output     
+                                                                  
+                                                                  
+ Required Parameters:                                             
+  p190=path          Path and filename of P190 data               
+                                                                  
+ Optional Parameters:                                             
+    verbose=0          For debug print                            
+    maxerrors=0        Number of errors to allow before quitting, 
+                        where an error is defined as having an    
+                        input trace for which no matching nav     
+                        record exists                             
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpnorm
+ 									
+ BHPNORM -  Normalize a dataset                                        
+ 									
+ bhpnorm <input_data >normalized_data avg= [optional parameters]       
+ 									
+ bhpnorm normalizes data by dividing each trace of each                
+         ensemble by the average of all ensembles for that trace.      
+ 									
+ Required Parameters:                                                  
+  avg=         Specifies the /path/filename of the average ensemble    
+               used to do the normalization. bhpavg can be used to     
+               compute the average.                                    
+  nx=          Number of traces in avg data. It is assumed that input  
+               has the same ensemble size.                             
+ 									
+ Optional parameters:						        
+   verbose=0          Use verbose=1 for long printout                  
+                                                                       
+   avgsamp=0          Flag to average the average ensemble in trace    
+                      direction.  avgsamp=1 to average                 
+                                                                       
+   gamma=15           Maximum boost to allow, expressed in dB.         
+                                                                       
+   Normalization works as follows:                                     
+     gamma is converted to amplitude ratio: r = 10**(gamma/20)         
+     Each sample a in the average ensemble not allowed to be less      
+     than the maximum for that time in the ensemble divided by r       
+     Each cwt sample is scaled by the reciprocal of the corresponding  
+        constrained average sample                                     
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpread
+                                                                  
+ BHPREAD - Read bhpio dataset
+                                                                  
+ bhpread filename=      [optional parameters]
+                                                                  
+ Required Parameters:                                             
+  filename=             File name which was used by BHPWRITE to create
+                        the dataset. 
+ Optional Parameters:                                             
+  pathlist=             ASCII file containing the same list of paths
+  'filename'.dat        which were used with BHPWRITE to create the
+                        dataset
+  keys=fldr,offset      Up to 5 header keys which were used to
+                        create the dataset.
+  keylist=p1,p2:s1-s2   List of trace header values to read for each
+                        key. Use a colon to delimit the list for each key.
+                        Valid syntax includes:                
+                        k1,k2,...  List of specific keys      
+                        k1-k2      Range                      
+                        k1-k2[k3]  Range, with increment      
+                        p1,s1^p2,s2 Project arbitrary traverse
+                                   from p1,s1 to p2,s2, and   
+                                   read traces along the line 
+                                   By default, traces are formed
+                                   by bilinear interpolation. 
+                                   To get nearest traces along
+                                   arbitrary line, use interpolation=nearest
+                        *          Read all                   
+  BHPREAD passes traces in the order specified by keylist.     
+  If keylist is specified, it must contain an entry for each   
+  key in the keys parameter. If keys are not specified, BHPREAD passes
+  traces in the order they were written by BHPWRITE.
+  rule=near             Trace selection rule: near, match, all, or stack
+                        rule=near - select trace nearest requested one
+                        rule=match - select a trace only if  
+                                     it matches the request  
+                        rule=all - select all traces in the bin
+                        rule=stack - stack all traces in the bin
+                        Stack is normalized by the fold count of each
+                        sample, and header nhs has number of summed traces.
+  maxtraces=0           Maximum number of traces to read.      
+                        Zero means read all requested data. 
+                        If maxtraces is specified, and the     
+                        specified keylist results in more  
+                        than maxtraces, output will be truncated.
+  request=data          Default action is to pass traces out.  
+                        request=summary will pass information  
+                        about the requested data instead.     
+                        For request=summary, the following 
+                        information will be written to stdout: 
+                        min, max, mean, and rms values of the 
+                        requested data, samples-per-trace, 
+                        number of traces, sample units(0=milliseconds,1=feet,2=meters)
+                        time/depth interval, start and end time/depth
+                        request=fold is used to write fold traces to stdout.
+                        Fold traces consist of a single sample containing the
+                        fold value for the keys in the keys= specification,
+                        and can be piped into bhpwritecube, bhptranspose, and
+                        bhpwritecube to create a viewable fold map.
+  foldfile=             Specify a filename to produce an ASCII fold count file.
+                        Each ASCII record will contain
+                        key-value key-value... fold count
+                        NOTE: If both foldfile='file' and request=fold are specified,
+                        both types of fold data will be written.
+  properties=...        List of properties to read.
+                        If the input data were created by      
+                        bhproffread, properties should be a    
+                        comma-separated list of the model
+                        properties which are requested
+  horizons=...          List of horizons.                      
+                        If the input data were created by      
+                        bhphorizon, horizons should be a       
+                        list of the horizons which             
+                        are requested                          
+  endian=my_endian      Omit endian parameter to write native format. 
+                        Specify endian=1 to force BIG_ENDIAN   
+                        Specify endian=0 to force LITTLE_ENDIAN
+  timeslice=st,end,inc  Timeslice start time, end time, incr   
+  display=yes           Display time slices; no=don't display  
+  interpolate=bilinear  Spatial interpolation option           
+                        Requires primary and secondary keys    
+                        Use interpolate=nearest to get nearest 
+                        trace instead of interpolating         
+  missingdata=ignore    How to handle missing traces in an     
+                        ensemble. missingdata=fill means to    
+                        fill gaps with dead traces (all samples
+                        are zeroed). missingdata=ignore means  
+                        to ignore missing data, and go to the  
+                        next requested trace.                  
+  verbose=0             For debug print, use verbose=1         
+                                                            
+  C SHELL ALERT:  If you use C shell, you will get the error message 'No match'
+                  if you use a key increment, e.g. keylist=1-10[2]     
+                  To avoid the error, use a different shell or protect the square
+                  brackets with backslashes, e.g. keylist=1-10\[2\]  
+                                                            
+  Trace Header Usage:                     
+    wevel=[0,1]        wevel=1 is used to flag last trace in ensemble
+    tracr contains a sequential ensemble number
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpreadcube
+                                                                  
+ BHPREAD - Read bhpio dataset
+                                                                  
+ bhpread filename=      [optional parameters]
+                                                                  
+ Required Parameters:                                             
+  filename=             File name which was used by BHPWRITE to create
+                        the dataset. 
+ Optional Parameters:                                             
+  pathlist=             ASCII file containing the same list of paths
+  'filename'.dat        which were used with BHPWRITE to create the
+                        dataset
+  keys=fldr,offset      Up to 5 header keys which were used to
+                        create the dataset.
+  keylist=p1,p2:s1-s2   List of trace header values to read for each
+                        key. Use a colon to delimit the list for each key.
+                        Valid syntax includes:                
+                        k1,k2,...  List of specific keys      
+                        k1-k2      Range                      
+                        k1-k2[k3]  Range, with increment      
+                        p1,s1^p2,s2 Project arbitrary traverse
+                                   from p1,s1 to p2,s2, and   
+                                   read traces along the line 
+                                   By default, traces are formed
+                                   by bilinear interpolation. 
+                                   To get nearest traces along
+                                   arbitrary line, use interpolation=nearest
+                        *          Read all                   
+  BHPREAD passes traces in the order specified by keylist.     
+  If keylist is specified, it must contain an entry for each   
+  key in the keys parameter. If keys are not specified, BHPREAD passes
+  traces in the order they were written by BHPWRITE.
+  rule=near             Trace selection rule: near, match, all, or stack
+                        rule=near - select trace nearest requested one
+                        rule=match - select a trace only if  
+                                     it matches the request  
+                        rule=all - select all traces in the bin
+                        rule=stack - stack all traces in the bin
+                        Stack is normalized by the fold count of each
+                        sample, and header nhs has number of summed traces.
+  maxtraces=0           Maximum number of traces to read.      
+                        Zero means read all requested data. 
+                        If maxtraces is specified, and the     
+                        specified keylist results in more  
+                        than maxtraces, output will be truncated.
+  request=data          Default action is to pass traces out.  
+                        request=summary will pass information  
+                        about the requested data instead.     
+                        For request=summary, the following 
+                        information will be written to stdout: 
+                        min, max, mean, and rms values of the 
+                        requested data, samples-per-trace, 
+                        number of traces, sample units(0=milliseconds,1=feet,2=meters)
+                        time/depth interval, start and end time/depth
+                        request=fold is used to write fold traces to stdout.
+                        Fold traces consist of a single sample containing the
+                        fold value for the keys in the keys= specification,
+                        and can be piped into bhpwritecube, bhptranspose, and
+                        bhpwritecube to create a viewable fold map.
+  foldfile=             Specify a filename to produce an ASCII fold count file.
+                        Each ASCII record will contain
+                        key-value key-value... fold count
+                        NOTE: If both foldfile='file' and request=fold are specified,
+                        both types of fold data will be written.
+  properties=...        List of properties to read.
+                        If the input data were created by      
+                        bhproffread, properties should be a    
+                        comma-separated list of the model
+                        properties which are requested
+  horizons=...          List of horizons.                      
+                        If the input data were created by      
+                        bhphorizon, horizons should be a       
+                        list of the horizons which             
+                        are requested                          
+  endian=my_endian      Omit endian parameter to write native format. 
+                        Specify endian=1 to force BIG_ENDIAN   
+                        Specify endian=0 to force LITTLE_ENDIAN
+  timeslice=st,end,inc  Timeslice start time, end time, incr   
+  display=yes           Display time slices; no=don't display  
+  interpolate=bilinear  Spatial interpolation option           
+                        Requires primary and secondary keys    
+                        Use interpolate=nearest to get nearest 
+                        trace instead of interpolating         
+  missingdata=ignore    How to handle missing traces in an     
+                        ensemble. missingdata=fill means to    
+                        fill gaps with dead traces (all samples
+                        are zeroed). missingdata=ignore means  
+                        to ignore missing data, and go to the  
+                        next requested trace.                  
+  verbose=0             For debug print, use verbose=1         
+                                                            
+  C SHELL ALERT:  If you use C shell, you will get the error message 'No match'
+                  if you use a key increment, e.g. keylist=1-10[2]     
+                  To avoid the error, use a different shell or protect the square
+                  brackets with backslashes, e.g. keylist=1-10\[2\]  
+                                                            
+  Trace Header Usage:                     
+    wevel=[0,1]        wevel=1 is used to flag last trace in ensemble
+    tracr contains a sequential ensemble number
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpreadseq
+                                                                  
+ bhpreadseq  filename=fname [optional parameters] > stdout        
+                                                                  
+ bhpreadseq reads a BHPIO dataset which has been created by       
+ bhpwriteseq. The data can be accessed in order by any combination
+ of the trace headers which were indexed when the dataset was     
+ created by bhpwriteseq.                                          
+                                                                  
+ Required Parameters:                                             
+  filename=fname        Base file name; BHPIO will prepend        
+                          and append file system, etc.            
+ Optional Parameters:                                             
+    pathlist='filename'.dat ASCII file containing list of paths   
+    verbose=0              For debug print                        
+    request=data           data to get data, or summary to get    
+                           the following information about a data 
+                           request: min,max,mean,rms values,      
+                           samples-per-trace,number of traces,    
+                           sample units(0=milliseconds,1=feet,2=meters),
+                           sampling interval, start time          
+    properties=...         List of properties                
+                           If the input data were created by      
+                           bhproffread, properties should be a    
+                           list of the properties which           
+                           are requested                          
+    horizons=...           List of horizons.                      
+                           If the input data were created by      
+                           bhphorizon, horizons should be a       
+                           list of the horizons which             
+                           are requested                          
+    keys=fldr,offset       Up to 5 header keys                    
+    keylist=p1,p2:s1-s2    List, ranges to read for each          
+                            key, separated by colon;              
+                            Valid syntax includes:                
+                            k1,k2,...  List of specific keys      
+                            k1-k2      Range                      
+                            k1-k2[k3]  Range, with increment      
+                            p1,s1^p2,s2 Project arbitrary traverse
+                                   from p1,s1 to p2,s2, and       
+                                   read traces along the line.    
+                                   By default, traces are formed  
+                                   by bilinear interpolation.     
+                                   To get nearest traces along    
+                                   arbitrary line, use interpolation=nearest
+                            *      Read all                   
+      If keylist is specified, it must contain an entry for each  
+      specified key                                               
+    nearest=0,0            Comma-separated flags, one flag for    
+                           for each key; 1=take nearest key       
+                           if value in keylist not found;         
+                           0=take only values which match keylist 
+      If nearest is specified, it must contain an entry for each  
+      specified key                                               
+    combine=1              Number of primary key ensembles to     
+                           combine for supergathers               
+    binsize=k1,k2          Binsize for each specified key         
+    timeslice=st,end,inc   Timeslice start time, end time, incr   
+    display=yes            Display time slices; no=don't display  
+                                                                  
+                                                                  
+    interpolate=bilinear   Spatial interpolation option           
+                           Requires primary and secondary keys    
+                           Use interpolate=nearest to get nearest 
+                           trace instead of interpolating         
+    endian=my_endian       Endianness of stdout.                  
+                           Omit endian parameter to write native  
+                           Specify endian=1 to force BIG_ENDIAN   
+                           Specify endian=0 to force LITTLE_ENDIAN
+                                                            
+  C SHELL ALERT:  If you use C shell, you will get the error message 'No match'
+                  if you use a key increment, e.g. keylist=1-10[2]     
+                  To avoid the error, use a different shell or protect the square
+                  brackets with backslashes, e.g. keylist=1-10\[2\]  
+                                                            
+  Trace Header Usage:                     
+    wevel=[0,1]        wevel=1 is used to flag last trace in ensemble
+    tracr contains a sequential ensemble number
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhprestore
+  BHPRESTORE extracts a BHPIO dataset from a tar archive.         
+                                                                  
+  Usage: bhprestore archive= filename= [optional parameters]      
+                                                                  
+  Required Parameters:                                            
+    archive=name            Name of tar archive containing the    
+                            dataset to be restored.               
+    filename=name           Name of BHPIO dataset to restore.     
+                            Filename must match the filename that 
+                            was archived.                         
+  Optional Parameters:                                            
+    pathlist=name.dat       BHPIO pathlist - contains list of     
+                            directories where dataset partitions  
+                            are to be restored. A dataset does not
+                            have to be restored to the same       
+                            directories from which it was archived.
+    toc=no                  If toc=yes is specified, then the     
+                            Table of Contents is retrieved from the
+                            archive and printed. No data is restored.
+    offline=yes             Archive device will be taken offline  
+                            after restore unless offline=no is    
+                            specified. If offline=no is specified,
+                            the device will be rewound, and       
+                            remain online for another restore operation.
+    verbose=0               Use verbose=1 to see extra printout.  
+                                                                  
+  See BHPARCHIVE to create a tar archive of BHPIO data.           
+  When restoring data from an archive, bhprestore checks the available
+  space on all the pathlist directories and uses the one with the 
+  most space to load each partition.                              
+                                                                  
+  Error Conditions:                                               
+    Not enough disk space to load next partition.                 
+    Unable to read archive file or volume.                        
+    Multiple filename or pathlist entries specified. Only one     
+    dataset can be restored per job.                               
+    Specified filename cannot be found on archive.                
+    archive or filename unspecified.                              
+                                                                  
+  Examples:                                                       
+    bhprestore filename=stack archive=/dev/rmt0                   
+      stack.dat is assumed to exist in current directory.         
+    bhprestore toc=yes archive=/dev/rmt1                          
+      Table of contents is retrieved and listed.                  
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhproffread
+                                                                  
+  BHPROFFREAD - export reservoir properties from a ROFF model     
+                                                                  
+   bhproffread [optional parameters]                              
+                                                                  
+  Required Parameters: None                                       
+                                                                  
+  Optional Parameters:                                            
+    model=model.roff    Name of ROFF model, must be binary format 
+    dir=/tmp            Directory to use for output traces        
+    keys=ep,cdp         Header keys to use for sort keys          
+    offsets=1,1         Initial value to assign to keys           
+                        Row and column number start with 0, so the
+                        first primary,secondary keys default to 1,1
+    scalars=1,1         Multipliers to apply to model node indices
+                        to get resulting key values               
+                        The primary key value is assigned as      
+                        value = offset + factor * ix, where       
+                        ix is the model X node index              
+                        The secondary key value is assigned as    
+                        value = offset + factor * iy, where       
+                        iy is the model Y node index              
+    verbose=0           Use non-zero for detailed printout        
+                                                                  
+    All of the properties in the model are exported to a single SU
+    dataset named 'model'.su  Each trace contains np*nz+nz+1      
+    samples, consisting of the first property value at each depth,
+    followed by the secondary property value at each depth, etc., 
+    followed by the depths of each layer top, followed by the last
+    bottom depth  The X,Y coordinates are stored in trace headers 
+    gx,gy                                                         
+                                                                  
+                                                                  
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhproffwrite
+ BHPROFFWRITE - convert SU data to ROFF model format              
+ bhproffwrite filename= [optional parameters]                     
+                                                                  
+ Required Parameters:                                             
+  filename=             Name of BHPIO cube dataset to be converted.
+                        The data must be a model file in cross-section
+                        order.                                    
+                                                                  
+ Optional Parameters:                                             
+  model=model.roff      ROFF model output                         
+  pathlist=             Name of BHPIO pathlist file. If unspecified,
+                        'filename'.dat is used.                   
+  properties=           Subset of properties to be loaded. If     
+                        unspecified, all properties from filename 
+                        are loaded.                               
+  offsets=0,0,0         Offsets to add to x,y,z in roff model     
+  scales=1,1,-1         Scalars to apply to x,y,z in roff model   
+                        x and y for roff model are taken from gx  
+                        gy trace headers.                         
+                                                                  
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpscan
+                                                                  
+  BHPSCAN is a utility program used to find holes in a BHPIO      
+  dataset. A hole is defined as adjacent traces where one or more 
+  key values differ by more than the increment defined for each key.
+                                                                  
+ bhpscan filename=      [optional parameters]                     
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpscancube
+                                                                  
+  BHPSCAN is a utility program used to find holes in a BHPIO      
+  dataset. A hole is defined as adjacent traces where one or more 
+  key values differ by more than the increment defined for each key.
+                                                                  
+ bhpscan filename=      [optional parameters]                     
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpscanseq
+                                                                  
+  BHPSCAN is a utility program used to find holes in a BHPIO      
+  dataset. A hole is defined as adjacent traces where one or more 
+  key values differ by more than the increment defined for each key.
+                                                                  
+ bhpscan filename=      [optional parameters]                     
+                                                                  
+ Required Parameters:                                             
+  filename=               File name which was used to create the dataset
+                                                                  
+ Optional Parameters:                                             
+  pathlist='filename'.dat Pathlist file which was used to create  
+                          the dataset                             
+  verbose=0               Use verbose=1 for debug print           
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpslice
+                                                                       
+ bhpslice < stdin > stdout [optional parameters]                       
+                                                                       
+  Required Parameters: none                                            
+                                                                       
+  Optional Parameters:                                                 
+                                                                       
+    hlist=f1            Trace headers in input data containing events  
+                        to be flattened to times in output             
+    times=500           Constant output times to which events are flattened
+    dt=4                Output sample interval, milliseconds           
+    tmin=0              Minimum output time, in milliseconds           
+    tmax=1000           Maximum output time, in milliseconds           
+                                                                       
+   Fatal Error Conditions:                                             
+    Cannot get first trace                                             
+    Number of hlist= items is not equal to number of times= items      
+    Times in times= list are not increasing                            
+    Any item in times= is less than tmin or greater than tmax          
+    Any hlist time is less than trace start time                       
+    Any hlist time is greater than trace end time                      
+  Non-Fatal Error Conditions:                                          
+    Any hlist time is null                                             
+    Hlist times are not increasing                                     
+    Length of input window is zero                                     
+ For non-fatal errors, zeros are written to the output trace.          
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpsmooth
+                                                                  
+ bhpsmooth <stdin >stdout [optional parameters]                   
+                                                                  
+ BHPSMOOTH is a trace smoother                                 
+  bhpsmooth is used in the wavelet-reservoir workflow to smooth   
+  and normalize wavelet transforms                                
+                                                                  
+ Required Parameters: none                                        
+                                                                  
+ Optional Parameters:                                             
+   npass=1           Number of times to apply smoothing filter per
+                     ensemble                                     
+   length=10         Length of square smoothing filter,           
+                     in milliseconds                              
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpstorehdr
+                                                                       
+ BHPSTOREHDR Store Trace Headers or Horizon Values in an ASCII file    
+ 									
+   bhpstorehdr < stdin > stdout [optional parameters]                  
+ 									
+ Required Parameters:                                                  
+   None                                                                
+ 									
+ Optional parameters:						        
+   keys=ep,cdp     Trace headers to write as keys in output file.      
+                   Any number of keys can be specified.                
+   hdrs=d2         Multiple headers can be stored in a single execution
+                   of bhpstorehdr by specifying a comma-separated list.
+                   All of the headers along with the keys are written  
+                   on each line of the ASCII file                      
+     OR                                                                
+   key=fldr,cdp,d2 Old-style method of specifying 2 keys and one header
+   horizons=no     If horizons=yes is present, then trace samples are  
+                   stored instead of header values. It is assumed that 
+                   horizon data is being passed into bhpstorehdr via  
+                   bhpread. All of the samples of each trace are written
+                   along with the keys on each line of the ASCII file  
+   file=picks.dat  ASCII file in which to write keys and values.       
+   scalar=1        Scalar to apply to hdrs or horizon values           
+   bias=0          Bias to add to scalar times hdrs or horizon values  
+   compress=no     Specify compress=yes to write the ASCII output via the
+                   UNIX compress command; this option can save significant
+                   disk space if you are dealing with large datasets;  
+                   If you use compression, the output file name will be
+                   named 'file'.Z, and can be uncompressed with the
+                   UNIX command, uncompress 'file'                    
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhptdv
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpswap
+ BHPSWAP transposes a dataset                                     
+  bhpswap                                                         
+ Required Parameters: none                                        
+ Optional Parameters:                                             
+  nxmax=350            Max traces per ensemble                    
+  pkey=ep              Ensemble key                               
+  skey=cdp,1,1         Secondary key name,min,incr                
+  nprop=0              If properties or horizons are present      
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpsynth
+  BHPSYNTH builds time synthetics from a reflection coefficient model dataset
+  bhpsynth < stdin > stdout                          
+  Required Parameters: none                          
+  Optional Parameters:                               
+    verbose=0                 Debug print            
+    wavelet=mexh.su           Mexican hat wavelet file 
+    min=0                     Minimum output time(ms)    
+    max=4000                  Maximum output time(ms)  
+    dt=1                      Sample interval(ms) 
+    freq=40                   Frequency(Hz)    
+    null=-999.25              Nulls in model file are skipped 
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpsynthetic
+                                                                       
+  BHPSYNTHETIC - make time and depth synthetic seismic data from model data
+                                                                       
+  bhpsynthetic builds synthetics from BHPIO cube model datasets.       
+  The synthetic data are written in BHPIO cube format.                 
+                                                                       
+  USAGE: bhpsynthetic wavelet=                                         
+                                                                       
+  Required Parameters:                                                 
+    wavelet=                  Location of Mexican hat wavelet produced 
+                              by bhpwavelet                            
+  Optional Parameters:                                                 
+    tmodel=                   Name of BHPIO cube dataset containing    
+                              time model. The model must have at least 
+                              two properties named vp and rho, for     
+                              velocity and density needed to calculate 
+                              reflection coefficients.                 
+    dmodel=                   Name of BHPIO cube dataset containing    
+                              depth model. It must also contain vp and rho.
+    tsynth=                   Output time synthetic data, in BHPIO cube format
+    dsynth=                   Output depth synthetic data, in BHPIO cube format
+  NOTE: If tmodel is specified, then tsynth must be specified and vice versa.
+        Likewise for dmodel/dsynth. Either or both types of synthetics 
+        can be generated in a single execution of bhpsynthetic.        
+    mint=0                    Minimum output time, in milliseconds     
+    maxt=4000                 Maximum output time, in milliseconds     
+    dt=1                      Sample interval, in milliseconds         
+    mind=0                    Minimum output depth                     
+    maxd=500                  Maximum output depth                     
+    dz=10                     Depth interval                           
+    freq=40                   Frequency(Hz)                            
+    verbose=0                 Debug print                              
+                                                                       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhptd
+ 					                        
+ BHPTD - BHP Velocity Time/Depth Conversion                    
+ 					                        
+ BHPTD      converts seismic data traces                       
+            from time to depth and vice versa,                 
+            using velocities from a BHPIO cube dataset         
+ 					                        
+ bhptd < infile > outfile [optional parameters]                
+ 					                        
+ Required Parameters: none		                        
+ 					                        
+ Optional Parameters:			                        
+ verbose=0         Use verbose=1 for long printout             
+ velfile=vels      BHPIO filename of velocity volume           
+ pathlist=vels.dat BHPIO pathlist for velocity volume          
+ type=time-depth   Conversion type; use depth-time for depth to time
+                                                               
+ ntout=            Number of samples per trace in output         
+                   If not specified, ntout is set large enough to
+                   map all samples in the first velocity trace   
+ dt=0.004          Output time interval for depth-time conversion.
+ dz=20.0           Output depth interval for time-depth conversion.
+ 					                        
+                                                               
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/runbhpio
+./bin/Linux/runbhpio: line 6: ./bin/Linux/runbhpiocube: No such file or directory
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhptdvel
+ 					                        
+ BHPTDV - BHP Velocity Time/Depth Conversion                    
+ 					                        
+ BHPTDV  converts velocity traces from time to depth and vice versa
+ 					                        
+ bhptdv < velin > velout [optional parameters]                 
+ 					                        
+ Required Parameters: none		                        
+ 					                        
+ Optional Parameters:			                        
+ verbose=0       Use verbose=1 for long printout               
+ type=time-depth Conversion type                               
+                 Valid types:                                  
+                   time-depth  interval-time --> interval-depth
+                   depth-time  interval-depth --> interval-time
+                   time-rms    interval-time --> rms           
+                   rms-time    rms --> interval-time           
+                                                               
+ ntout=        Number of samples per trace in output           
+               If not specified, ntout is set large enough to  
+               map all samples in the first input velocity     
+               trace.                                          
+ dt=0.004      Output time interval for depth-time conversion. 
+ dz=20.0       Output depth interval for time-depth conversion.
+ 					                        
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhptemplate
+                                                                  
+ bhptemplate key=fldr ntmax=all nxmax=350 ngath=1 verbose=0       
+                                                                  
+ BHPTEMPLATE is general-purpose SU source for getting panels      
+   of traces for user algorithm processing. Insert your source    
+   code between the two lines labeled                             
+                                                                  
+ /* Insert processing code here */                                
+                                                                  
+ Required Parameters: none                                        
+                                                                  
+ Optional Parameters:                                             
+   key=fldr          Ensemble trace header key                    
+   ntmax=all         Number of samples per trace to get           
+   nxmax=350         Maximum number of traces per ensemble        
+                     NXMAX must be large enough to handle any     
+                      auxiliary traces, i.e. trid != 1            
+   ngath=1           Number of ensembles per panel to get         
+                                                                  
+                                                                  
+ The trace processing loop delivers each trace as:                
+  Gather i,                                                       
+  Trace  j,                                                       
+  Trid   k                                                        
+                                                                  
+                                                                  
+ You can copy the source code for bhptemplate from                
+  /hou/apps/gttgeo/ahmilb/src/bhptemplate/bhptemplate.c           
+                                                                  
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhptranspose
+  bhptranspose filename=                                          
+                                                                  
+  bhptranspose makes a transposed version of a BHPIO gridded dataset
+                                                                  
+  Required Parameters:                                            
+  filename=          Name of the BHPIO data set to be transposed  
+                                                                  
+  Optional Parameters:                                            
+  pathlist='filename'.dat                                         
+                     If pathlist is unspecified, the pathlist file
+                     for the data to be transposed is assumed to be
+                     in the directory from which bhptranspose is  
+                     launched. Use tpathlist to specify a different
+                     pathlist file for the transposed data.       
+  tpathlist='pathlist'                                            
+                     If tpathlist is unspecified, pathlist is used
+                     to determine where to write transposed output.
+                     To write the transpsed data to a different   
+                     set of directories, specify tpathlist=...    
+                     To view the transposed data with BHPVIEW, you
+                     will need a pathlist file named              
+                     'filename'_transpose_'key'.dat
+  pkey=tracl         Primary key  of transposed data              
+                     Header tracl is used to store the old vertical
+                     key values, e.g. times or depths             
+                     Other keys are moved down one slot, and the  
+                     last key becomes the new vertical key        
+  endian=2           endianness of transposed data. Use 0=LITTLE  
+                     1=BIG, or 2=native, with 2 being the default 
+  verbose=0          1=debug print                                
+                                                                  
+  The transposed dataset is automatically named                   
+    'filename'_transpose_'key', where key is the new secondary key
+                                                                  
+                                                                  
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpvelutil
+ 					                        
+ BHPVELUTIL - BHP Velocity Utility                             
+ 					                        
+ BHPVELUTIL converts velocities between various formats        
+ 					                        
+ bhpvelutil < infile > outfile [optional parameters]           
+ 					                        
+ Required Parameters: none		                        
+ 					                        
+ Optional Parameters:			                        
+ verbose=0      Use verbose=1 for long printout                
+ infmt=segy     Format of input data (segy means SU-segy)      
+ outfmt=par     Format of output data                          
+                                                               
+ Valid values for infmt/outfmt:                                
+ segy           SU SEGY format                                 
+ par            SU ASCII Format                                
+ par3d          SU ASCII Format Modified for 3D                
+                NB: par3d does not use stdout, specify parfile 
+ pro            ProMAX ASCII Format                            
+ velf, velf1    Western ASCII Format 1                         
+ velf2          Western ASCII Format 2                         
+ velf3          Western ASCII Format 3                         
+ veff           Vastar/Phillips/Charisma ASCII Format          
+ vel3d          Shell ASCII Format                             
+ lm             Landmark XYTV ASCII Format                     
+ avf            Landmark 'ASCII Velocity File', used by TDQ    
+ v2             Veritas V2 ASCII Format                        
+ views          ADS VIEWS ASCII vtp Format                     
+ fdmodel        ADS VIEWS Binary 2D FDModel Format             
+                NOTE: fdmodel input/output does not use        
+                stdin/stdout. Use model_in/model_out parameters
+ tgs            TGS-NOPEC ASCII Format                         
+ sbase2         SeisBase 2D ASCII                              
+ sbase3         SeisBase 3D ASCII                              
+ ntout=         Number of samples per trace in output          
+                If infmt=segy default is input samples per trace
+                If infmt=fdmodel, default is model samples per trace
+                If infmt=[any ASCII], samples per trace is     
+                whatever is in each input ASCII trace          
+                For ASCII to SEGY, defaults to 1000.           
+ dt=            Use for ASCII to SEGY, defaults to 0.004.      
+ line=          Line name for ASCII output. If not specified,  
+                and input is ASCII, get line name from input,  
+                if available. Line is required when writing    
+                formats velf, veff, par3d, sbase2              
+                                                               
+ interp=yes     For ASCII to SEGY, default action is to        
+                linearly interpolate input data to a regular   
+                sample interval. To disable interpolation, and 
+                just copy input, use interp=no. This is useful 
+                if ASCII is already sampled regularly.         
+                                                               
+ model_in=      Binary input file required if infmt=fdmodel    
+ model_out=     Complete path/filename of output               
+                                                               
+  If outfmt=par3d, parfiles are used instead of stdout.        
+  Each parfile is named line_'lnum'.par3d, where 'lnum' is the 
+  3D line number, e.g., line_1000.par3d, line_1002.par3d, etc. 
+  The parfiles are written to a directory specified by pardir  
+                                                               
+  pardir=3dvels Directory name to which to write parfiles.     
+                                                               
+  If outfmt=fdmodel, parameters nx through cdpnum              
+  are required by the ADS VIEWS program                        
+ nx=100         Number of velocity traces                      
+ dx=50          Distance between velocity traces               
+ cdpmin=1       Minimum CDP number of model                    
+ cdpmax=100     Maximum CDP number of model                    
+ cdpinc=1       CDP increment                                  
+ cdpdist=50     Distance between CDPs                          
+ firstcdpvel=1  First CDP                                      
+ lastcdpvel=1   Last CDP                                       
+ cdpnum=1       Number of CDPs between velocity traces         
+  If outfmt=fdmodel, parameters nx through cdpnum              
+  are required by the ADS VIEWS program                        
+                                                               
+ modname=views  Model name for FDModel output                  
+ cdphdr=cdp     For FDModel output, trace header containing CDP
+ depthhdr=f2    For FDModel output, trace header containing depth
+                If cdphdr and depthhdr are not used, no horizon
+                data will be written to model_out              
+ east=x         For Landmark ASCII format, assign X-coord to   
+                Landmark Easting field, and Y-coord to Landmark
+                Northing field; east=y reverses the assignment 
+ xy=yes         Use xy=no to omit XY coordinates.              
+                If XYs are omitted the output file may not be  
+                useable, if processed by a program which expects
+                XYs. If xy=yes, and input format does not have 
+                XYs, then no XYs are in the output.            
+ xhdr=gx        Trace header to use for X coordinate           
+ yhdr=gy        Trace header to use for Y coordinate           
+ lhdr=ep        Trace header to use for 3D iline number        
+ xlhdr=cdp      Trace header to use for 3D xline number        
+                Formats par3d, vel3d, views, and sbase3 require
+                3D line number.                                
+ 					                        
+ NOTES:                                                        
+  1)When converting from segy to ASCII, use suresamp prior to  
+    bhpvelutil to set trace length and sample interval to      
+    whatever is desired for the ASCII output.                  
+                                                               
+ EXAMPLES:                                                     
+  TGS to Landmark:                                             
+    bhpvelutil infmt=tgs outfmt=lm < tgs.asc > tgs.lm          
+  SEGY to VIEWS Binary:                                        
+    bhpvelutil outfmt=fdmodel < v4sm.su model_out=views.bin \ 
+    dx=164 cdpmin=18800 cdpmax=20400 cdpinc=4 cdpdist=164 \   
+    firstcdpvel=18800 lastcdpvel=20400 cdpnum=4 nx=401         
+  SEGY to SeisBase:                                            
+    suresamp < 2637-BES.vrmst.su nt=200 |                      
+    bhpvelutil > 2637-BES.sb2 outfmt=sbase2 line=1367-BS       
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpwavelet
+                                                                       
+ BHPWAVELET -  Make Mexican Hat Wavelet                                
+                                                                       
+ bhpwavelet > stdout [optional parameters]                             
+                                                                       
+ Required Parameters: none                                             
+                                                                       
+ Optional parameters:                                                  
+                                                                       
+ verbose=0         Debug print                                         
+ np=1024           Number of points in wavelet                         
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpwritecube
+                                                                  
+ BHPWRITECUBE creates a BHPIO cube dataset from SU trace data.    
+                                                                  
+ Usage: bhpwritecube < stdin filename= [optional parameters]      
+                                                                  
+ Required Parameters:                                             
+  filename=fname       User-supplied filename                     
+                                                                  
+ Optional Parameters:                                             
+  init=no              The default action of bhpwrite is to accumulate
+                       data and trace index information into an   
+                       existing BHPIO dataset. This allows you to run
+                       multiple, concurrent jobs that all contributing
+                       to the same data volume, once the first chunk
+                       has been written. To create a new dataset, 
+                       use init=yes.                              
+  pathlist=            ASCII file containing list of directories in which
+  'filename'.dat       to write the dataset. BHPIO datasets are composed
+                       of multiple partitions, which can be distributed across 
+                       multiple UNIX files and filesystems.       
+                       Names for BHPIO datasets are composed of   
+                       a path, which comes from the pathlist file,
+                       followed by the filename, a partition sequence
+                       number, and the extension .su              
+                       For example, if filename=stack, and stack.dat contains
+                       /data/D_170_001                            
+                       /data/D_170_004                            
+                       /data/D_170_006  ,                         
+                       then complete filenames are 
+                        /data/D_170_001/stack_0001.su ,        
+                        /data/D_170_004/stack_0002.su ,        
+                        /data/D_170_006/stack_0003.su ,        
+                        /data/D_170_001/stack_0004.su ,        
+                       The size of each file is determined by the 
+                       size parameter                             
+  key1=...
+  key2=...
+  key3=...
+  key4=...
+  key5=...
+                      Key parameters enable random reading of BHPIO
+                      datasets. Up to 5 SU header keys may be specified
+                      when a file is created. Each header used as a key
+                      must be integer format. When you read the file
+                      using BHPREAD, it can be read in any order defined
+                      by combining the 5 keys which were used to 
+                      create it. The syntax of the keyn parameter is
+                      name,minimum-value,increment,number-of-bins, where
+                      name is the SU header name,                  
+                      minimum-value is the minimum header value to write, 
+                      increment is the increment between successive header
+                      values, and number-of-bins is the number of bins
+                      to allocate. The total number of traces which can
+                      be written for a given key is defined as:
+                      ((max-value - min-value + incr)/incr) * traces-per-bin
+  bin=1               Maximum traces per bin
+  action=w            Action to take if a key value is less than the
+                      specified minimum or greater than the allowable
+                      maximum, or if bin overflow occurs. Specify w, i, or a 
+                      to discard the offending trace and issue a warning, or
+                      to discard the offending trace without a warning, or
+                      to abort the job, respectively.
+  rule=keep           Binning rule. Choose from: 
+                      keep - keep only the first bin=n traces in a bin,
+                      replace - keep only the last trace to occupy a bin.
+                      stack - sum traces into a bin, and update the nhs
+                      trace header. The stacked trace is NOT normalized.
+                      min - keep trace with smallest value in binhdr.
+                      max - keep trace with largest value in binhdr.
+                      Rules replace, stack, min and max work only if bin=1
+  binhdr=offset       Binning header, used to decide which trace to keep
+                      if rule=min or max
+  maxens=0            Maximum ensemble size, in traces, in the input data.
+                      To switch output partitions whenever the end of
+                      an input ensemble is reached, set maxens to the
+                      maximum input ensemble size.
+                      For this option to be effective key1 must correspond
+                      to the major sort order of the input data.
+  prealloc=no         Use prealloc=zero to cause output datasets to be
+                      filled with zeros before writing any data.
+                      Use prealloc=hdrs to pre-fill the dataset with trace headers
+                      containing the correct key values, and traces consisting of zeros
+  stripe=yes          Create multiple partitions of 'size' Megabytes each.
+                      Use no to write a single partition. NOTE: there is an
+                      arbitrary limit of 1 Million traces in a partition.
+  size=1999           Size of each file partition, in megabytes.
+  properties=...      List of model properties. BHPWRITECUBE can be used to
+                      create layer-based models using input data that were
+                      created by bhproffread or bhpmodel. Properties can
+                      be any attribute such as velocity, density, etc  
+                      that can be represented as layered data.         
+  horizons=...        List of horizons, if input data were 
+                      created by bhphorizon. If init=yes, new horizons
+                      are created. If init=no, existing horizons are updated,
+                      allowing for partial-trace updates
+  endian=native       Omit endian parameter to write native byte-order
+                      Specify endian=1 to force BIG_ENDIAN      
+                      Specify endian=0 to force LITTLE_ENDIAN   
+  stdin_endian=2      Default endianness for data from stdin is NATIVE,
+                      where NATIVE is the endianness of the platform
+                      on which bhpwritecube is running.
+                      Specify stdin_endian=0 to read LITTLE_ENDIAN from stdin
+                      Specify stdin_endian=1 to read BIG_ENDIAN from stdin
+  transpose=no        Specify yes to write transposed data. Transposed data
+                      is used to create time-slice or map-view datasets.
+                      When writing transposed data, the last key is taken as the vertical
+                      key. When writing non-transposed data, trace header tracl is automatically
+                      used to store vertical key values, and is added to the file
+                      header.                                            
+  vkey=tracl          The vertical key specification provides a way to access
+                      vertical subsets of the data. The tracl header is not actually
+                      used to store any information. After the data are written, use
+                      the BHPIO utility to see how tracl is used. 
+  units=              0=Seconds, 1=Feet, 2=Meters. If unspecified, the first 
+                      input trace is checked. If dt/1000 > 8, units=2 is used.
+                      If dt/1000 <= 8, units=0 is used. The units value is saved
+                      in the header file for bhpread to use if required.
+  verbose=0           For debug print, use verbose=1                        
+                                                                  
+ Trace Header Usage:                                         
+   The trace header values associated with key1,...key5 are used to index
+   data for future access.                                   
+   dt, ns and delrt are used to determine vertical extent and interval of
+   the input data.                                           
+   Each trace after the first is checked for the same dt and ns value.
+   If a different value is found, bhpwritecube will print an appropriate 
+   message and perform an orderly shutdown. Data up to the point of failure
+   is preserved.                                          
+   If any of the keys is sx, sy, gx, or gy, the coordinate scalar, scalco is applied.
+   If rule=stack is specified, nhs is updated                    
+                                                                  
+ BHPWRITECUBE saves trace header keys in an n-dimensional cube format,
+ where, n is the number of specified keys. This allows bhpreadcube
+ to quickly access traces randomly by doing a simple lookup operation.
+ Contrast with bhpwriteseq, which has an "open-ended" method of 
+ defining trace headers to save. bhpwriteseq is useful when the   
+ limits of the data being processed are not well-defined. However,
+ bhpwritecube is significantly more efficient and uses less system 
+ resources than bhpwriteseq.                                      
+                                                                  
+ Error Conditions:                                             
+  If any of the following error conditions occurs, bhpwritecube will attempt
+  to perform and orderly shutdown. Once the error is resolved, you should
+  be able to restart at the shutdown point without loss of data.    
+    Sample interval(dt) or trace length(ns) changes in input data.
+    Out of disk space and unable to open next partition.
+    Disk write returns an error status.               
+    Input data out of specified range, and action=a is specified.
+    User does Ctrl-C or kill -s SIGINT pid                     
+                                                                  
+  EXAMPLES:                                                       
+    Write 10 lines, each with 101 CDPs of pre-stack data:  
+      bhpwritecube < line2031-2040.su filename=lines2031-2040 init=yes \ 
+         key1=fldr,2031,1,10 key2=cdp,1500,1,101 key3=offset,181,121,80 bin=2
+      Use bin=2 to keep from losing any offsets.
+    Same as previous job, but swap partitions on line boundaries.
+      bhpwritecube < line2031-2040.su filename=lines2031-2040 init=yes \ 
+        maxens=80800 key1=fldr,2031,1,10 key2=cdp,1500,1,101 \ 
+        key3=offset,181,121,80 bin=2
+      80800 = 10 lines times 101 CDPs times 80 offsets
+    Initialize dataset with one line of data, then add lines 2-10
+      bhpwritecube < line2031.su filename=lines2031-2040 init=yes \ 
+        key1=fldr,2031,1,10 key2=cdp,1500,1,101 \ 
+        key3=offset,181,121,80 bin=2
+      bhpwritecube < line2032-2036.su filename=lines2031-2040
+      bhpwritecube < line2037-2040.su filename=lines2031-2040
+      Notice that the second 2 jobs specify only the filename.
+      All other dataset information has already been saved.
+      The second two jobs can be run serially or concurrently,
+      but they cannot run until the first job completes.
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpwriteseq
+                                                                  
+ bhpwriteseq < stdin filename=fname [optional parameters]         
+                                                                  
+ bhpwriteseq writes a BHPIO "sequential" dataset, which can be  
+ randomly accessed by bhpread. The orders in which bhpread can read
+ the dataset are defined by up to 5 trace-header keys which are   
+ saved when bhpwriteseq creates the dataset. The sequential term  
+ refers to the way in which the trace-header key index is written.
+ The user does not have to have any knowledge about the trace-header
+ values in the data. Contrast with bhpwritecube, which requires   
+ the user to define a n-dimensional cube for holding trace header 
+ values. bhpwriteseq is useful when the limits of the data being  
+ processed are not well-defined. However, bhpwritecube is         
+ significantly more efficient and uses less system resources than 
+ bhpwriteseq.                                                     
+                                                                  
+ Required Parameters:                                             
+  filename=fname        File name                                 
+      Complete filenames are formed as path/filename_part-num     
+      where part-num is a 4-digit partition number                
+      EXAMPLE:                                                    
+        Suppose pathlist=paths.dat, filename=offset-gathers,      
+        and paths.dat consists of:                                
+        /data/D_170_005                                           
+        /data/D_169_001                                           
+        /data/D_169_003                                           
+        Filenames will be /data/D_170_005/offset-gathers_0001,    
+                          /data/D_169_001/offset-gathers_0002,    
+                          /data/D_169_003/offset-gathers_0003,    
+                          /data/D_170_005/offset-gathers_0004,    
+        ... until all data are written                            
+ Optional Parameters:                                             
+    pathlist='filename'.dat  ASCII file containing list of paths  
+                             to use                               
+    verbose=0                For debug print                      
+    stripe=[yes,no]          Whether to create multiple partitions
+    size=1999                Size of each file partition(stripe=yes)
+    key1=fldr,R,1            First key, type, increment           
+    key2=offset,I,50         Second key, type, nominal increment  
+    key3=...                 Third key, type, increment           
+    key4=...                 Fourth key, type, increment          
+    key5=...                 Fifth key, type, increment           
+    properties=...           List of ROFF properties              
+                             If the input data were created by    
+                             bhproffread, properties should be a  
+                             list of the properties which         
+                             were extracted                       
+                                                                  
+    horizons=...             List of horizons, if input data were 
+                             created by bhphorizon.               
+    stdin_endian=2           Default endianness for data from stdin is NATIVE,
+                             where NATIVE is the endianness of the platform
+                             on which bhpwriteseq is running
+                             Specify stdin_endian=0 to read LITTLE_ENDIAN from stdin
+                             Specify stdin_endian=1 to read BIG_ENDIAN from stdin
+    endian=native            Omit endian parameter to write native
+                             Specify endian=1 to force BIG_ENDIAN 
+                             Specify endian=0 to force LITTLE_ENDIAN
+    units=                   0=Seconds, 1=Feet, 2=Meters. If unspecified, the first trace
+                             is checked. If dt/1000 > 8, units=2 is used.
+                             If dt/1000 <= 8, units=0 is used. The units value is saved
+                             in the header file for bhpread to use if required.
+ EXAMPLE: Write 3D gathers, saving line, trace, and offset header 
+          keys.                                                   
+ segyread tape=gathers.sgy |                                      
+ bhpwriteseq filename=lines3014-3025 key1=ep,R,1 key2=cdp,R,1 \  
+   key3=offset,I,50                                               
+ Contents of lines3014-3025.dat:                                  
+  /hou/data/D_169_005/trinidad                                    
+  /hou/data/D_170_003/trinidad                                    
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/newbhpread
+                                                                  
+ BHPREAD - Read bhpio dataset
+                                                                  
+ bhpread filename=      [optional parameters]
+                                                                  
+ Required Parameters:                                             
+  filename=             File name which was used by BHPWRITE to create
+                        the dataset. 
+ Optional Parameters:                                             
+  pathlist=             ASCII file containing the same list of paths
+  'filename'.dat        which were used with BHPWRITE to create the
+                        dataset
+  keys=fldr,offset      Up to 5 header keys which were used to
+                        create the dataset.
+  keylist=p1,p2:s1-s2   List of trace header values to read for each
+                        key. Use a colon to delimit the list for each key.
+                        Valid syntax includes:                
+                        k1,k2,...  List of specific keys      
+                        k1-k2      Range                      
+                        k1-k2[k3]  Range, with increment      
+                        p1,s1^p2,s2 Project arbitrary traverse
+                                   from p1,s1 to p2,s2, and   
+                                   read traces along the line 
+                                   By default, traces are formed
+                                   by bilinear interpolation. 
+                                   To get nearest traces along
+                                   arbitrary line, use interpolation=nearest
+                        *          Read all                   
+  BHPREAD passes traces in the order specified by keylist.     
+  If keylist is specified, it must contain an entry for each   
+  key in the keys parameter. If keys are not specified, BHPREAD passes
+  traces in the order they were written by BHPWRITE.
+  rule=near             Trace selection rule: near, match, all, or stack
+                        rule=near - select trace nearest requested one
+                        rule=match - select a trace only if  
+                                     it matches the request  
+                        rule=all - select all traces in the bin
+                        rule=stack - stack all traces in the bin
+                        Stack is normalized by the fold count of each
+                        sample, and header nhs has number of summed traces.
+  maxtraces=0           Maximum number of traces to read.      
+                        Zero means read all requested data. 
+                        If maxtraces is specified, and the     
+                        specified keylist results in more  
+                        than maxtraces, output will be truncated.
+  request=data          Default action is to pass traces out.  
+                        request=summary will pass information  
+                        about the requested data instead.     
+                        For request=summary, the following 
+                        information will be written to stdout: 
+                        min, max, mean, and rms values of the 
+                        requested data, samples-per-trace, 
+                        number of traces, sample units(0=milliseconds,1=feet,2=meters)
+                        time/depth interval, start and end time/depth
+                        request=fold is used to write fold traces to stdout.
+                        Fold traces consist of a single sample containing the
+                        fold value for the keys in the keys= specification,
+                        and can be piped into bhpwritecube, bhptranspose, and
+                        bhpwritecube to create a viewable fold map.
+  foldfile=             Specify a filename to produce an ASCII fold count file.
+                        Each ASCII record will contain
+                        key-value key-value... fold count
+                        NOTE: If both foldfile='file' and request=fold are specified,
+                        both types of fold data will be written.
+  properties=...        List of properties to read.
+                        If the input data were created by      
+                        bhproffread, properties should be a    
+                        comma-separated list of the model
+                        properties which are requested
+  horizons=...          List of horizons.                      
+                        If the input data were created by      
+                        bhphorizon, horizons should be a       
+                        list of the horizons which             
+                        are requested                          
+  endian=my_endian      Omit endian parameter to write native format. 
+                        Specify endian=1 to force BIG_ENDIAN   
+                        Specify endian=0 to force LITTLE_ENDIAN
+  timeslice=st,end,inc  Timeslice start time, end time, incr   
+  display=yes           Display time slices; no=don't display  
+  interpolate=bilinear  Spatial interpolation option           
+                        Requires primary and secondary keys    
+                        Use interpolate=nearest to get nearest 
+                        trace instead of interpolating         
+  verbose=0             For debug print, use verbose=1
+                                                            
+  C SHELL ALERT:  If you use C shell, you will get the error message 'No match'
+                  if you use a key increment, e.g. keylist=1-10[2]     
+                  To avoid the error, use a different shell or protect the square
+                  brackets with backslashes, e.g. keylist=1-10\[2\]  
+                                                            
+  Trace Header Usage:                     
+    wevel=[0,1]        wevel=1 is used to flag last trace in ensemble
+    tracr contains a sequentional ensemble number
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/bhpsu
+
+
+
+This release of BHPSU is dated June 27, 2006
+It was built using Seismic UNIX Release 37 libraries
+The Linux and Solaris versions are statically linked
+The IRIX version is dynamically linked
+The previous release is dated December 21, 2005
+
+
+Changes for this release
+    bhpalias, bhpio, bhpread, bhpscan - fixed bhpfiletype path
+    bhpwritecube - Changed dt variable from 16-bit signed to 16-bit unsigned to accomodate
+                   depth-domain data with interval >32
+
+
+=======================================================
+=======================================================
+Output of file: ./bin/Linux/surotStk
+                                                                
+ surotStk  -    stack traces after applying rotation,           
+                                                                
+ Required parameters:  none                                     
+                                                                
+ Optional parameters and their defaults:                        
+   key          = cdp    ensemble differenciator                
+   min_offset   = 100.0  offset of first trace                  
+   max_offset   = 4000.0 offset of last trace                   
+   inc           = 10 make stack very inc degrees through 360   
+   verbose       = 0  output no information (default)           
+                 = 1  echos information                         
+                 = 2  echos weights as well for 0 deg rotation  
+   output        = 0  output traces stacked after weighting     
+                 = 1  output weighted ensembles (don't feed to  
+                      many ensembles with this option on!)      
+   max_fold    = 40 maximum number of traces in an ensemble     
+                                                                
+   Trace header fields accessed: ns                             
+   Trace header fields modified: nhs, tracl, offset             
+   Trace header fields modified: degrees rotation is in wevel   
+                                                                
+   Author: Matthew Lamont                                       
+                                                                
+=======================================================

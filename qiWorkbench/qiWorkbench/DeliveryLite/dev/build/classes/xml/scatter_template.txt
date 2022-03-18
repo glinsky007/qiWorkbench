@@ -1,0 +1,35 @@
+#!/bin/sh
+source ~/.bashrc
+alias rm="rm -f"
+#set -x
+PATH=${PATH}:${SGE_O_PATH}
+
+# Parameters specified in the qiProject
+# qiSpace containing one or more projects
+export QISPACE="<QI_SPACE>"
+# location of project relative to $QISPACE
+export QIPROJECT="<QI_PROJECT_LOCATION>"
+# location of datasets relative to $QISPACE/$QIPROJECT
+export QIDATASETS="<QI_DATASETS>"
+# location of xml directory relative to $QISPACE/$QIPROJECT
+
+project_directory=$QISPACE/$QIPROJECT
+ep=<EP>
+cdp=<CDP>
+output_file_name=<OUTPUT_BASENAME>
+type=<RUN_TYPE>
+property_1=<PROPERTY_1>
+layer_1=<LAYER_1>
+property_2=<PROPERTY_2>
+layer_2=<LAYER_2>
+
+stack_type=<STACK_TYPE>
+
+
+cd ${project_directory}
+
+ # PLOT SCATTER DIAGRAM
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser -p-ascii2-gen ${property_1} ${property_2} ${layer_1} ${layer_2} \
+| graph -TX -S 2 -m 0 -C --x-label ${type}_${stack_type}_${property_1}_${layer_1} --y-label ${type}_${stack_type}_${property_2}_${layer_2}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Define the data file groups/categories and filters on each for a project.
+     Also, define the filter for text files containing absolute paths. -->
+<project-defn>
+    <group name="Project" dir=".">
+    </group>
+    
+    <group name="Datasets" dir="datasets">
+        <filter name="Dataset" suffixes=".dat" />
+        <absPathFilter filters=".dat" />
+    </group>
+    
+    <group name="Horizons" dir="horizons">
+        <filter name="ASCII" suffixes=".asc,.txt,.xyz" />
+        <filter name="XML" suffixes=".xml" />
+    </group>
+    
+    <group name="Scripts" dir="scripts">
+        <filter name="Shell" suffixes=".sh" />
+        <absPathFilter filters=".sh" />
+    </group>
+    
+    <group name="Seismic" dir="seismic">
+        <filter name="BHP_SU" suffixes=".HDR" />
+        <filter name="SEGY" suffixes=".sgy,.segy" />
+        <filter name="SU" suffixes=".su" />
+        <absPathFilter filters="_0000.HDR" />
+    </group>
+
+    <group name="SEGY" dir="segy">
+        <filter name="SEGY" suffixes=".sgy" />
+        <absPathFilter filters=".sgy,.segy" />
+    </group>
+    
+    <group name="Sessions" dir="sessions">
+        <filter name="Saveset" suffixes=".cfg" />
+        <absPathFilter filters=".cfg,.xml" />
+    </group>
+    
+    <group name="Temp" dir="tmp">
+        <filter name="Script" suffixes=".sh,.err,.out" />
+        <absPathFilter filters=".sh" />
+    </group>
+    
+    <group name="Wells" dir="wells">
+        <filter name="ASCII" suffixes=".asc,.txt" />
+        <filter name="LAS" suffixes=".las" />
+    </group>
+    
+    <group name="Workbenches" dir="workbenches">
+        <filter name="Session" suffixes=".cfg" />
+        <absPathFilter filters=".cfg,.xml" />
+    </group>
+    
+    <group name="XML" dir="xml">
+        <filter name="XML" suffixes=".xml" />
+        <filter name="Schema" suffixes=".xsd" />
+        <absPathFilter filters=".xml" />
+    </group>
+</project-defn>

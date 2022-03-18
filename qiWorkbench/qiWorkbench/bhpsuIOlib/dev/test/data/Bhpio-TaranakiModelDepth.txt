@@ -1,0 +1,16 @@
+Opening taranaki_model_depth.dat
+FILE: path=/scratch/qiProjects/demo/seismic, filename=taranaki_model_depth exists
+taranaki_model_depth is PROPERTY data, stored in CROSS-SECTION order
+taranaki_model_depth is written in BIG_ENDIAN format
+UNITS are unspecified
+Traces per Bin: 1
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /scratch/qiProjects/demo/seismic/taranaki_model_depth_0001.su
+Number of Properties: 6
+Number of Layers: 13
+Number of Header Keys: 3
+  Name: cdp, Min: 1, Max: 12859, Incr: 1
+  Name: fldr, Min: 1, Max: 1, Incr: 1
+  Name: tracl, Min: 1, Max: 13, Incr: 1
+PROPERTIES: facies  ng  vp  vs  rho  ai

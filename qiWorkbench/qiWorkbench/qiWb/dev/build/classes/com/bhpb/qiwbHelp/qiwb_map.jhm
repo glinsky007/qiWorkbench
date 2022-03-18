@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+    <mapID target="toplevelfolder" url="images/toplevel.gif" />
+    <mapID target="top" url="qiwbTopics/helpIntro.html" />
+    <mapID target="qiwb.intro" url="qiwbTopics/helpIntro.html" />
+    
+    <mapID target="overview.starttoc" url="qiwbTopics/overview/overviewtoc.html" />
+    <mapID target="overview.concepts" url="qiwbTopics/overview/qiwbConcepts.html" />
+    <mapID target="overview.concepts.whatisQiwb" url="qiwbTopics/overview/qiwbConcepts.html#whatisQiwb" />
+    <mapID target="overview.concepts.whatisQicomp" url="qiwbTopics/overview/qiwbConcepts.html#whatisQicomp" />
+    <mapID target="overview.concepts.whatisProjMgr" url="qiwbTopics/overview/qiwbConcepts.html#whatisProjMgr" />
+    <mapID target="overview.concepts.whatisQispace" url="qiwbTopics/overview/qiwbConcepts.html#whatisQispace" />
+    <mapID target="overview.concepts.whatisServer" url="qiwbTopics/overview/qiwbConcepts.html#whatisServer" />
+    <mapID target="overview.concepts.whatisSaveset" url="qiwbTopics/overview/qiwbConcepts.html#whatisSaveset" />
+    <mapID target="overview.concepts.whatisPUC" url="qiwbTopics/overview/qiwbConcepts.html#whatisPUC" />
+    <mapID target="overview.concepts.localVSremote" url="qiwbTopics/overview/qiwbConcepts.html#localVSremote" />
+    <mapID target="overview.concepts.compExplorer" url="qiwbTopics/overview/qiwbConcepts.html#compExplorer" />
+    <mapID target="overview.concepts.dataExplorer" url="qiwbTopics/overview/qiwbConcepts.html#dataExplorer" />
+    <mapID target="overview.concepts.activeVSinactive" url="qiwbTopics/overview/qiwbConcepts.html#activeVSinactive" />
+    <mapID target="overview.swreqs" url="qiwbTopics/overview/swreqs.html" />
+    
+    <mapID target="launch.qiwbtoc" url="qiwbTopics/launch_qiwb/launchtoc.html" />
+    <mapID target="launch.webpage" url="qiwbTopics/launch_qiwb/mainWebpage.html" />
+    <mapID target="selector.selectortoc" url="qiwbTopics/launch_qiwb/projectSelector/selectortoc.html" />
+    <mapID target="selector.dialog" url="qiwbTopics/launch_qiwb/projectSelector/projectSelectorDialog.html" />
+    <mapID target="selector.server" url="qiwbTopics/launch_qiwb/projectSelector/selectServer.html" />
+    <mapID target="selector.project" url="qiwbTopics/launch_qiwb/projectSelector/selectProject.html" />
+    <mapID target="selector.saveset" url="qiwbTopics/launch_qiwb/projectSelector/selectSaveset.html" />
+    
+    <mapID target="launch.qicomptoc" url="qiwbTopics/launch_qicomp/launchtoc.html" />
+    <mapID target="launch.explorer" url="qiwbTopics/launch_qicomp/launchFromComponentExplorer.html" />
+    <mapID target="launch.menu" url="qiwbTopics/launch_qicomp/launchFromComponentsMenu.html" />
+    
+    <mapID target="quit.quittoc" url="qiwbTopics/quit/quittoc.html" />
+    <mapID target="quit.qiwb" url="qiwbTopics/quit/quitQiwb.html" />
+    <mapID target="quit.qicomp" url="qiwbTopics/quit/quitQicomp.html" />
+    
+    <mapID target="state.statetoc" url="qiwbTopics/state/statetoc.html" />
+    <mapID target="state.concepts" url="qiwbTopics/state/stateConcepts.html" />
+    <mapID target="state.saving" url="qiwbTopics/state/saveState.html" />
+    <mapID target="state.restoring" url="qiwbTopics/state/restoreState.html" />
+    <mapID target="state.exporting" url="qiwbTopics/state/exportState.html" />
+    <mapID target="state.importing" url="qiwbTopics/state/importState.html" />
+    
+    <mapID target="prefs.prefstoc" url="qiwbTopics/preferences/prefstoc.html" />
+    <mapID target="prefs.dialog" url="qiwbTopics/preferences/preferenceDialog.html" />
+    <mapID target="prefs.server" url="qiwbTopics/preferences/serverManager.html" />
+    <mapID target="prefs.qispace" url="qiwbTopics/preferences/qispaceManager.html" />
+    <mapID target="prefs.saveset" url="qiwbTopics/preferences/savesetManager.html" />
+    
+    <mapID target="menus.menustoc" url="qiwbTopics/menus/menustoc.html" />
+    <mapID target="menus.workbench" url="qiwbTopics/menus/workbenchMenu.html" />
+    <mapID target="menus.qicomps" url="qiwbTopics/menus/componentsMenu.html" />
+    <mapID target="menus.service" url="qiwbTopics/menus/serviceMenu.html" />
+    <mapID target="menus.help" url="qiwbTopics/menus/helpMenu.html" />
+    <mapID target="menus.context" url="qiwbTopics/menus/contextMenus.html" />
+    
+    <mapID target="image.webpage" url="qiwbTopics/overview/MainWebpageImg.html" />
+    <mapID target="image.qiwb" url="qiwbTopics/overview/BlankQiwbImg.html" />
+    <mapID target="image.ampext" url="qiwbTopics/overview/QiwbAmpExtImg.html" />
+    <mapID target="image.prefs" url="qiwbTopics/preferences/PrefsDialogImg.html" />
+    <mapID target="image.prefs.server" url="qiwbTopics/preferences/PrefsServerImg.html" />
+    <mapID target="image.prefs.project" url="qiwbTopics/preferences/PrefsProjectImg.html" />
+    <mapID target="image.prefs.workbench" url="qiwbTopics/preferences/PrefsWorkbenchImg.html" />
+    <mapID target="image.selector" url="qiwbTopics/launch_qiwb/projectSelector/SelectorDialogImg.html" />
+    <mapID target="image.selector.server" url="qiwbTopics/launch_qiwb/projectSelector/SelectorServerImg.html" />
+    <mapID target="image.selector.project" url="qiwbTopics/launch_qiwb/projectSelector/SelectorProjectImg.html" />
+    <mapID target="image.selector.saveset" url="qiwbTopics/launch_qiwb/projectSelector/SelectorSavesetImg.html" />
+</map>

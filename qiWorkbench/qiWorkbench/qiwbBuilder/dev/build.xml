@@ -1,0 +1,616 @@
+<project name="warBuilder"
+         default="build"
+         basedir="scripts">
+  <!-- 
+      Targets:
+      build (default): build the qiWorkbench.war, all component jars, and place them into dist and dist/qiComponents
+      buildPublic : build the qiWorkbench.war and all non-proprietary jars, requires projects created from public distribution
+        or else build will fail due to missing lmJINIBridge.jar
+      clean: delete and recreate the dist and dist/qiComponents directories 
+      NOTE: In order to build from dev, the -Dtag.name property must NOT be given as a parameter to ant
+            This is because the tag and dev builds are located at different directory levels.
+  -->
+
+  <!-- Needed for ant 'if' task -->
+  <property name="ant-contrib.jar" location="lib/ant-contrib.jar"/>
+  <taskdef resource="net/sf/antcontrib/antcontrib.properties" classpath="${ant-contrib.jar}"/>
+
+  <property environment="env"/>
+
+  <!-- override default -->
+  <property name="keystore.name" value="local_qi.keystore" />
+
+
+  <available file="${env.QIDEP_DIR}/property_defaults.xml" property="isFileAvail" />
+  <fail unless="isFileAvail" message="Unable to build because the file ${env.QIDEP_DIR}/property_defaults.xml cannot be found.  Please update the qiWb main project and ensure that the contents of its qidep_dir directory have been copied to your $QIDEP_DIR directory." />
+
+  <import file="${env.QIDEP_DIR}/property_defaults.xml" />
+
+  <target name="loadProperties" depends="loadDefaultProperties">
+    <echo>Getting properties for tagged build...</echo>
+    <echo>tag.name: ${tag.name}</echo>
+    <if>
+      <equals arg1="${tag.name}" arg2="dev"/>
+      <then>
+        <echo>property tag.name was not set (defaulted to dev)</echo>
+        <property name="wbBuilder.dir.prefix" value="../.." />
+        <property name="sub.project.basedir.suffix" value="dev" />
+        <property name="qiwbBuilder.dirName" value="qiwbBuilder/dev"/>
+      </then>
+      <else>
+        <echo>property tag.name is set</echo>
+        <property name="wbBuilder.dir.prefix" value="../../.." />
+        <echo>wbBuilder.dir.prefix is: ${wbBuilder.dir.prefix}</echo> 
+        <if>
+          <isset property="use.wbbuilder.branch"/>
+          <then>
+            <property name="qiwbBuilder.dirName" value="qiwbBuilder/tags/${tag.name}"/>
+            <echo>use.wbbuilder.branch is set, qiwbBuilder.dirName is: ${qiwbBuilder.dirName}</echo> 
+          </then>
+          <else>
+            <property name="qiwbBuilder.dirName" value="qiwbBuilder/dev"/>
+            <echo>use.wbbuilder.branch is not set, qiwbBuilder.dirName is: ${qiwbBuilder.dirName}</echo> 
+          </else>
+        </if>
+        <property name="sub.project.basedir.suffix" value="tags/${tag.name}" />
+      </else>
+    </if>
+    <echo>Checking keystore.name propety...</echo>
+    <if>
+      <isset property="keystore.name"/>
+      <then>
+        <echo>property keystore.name is set: ${keystore.name}</echo>
+      </then>
+      <else>
+        <property name="keystore.name" value="local_qi.keystore" />
+        <echo>property keystore.name is not set, defaulting to '${keystore.name}'</echo>
+      </else>
+    </if>
+    <property name="qiwbBuilder.dir" value="${wbBuilder.dir.prefix}/${qiwbBuilder.dirName}"/>
+    <echo>qiwbBuilder.dir is: ${qiwbBuilder.dir}</echo>
+    <echo>sub.project.basedir.suffix is: ${sub.project.basedir.suffix}</echo>
+
+    </target>
+
+  <!-- This should be set to the name of the directory which contains this build.xml file
+       It is used by the called build scripts to determine the source of configuration files
+       and the destination of the built war, jars and xml files. -->
+
+  <target name="build" depends="loadProperties,buildWar,lmServices,buildPublicJars,buildBHPBjars">
+    <echo message="Done building qiWorkbench.war and qiComponents"/>
+  </target>
+
+  <target name="buildPublic" depends="loadProperties,buildWar,buildPublicJars">
+    <echo message="Done building qiWorkbench.war and qiComponents"/>
+  </target>
+
+  <target name="war" depends="loadProperties,buildWar">
+    <echo message="Done building qiWorkbench.war"/>
+  </target>
+
+  <!-- These dirs start with .. because this script is run from ./scripts relative to this file. -->
+  <target name="clean" depends="loadProperties">
+    <delete dir="../dist/${tag.name}"/>
+    <mkdir dir="../dist/${tag.name}"/>
+    <mkdir dir="../dist/${tag.name}/qiComponents"/>
+
+    <!-- Set up the 'env' prefix for environment variables -->
+    <property name="qi.common.lib.dir" location="${env.QIDEP_DIR}/${tag.name}_libs"/>
+
+    <echo>Attempting to delete all jar files from ${qi.common.lib.dir}.</echo>
+    <delete includeemptydirs="true">
+      <fileset dir="${qi.common.lib.dir}" includes="**/*.jar"/>
+    </delete>
+  </target>
+
+
+  <target name="buildWar" depends="gw2Dlib,gwSeismicLib,clean-qiWb,compAPI,common,geoio,bhpsuIOlib,client,genServerJar">
+    <echo message="building qiWorkbench.war..." />
+    <!-- inheritAll is set to false because otherwise basedir would be inherited -->
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+  <!-- NOTE: the order of dependencies is important as it allows common dependencies such as lmServices to be built only once -->
+  <!-- in other words, each project does not necessarily build its own dependencies -->
+  <target name="buildJars" depends="buildBHPBjars,buildPublicJars">
+    <echo message="Finished building all jars"/>
+  </target>
+
+  <target name="buildPublicJars" depends="anttasks,geographics,ampExt,qiDataConverter,xmlEditor,qiProjectManager,qiViewer,bhpViewer">
+    <echo message="Finished building public qiWb jars"/>
+  </target>
+
+  <target name="buildBHPBjars" depends="anttasks,deliveryLite,waveletDecomp,SpectralDecomp">
+    <echo message="Finished building BHPB proprietary qiWb jars"/>
+  </target>
+
+  <target name="qiDataConverter">
+    <echo message="building qiDataConverter qiComponent..." />
+    <ant antfile="build-qiDataConverter.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiDataConverter/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <!-- this is slight duplication for total build, but allows all jars to be built even
+       if only the qiwbCompAPI.jar builds but the qiWorkbench itself does not -->
+  <target name="compAPI">
+    <echo message="generating qiWorkbench compAPI.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-compAPI-jar"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+
+  <target name="clean-qiWb">
+    <echo message="cleaning qiWb project..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="clean"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+
+  <target name="common">
+    <echo message="generating qiWorkbench compAPI.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-common-jar"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="client">
+    <echo message="generating qiWorkbench compAPI.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-client-jar"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <!-- this is slight duplication for total build, but allows all jars to be built even
+       if only the qiwbCompAPI.jar builds but the qiWorkbench itself does not -->
+  <target name="genServerJar">
+    <echo message="generating qiWorkbench compAPI.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-server-jar"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <!-- see the comment for compAPI above -->
+  <target name="anttasks">
+    <echo message="generating qiWorkbench anttasks.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-anttasks-jar"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="ampExt">
+    <echo message="building Amplitude Extraction qiComponent..." />
+    <ant antfile="build-AmpExt.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../AmpExt/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="delivery">
+    <echo message="building Delivery qiComponent..." />
+    <ant antfile="build-Delivery.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../Delivery/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="deliveryLite">
+    <echo message="building DeliveryLite qiComponent..." />
+    <ant antfile="build-DeliveryLite.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../DeliveryLite/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="waveletDecomp">
+    <echo message="building WaveletDecomp qiComponent..." />
+    <ant antfile="build-WaveletDecomp.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../WaveletDecomp/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="SpectralDecomp">
+    <echo message="building SpectralDecomp qiComponent..." />
+    <ant antfile="build-SpectralDecomp.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../SpectralDecomp/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="xmlEditor">
+    <echo message="building xmlEditor qiComponent..." />
+    <ant antfile="build-XmlEditor.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../XmlEditor/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="qiProjectManager">
+    <echo message="building qiProjectManager qiComponent..." />
+    <ant antfile="build-qiProjectManager.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiProjectManager/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <!-- depends only on geographics, geoio is now built as a depdency of buildWar -->
+  <target name="qiViewer" >
+    <echo message="building qiViewer qiComponent..." />
+    <ant antfile="build-qiViewer.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../qiViewer/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="bhpViewer">
+    <echo message="building bhpViewer qiComponent..." />
+    <ant antfile="build-bhpViewer.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../bhpViewer/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="lmServices">
+    <echo message="building lmServices..." />
+    <ant antfile="build-lmServices.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../lmServices/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+
+  <target name="gw2Dlib">
+    <echo message="building gw2Dlib..." />
+    <ant antfile="build-gw2Dlib.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../gw2Dlib/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+
+  <target name="gwSeismicLib">
+    <echo message="building gwSeismicLib..." />
+    <ant antfile="build-gwSeismicLib.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../gwSeismicLib/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+    </ant>
+  </target>
+
+  <target name="geoio">
+    <echo message="building geoio..." />
+    <ant antfile="build-geoio.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../geoio/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+  
+  <target name="bhpsuIOlib">
+    <echo message="building bhpsuIOlib..." />
+    <ant antfile="build-bhpsuIO.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../bhpsuIOlib/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="geographics">
+    <echo message="building geographics..." />
+    <ant antfile="build-geographics.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+      <property name="basedir" value="../../geographics/${sub.project.basedir.suffix}"/>
+      <property name="tag.name" value="${tag.name}"/>
+      <property name="keystore.name" value="${keystore.name}"/>
+      <property name="jvm.source" value="${jvm.source}"/>
+      <property name="jvm.target" value="${jvm.target}"/>
+    </ant>
+  </target>
+
+  <target name="zipPublicSources">
+    <echo>Archiving public project source bundles...</echo>
+
+      <ant antfile="build-AmpExt.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../AmpExt/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-XmlEditor.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../XmlEditor/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-bhpViewer.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../bhpViewer/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-qiDataConverter.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiDataConverter/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-qiProjectManager.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiProjectManager/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-gw2Dlib.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../gw2Dlib/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-gwSeismicLib.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../gwSeismicLib/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-geoio.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../geoio/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-bhpsuIO.xml" inheritAll="false" target="zipSrc"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../bhpsuIOlib/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+
+      <copy todir="../dist/${tag.name}" file="../../../AmpExt/${sub.project.basedir.suffix}/dist/ampExt-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../XmlEditor/${sub.project.basedir.suffix}/dist/xmlEditor-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../bhpViewer/${sub.project.basedir.suffix}/dist/bhpViewer-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../qiDataConverter/${sub.project.basedir.suffix}/dist/qiDataConverter-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../qiProjectManager/${sub.project.basedir.suffix}/dist/qiProjectManager-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../qiWb/${sub.project.basedir.suffix}/dist/qiWorkbench-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../gw2Dlib/${sub.project.basedir.suffix}/dist/gw2Dlib-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../gwSeismicLib/${sub.project.basedir.suffix}/dist/gwSeismicLib-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../geoio/${sub.project.basedir.suffix}/dist/geoIOlib-${version.suffix}_src.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../bhpsuIOlib/${sub.project.basedir.suffix}/dist/bhpsuIOlib-${version.suffix}_src.zip"/>
+
+    <echo>Done archiving public project source bundles.</echo>
+  </target>
+
+  <target name="zipPublicDocs">
+    <echo>Archiving public project JavaDoc bundles...</echo>
+
+      <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="zipDocs"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiWb/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+
+      <copy todir="../dist/${tag.name}" file="../../../qiWb/${sub.project.basedir.suffix}/dist/qiWorkbench-${version.suffix}-apidoc.zip"/>
+
+    <echo>Done archiving public project JavaDoc bundles.</echo>
+  </target>
+
+  <target name="zipPublicBinaries">
+    <echo>Archiving public project binary bundles...</echo>
+
+      <ant antfile="build-AmpExt.xml" inheritAll="false" target="zipDist"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../AmpExt/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-XmlEditor.xml" inheritAll="false" target="zipDist"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../XmlEditor/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-bhpViewer.xml" inheritAll="false" target="zipDist"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../bhpViewer/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-qiDataConverter.xml" inheritAll="false" target="zipDist"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiDataConverter/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+      <ant antfile="build-qiProjectManager.xml" inheritAll="false" target="zipDist"> 
+        <property name="qiwbBuilder.dir" value="${qiwbBuilder.dir}"/>
+        <property name="basedir" value="../../qiProjectManager/${sub.project.basedir.suffix}"/>
+        <property name="tag.name" value="${tag.name}"/>
+        <property name="keystore.name" value="${keystore.name}"/>
+        <property name="version.suffix" value="${version.suffix}"/>
+      </ant>
+
+      <copy todir="../dist/${tag.name}" file="../../../AmpExt/${sub.project.basedir.suffix}/dist/ampExt-${version.suffix}.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../XmlEditor/${sub.project.basedir.suffix}/dist/xmlEditor-${version.suffix}.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../bhpViewer/${sub.project.basedir.suffix}/dist/bhpViewer-${version.suffix}.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../qiDataConverter/${sub.project.basedir.suffix}/dist/qiDataConverter-${version.suffix}.zip"/>
+      <copy todir="../dist/${tag.name}" file="../../../qiProjectManager/${sub.project.basedir.suffix}/dist/qiProjectManager-${version.suffix}.zip"/>
+
+    <echo>Done archiving public project binary bundles.</echo>
+  </target>
+
+  <target name="fetchQiWbDistrib">
+    <echo>Fetching QiWb distribution...</echo>
+      <copy todir="../dist/${tag.name}">
+        <fileset dir="../../../qiWb/${sub.project.basedir.suffix}/dist">
+          <include name="*.war"/>
+          <include name="*.jar"/>
+        </fileset>
+      </copy>
+    <echo>Done fetching QiWb distribution.</echo>
+  </target>
+
+  <target name="fetchGeoIOlib">
+    <echo>Fetching geoIOlib.jar...</echo>
+      <copy todir="../dist/${tag.name}" file="../../../geoio/${sub.project.basedir.suffix}/dist/geoIOlib.jar"/>
+    <echo>Done fetching geoIOlib.jar.</echo>
+  </target>
+
+  <target name="fetchBhpSuIOlib">
+    <echo>Fetching bhpsuIOlib.jar...</echo>
+      <copy todir="../dist/${tag.name}" file="../../../bhpsuIOlib/${sub.project.basedir.suffix}/dist/bhpsuIOlib.jar"/>
+    <echo>Done fetching bhpsuIOlib.jar.</echo>
+  </target>
+
+  <target name="fetchGW2Dlib">
+    <echo>Fetching gw2Dlib.jar...</echo>
+      <copy todir="../dist/${tag.name}" file="../../../gw2Dlib/${sub.project.basedir.suffix}/dist/gw2Dlib.jar"/>
+    <echo>Done fetching gw2Dlib.jar.</echo>
+  </target>
+
+  <target name="fetchGWseismicLib">
+    <echo>Fetching gwSeismicLib.jar...</echo>
+      <copy todir="../dist/${tag.name}" file="../../../gwSeismicLib/${sub.project.basedir.suffix}/dist/gwSeismicLib.jar"/>
+    <echo>Done fetching gwSeismicLib.jar.</echo>
+  </target>
+
+  <target name="zipQiWbBuilder">
+    <echo>Generating archive of qiwbBuilder scripts...</echo>
+    <zip destfile="../dist/${tag.name}/qiwbBuilder-${version.suffix}_src.zip">
+    	<zipfileset dir="..">
+            <include name="*.*"/>
+            <exclude name="vp.log"/>
+    	</zipfileset>
+    	<zipfileset dir="../scripts">
+            <include name="*.xml"/>
+    	</zipfileset>
+    </zip>
+    <echo>Generation of qiwbBuilder scripts archive complete.</echo>
+  </target>
+
+  <target name="requireVersionSuffix">
+    <fail message="Cannot generate distribution bundles because property version.suffix, e.g. '1.3.1', is not set." unless="version.suffix"/>
+    <echo>Generating distribution bundles for qiWb version ${version.suffix}...</echo>
+  </target>
+
+  <target name="gen-dist" depends="requireVersionSuffix,zipPublicSources,zipPublicBinaries,zipPublicDocs,fetchQiWbDistrib,fetchGeoIOlib,fetchBhpSuIOlib,fetchGW2Dlib,fetchGWseismicLib,zipQiWbBuilder">
+    <echo>Archiving distribution bundles for qiWb version ${version.suffix}...</echo>
+    <zip destfile="../dist/${tag.name}/qiWb-${version.suffix}-dist-bundles.zip">
+    	<zipfileset dir="../dist/${tag.name}">
+            <include name="*.*"/>
+    	</zipfileset>
+    </zip>
+    <echo>Completed generation of distribution bundles for qiWb version ${version.suffix}.</echo>
+  </target>
+</project>

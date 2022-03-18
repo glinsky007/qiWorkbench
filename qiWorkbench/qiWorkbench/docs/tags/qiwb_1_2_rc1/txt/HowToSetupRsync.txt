@@ -1,0 +1,45 @@
+Last Modified by Woody Folsom on 8/7/2007
+
+How to Set Up Rsync
+
+Objective
+	To synchronize a set of directories between a Linux file system in Houston and one in Perth, with changes made in Houston propagated to the Perth system daily.  Changes to the synchronized directories in Perth may be permitted, but are lost when the rsync process occurs.
+
+First Step - Account Permissions
+	Before the rsync script itself can function, a user account with ssh (secure shell) access must be created on the source and target systems.  This user will need read/write access to the top-level directory or directories on the target file system (in this case, app/qi), as well as read access to the source file system and permission to run cron (this is enabled in the BHP Standard Operating Environment).
+
+Step Two - Security Certificates
+	First, log into the source system as the rsync user and create public and private DSA keyfiles (these are more secure than RSA for purposes of this process).  The command 'ssh-keygen -b 1024 -t dsa -C rsync_user@sourcehost' creates a 1024-bit DSA key with the comment 'rsync_user@sourcehost', which may be useful if the user already has one or more keys.  Create these files in the ~/.ssh directory if prompted for a location.  Next, make sure DSA authentication is enabled for the user on the target system by adding the contents of the public key file to the ~/.ssh/authorized_keys file.  Note that the authorized_keys file on the target system must have the permissions -rw-r--r-- in order for DSA authentication to function.  Also, while an ssh key file would normally be encrypted with a pass phrase, it has been omitted here as it would need to be included in the rsync script.
+
+Step Three - The Rsync Script
+	The following bash shell script runs the rsync command from /app/qi on the local file system to /app/qi on $QIDESTSVR (logging in via ssh as user qiadmin).  Stdout and stderr output from the rsync command are redirected to the /var/tmp/qiapp.log file.  Also, a text file named 'lastrsync' containing the current date and time is created in the /app/qi directory and is copied with the other files and directories.
+
+#!/usr/local/bin/bash
+#
+# rsync /app/qi to Perth using qiadmin account and ssh
+# July 2007
+#
+# Marcs slightly diff version - Replaced "-a" with "-srlptD" (no "-g" or "-o" to preserve owner & group.
+# Also exclude NetApp ".snapshot" directory.
+
+QIDESTSVR="qi.apac.ent.bhpbilliton.net"
+
+echo `date` >  /app/qi/lastrsync
+
+# /usr/bin/rsync -e '/usr/bin/ssh -i /home/folsw9/.ssh/qiapp_dsa' \
+
+/usr/bin/rsync -e '/usr/bin/ssh' \
+   -rlptDzv \
+   --delete \
+   --exclude ".snapshot/" \
+   --exclude "thirdparty/" \
+   --exclude "archives/" \
+   --exclude "apache-tomcat*/" \
+   /app/qi/ qiadmin@${QIDESTSVR}:/app/qi > /var/tmp/qiapp.log 2>&1
+
+Step Four - Cron Configuration
+Finally, the cron daemon must be configured for this script to run every day at a specified time.  The 'crontab -e' command will open the cron table in an editor.  Here is an example configuration which runs the rsync script every day at 6:19PM (output from the crontab -l command on HOUUVER01).
+
+19 18 * * * /app/qi/rsync_qiapp
+
+See the crontab (not cron) man page for more information.

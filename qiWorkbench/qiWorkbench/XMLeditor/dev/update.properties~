@@ -1,0 +1,13 @@
+<<<<<<< .mine
+#Wed Oct 24 22:53:10 CDT 2007
+build.number=20071024-2253
+>>>>>>>=.r68
+=======
+#Thu Nov 08 13:23:26 CST 2007
+build.number=20071108-1323
+>>>>>>> .r73
+needs.restart=true
+component.name=xmlEditor.jar
+jre.required=1.5.0
+=\=\=\=\=\=\=
+<<<<<<<=.mine

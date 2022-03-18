@@ -1,0 +1,18 @@
+
+
+<BHP_SU File> METADATA:class com.bhpb.geoio.filesystems.metadata.SeismicFileMetadata,
+ file type=SEISMIC_GEOFILE,
+ file name=taranaki_ampext,
+ file path=/Users/glinsky/qiProjects/demo///datasets/taranaki_ampext.dat,
+ file suffix=.dat,
+ data order=CROSS_SECTION_ORDER,
+ endianess=LITTLE_ENDIAN,
+ key=ep
+ Discrete Range: min=1.0, max=1.0, incr=1.0, key type=NO_TYPE,
+ key=cdp
+ Discrete Range: min=1.0, max=12859.0, incr=1.0, key type=NO_TYPE,
+ key=tracl
+ Discrete Range: min=1.0, max=6.0, incr=1.0, key type=NO_TYPE
+ <seismic file> METADATA:,
+  number of horizons=6,
+  Horizons: area width amp p1 p2 p3

@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+
+<project name="websiteApp" basedir="." default="usage">
+    <!-- Set up the 'env' prefix for environment variables -->
+    <property environment="env"/>
+    
+    <property file="build.properties"/>
+
+    <property name="src.dir" location="src"/>
+    <property name="web.dir" location="webapp"/>
+    <property name="build.dir"   location="${web.dir}/WEB-INF/classes"/>
+    <property name="dist.dir"    location="dist"/>
+    <property name="doc.dir"     location="doc"/>
+    <property name="name" value="websiteApp"/>
+    
+
+    <path id="master-classpath">
+        <fileset dir="${web.dir}/WEB-INF/lib">
+            <include name="*.jar"/>
+        </fileset>
+        <!-- We need the servlet API classes:        -->
+        <!--   for Tomcat 4.1 use servlet.jar        -->
+        <!--   for Tomcat 5.0 use servlet-api.jar    -->
+        <!--   for Other app server - check the docs -->
+        <fileset dir="${appserver.home}/common/lib">
+            <include name="servlet*.jar"/>
+        </fileset>
+        <pathelement path="${build.dir}"/>
+    </path>
+
+    <target name="usage">
+        <echo message=""/>
+        <echo message="websiteapp (${name}) build file"/>
+        <echo message="-----------------------------------"/>
+        <echo message=""/>
+        <echo message="Available targets are:"/>
+        <echo message=""/>
+        <echo message="build     --> Build the application"/>
+        <echo message="deploy    --> Deploy application as directory"/>
+        <echo message="buildwar --> Deploy application as a WAR file"/>
+        <echo message="install   --> Install application in Tomcat"/>
+        <echo message="reload    --> Reload application in Tomcat"/>
+        <echo message="start     --> Start Tomcat application"/>
+        <echo message="stop      --> Stop Tomcat application"/>
+        <echo message="list      --> List Tomcat applications"/>
+        <echo message=""/>
+    </target>
+    
+    <!-- Check timestamp on files -->
+    <target name="prepare" depends="cleanBuild">
+        <!-- Create the build directory structure used by compile and dist -->
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${dist.dir}"/>        
+        <!-- Create the time stamp -->
+        <tstamp>
+            <format property="timestamp" pattern="yyyy-MM-dd_hh-mm"/>
+        </tstamp>
+    </target>
+    
+    <!-- Check if environment variables set up -->
+    <target name="checkEnvir">
+        <fail unless="env.CATALINA_HOME">CATALINA_HOME must be set</fail>
+        <echo>${env.CATALINA_HOME}</echo>
+    </target>
+    
+    <!-- Remove dist, build, classes for a clean build -->
+    <target name="cleanBuild"
+      description="Prepare for clean build">
+      <delete dir="${dist.dir}"/>
+      <delete dir="${build.dir}"/>
+    </target>
+    
+    <!-- Copy any resource or configuration files to /classes -->
+    <target name="resources">
+        <copy todir="${build.dir}" includeEmptyDirs="no">
+            <fileset dir="${src.dir}">
+            <patternset>
+                <include name="**/*.conf"/>
+                <include name="**/*.properties"/>
+                <include name="**/*.xml"/>
+                <include name="**/*.gif"/>
+                <include name="**/*.dtd"/>
+                <include name="**/*.xsl"/>
+                <include name="**/*.form"/>
+            </patternset>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="build" description="Compile main source tree java files" depends="checkEnvir,prepare,resources">
+        <mkdir dir="${build.dir}"/>
+        <javac destdir="${build.dir}" debug="true"
+               deprecation="false" optimize="false" failonerror="true">
+            <src path="${src.dir}"/>
+            <classpath refid="master-classpath"/>
+        </javac>
+    </target>
+
+    <target name="deploy" depends="build" description="Deploy application">
+        <copy todir="${deploy.path}/${name}" preservelastmodified="true">
+            <fileset dir="${web.dir}">
+                <include name="**/*.*"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="buildwar" depends="build" description="Deploy application as a WAR file">        
+        <war destfile="${dist.dir}/${name}.war"
+             webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}">
+                <include name="**/*.*"/>
+                <exclude name="jsp/downloads/AmpExt-1.0-src.zip"/>
+                <exclude name="jsp/downloads/AmpExt-1.1.jar"/>
+                <exclude name="jsp/downloads/AmpExt-1.1_src.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.2.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.2_src.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.3.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.3_src.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.3.1.zip"/>
+                <exclude name="jsp/downloads/ampExt-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/AmplitudeExtraction-1.0.jar"/>
+                <exclude name="jsp/downloads/bhpsuIOlib-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.0-src.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.1_src.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.2.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.2_src.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.3.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.3_src.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.3.1.zip"/>
+                <exclude name="jsp/downloads/bhpViewer-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/geoIOlib-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.0-src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.1_src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.2_src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.3_src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.3.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/gw2Dlib-1.3.1.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.0-src.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.1_src.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.2_src.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.3_src.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.3.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/gwSeismicLib-1.3.1.zip"/>
+                <exclude name="jsp/downloads/qiDataConverter-1.3.1.zip"/>
+                <exclude name="jsp/downloads/qiDataConverter-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.2.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.2_src.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.3_src.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.3.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/qiProjectManager-1.3.1.zip"/>
+                <exclude name="jsp/downloads/qiwbBuilder-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/qiwbCompAPI-1.0.jar"/>
+                <exclude name="jsp/downloads/qiwbCompAPI-1.1.jar"/>
+                <exclude name="jsp/downloads/qiwbCompAPI-1.2.jar"/>
+                <exclude name="jsp/downloads/qiwbCompAPI-1.3.jar"/>
+                <exclude name="jsp/downloads/qiwbCompAPI-1.3.1.jar"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.0-apidoc.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.0-src.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.1_src.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.1-apidoc.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.2_src.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.2-apidoc.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.3_src.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.3-apidoc.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.3.1_src.zip"/>
+                <exclude name="jsp/downloads/qiWorkbench-1.3.1-apidoc.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.1.jar"/>
+                <exclude name="jsp/downloads/xmlEditor-1.1_src.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.2.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.2_src.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.3.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.3_src.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.3.1.zip"/>
+                <exclude name="jsp/downloads/xmlEditor-1.3.1_src.zip"/>
+            </fileset>
+        </war>
+        <echo>Built ${dist.dir}/${name}.war</echo>
+   </target>
+    
+    <target name="undeploy" description="Un-Deploy application">
+        <delete>
+            <fileset dir="${deploy.path}/${name}">
+                <include name="**/*.*"/>
+            </fileset>
+        </delete>
+    </target>
+
+<!-- ============================================================== -->
+<!-- Tomcat tasks - remove these if you don't have Tomcat installed -->
+<!-- ============================================================== -->
+
+<!-- In conf/tomcat-users.xml, add
+     <role rolename="manager"/> and
+     <user username="admin" password="tomcat" roles="manager"/>
+-->
+
+<!-- End Tomcat tasks -->
+
+    <target name="zipSrc">
+      <zip destfile="${dist.dir}/${name}_src.zip">
+        <zipfileset dir=".">
+          <include name="build.properties"/>
+          <include name="build.xml"/>
+          <include name="GPLv2License.txt"/>
+          <include name="logging.properties"/>
+        </zipfileset>
+        
+        <zipfileset dir="${src.dir}" prefix="src">
+          <include name="**/*.java"/>
+          <include name="**/*.properties"/>
+        </zipfileset>
+        
+        <zipfileset dir="lib" prefix="lib"/>
+
+        <zipfileset dir="webapp" prefix="webapp">
+          <include name="**/*.css"/>
+          <include name="**/*.gif"/>
+          <include name="**/*.html"/>
+          <include name="**/*.jar"/>
+          <include name="**/*.js"/>
+          <include name="**/*.jsp"/>
+          <include name="**/*.MF"/>
+          <include name="**/*.tld"/>
+        </zipfileset>
+      </zip>
+    </target>
+
+</project>

@@ -1,0 +1,142 @@
+<project name="warBuilder"
+         default="build"
+         basedir="scripts">
+
+  <!-- This should be set to the name of the directory which contains this build.xml file
+       It is used by the called build scripts to determine the source of configuration files
+       and the destination of the built war, jars and xml files. -->
+  <property name="qiwbBuilder.dirName" value="qiwbBuilder/dev"/>
+
+  <target name="build" depends="buildWar,buildJars">
+    <echo message="Done building qiWorkbench.war and qiComponents"/>
+  </target>
+
+  <target name="buildWar">
+    <echo message="building qiWorkbench.war..." />
+    <!-- inheritAll is set to false because otherwise basedir would be inherited -->
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <!-- NOTE: the order of dependencies is important as it allows common dependencies such as lmServices to be built only once -->
+  <!-- in other words, each project does not necessarily build its own dependencies -->
+  <target name="buildJars" depends="compAPI,anttasks,lmServices,delivery,deliveryLite,waveletDecomp,ampExt,qiDataConverter,xmlEditor,qiProjectManager,gw2Dlib,gwSeismicLib,bhp2Dviewer,bhpViewer">
+    <echo message="Finished building all jars"/>
+  </target>
+
+  <target name="qiDataConverter">
+    <echo message="building qiDataConverter qiComponent..." />
+    <ant antfile="build-qiDataConverter.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <!-- this is slight duplication for total build, but allows all jars to be built even
+       if only the qiwbCompAPI.jar builds but the qiWorkbench itself does not -->
+  <target name="compAPI">
+    <echo message="generating qiWorkbench compAPI.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-compAPI-jar"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <!-- see the comment for compAPI above -->
+  <target name="anttasks">
+    <echo message="generating qiWorkbench anttasks.jar..."/>
+    <ant antfile="build-qiWorkbench.xml" inheritAll="false" target="gen-anttasks-jar"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="ampExt">
+    <echo message="building Amplitude Extraction qiComponent..." />
+    <ant antfile="build-AmpExt.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="delivery">
+    <echo message="building Delivery qiComponent..." />
+    <ant antfile="build-Delivery.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="deliveryLite">
+    <echo message="building DeliveryLite qiComponent..." />
+    <ant antfile="build-DeliveryLite.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="waveletDecomp">
+    <echo message="building WaveletDecomp qiComponent..." />
+    <ant antfile="build-WaveletDecomp.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="xmlEditor">
+    <echo message="building xmlEditor qiComponent..." />
+    <ant antfile="build-XmlEditor.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="qiProjectManager">
+    <echo message="building qiProjectManager qiComponent..." />
+    <ant antfile="build-qiProjectManager.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="bhp2Dviewer" depends="geoio,geographics">
+    <echo message="building bhp2Dviewer qiComponent..." />
+    <ant antfile="build-bhp2Dviewer.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="bhpViewer">
+    <echo message="building bhpViewer qiComponent..." />
+    <ant antfile="build-bhpViewer.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="lmServices">
+    <echo message="building lmServices..." />
+    <ant antfile="build-lmServices.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="gw2Dlib">
+    <echo message="building gw2Dlib..." />
+    <ant antfile="build-gw2Dlib.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="gwSeismicLib">
+    <echo message="building gwSeismicLib..." />
+    <ant antfile="build-gwSeismicLib.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="geoio">
+    <echo message="building geoio..." />
+    <ant antfile="build-geoio.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+
+  <target name="geographics">
+    <echo message="building geographics..." />
+    <ant antfile="build-geographics.xml" inheritAll="false"> 
+      <property name="qiwbBuilder.dir" value="../../${qiwbBuilder.dirName}"/>
+    </ant>
+  </target>
+</project>

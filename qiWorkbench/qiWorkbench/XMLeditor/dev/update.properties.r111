@@ -1,0 +1,5 @@
+#Thu Nov 08 13:23:26 CST 2007
+build.number=20071108-1323
+needs.restart=true
+component.name=xmlEditor.jar
+jre.required=1.5.0

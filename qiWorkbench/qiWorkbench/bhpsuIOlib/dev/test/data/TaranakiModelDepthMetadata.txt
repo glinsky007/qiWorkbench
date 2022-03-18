@@ -1,0 +1,19 @@
+
+
+<BHP_SU File> METADATA:class com.bhpb.geoio.filesystems.metadata.ModelFileMetadata,
+ file type=MODEL_GEOFILE,
+ file name=taranaki_model_depth,
+ file path=/Users/glinsky/qiProjects/demo///datasets/taranaki_model_depth.dat,
+ file suffix=.dat,
+ data order=CROSS_SECTION_ORDER,
+ endianess=BIG_ENDIAN,
+ key=cdp
+ Discrete Range: min=1.0, max=12859.0, incr=1.0, key type=NO_TYPE,
+ key=fldr
+ Discrete Range: min=1.0, max=1.0, incr=1.0, key type=NO_TYPE,
+ key=tracl
+ Discrete Range: min=1.0, max=13.0, incr=1.0, key type=NO_TYPE
+ <model file> METADATA:
+  number of layers=13,
+  number of properties=6,
+  Properties: facies ng vp vs rho ai

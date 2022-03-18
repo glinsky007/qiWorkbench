@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Build file for the qiWorkbench developer tools-->
+<!-- debugger - to run, execute java -jar dist/debugger.jar -->
+<!-- profiler - to run, execute java -jar dist/profiler.jar -->
+
+<!-- Attn: the following project element declares several xml namespaces.  These are copied from Netbeans'
+     nbproject/build-impl.xml Ant build script, and serve as a workaround for a bug which would
+     otherwise not allow a Netbeans project to be created from this build script, because it would
+     fail validation in that IDE.  These namespaces serve no other purpose here.  -->
+
+<project name="qiwb_devtools" default="build" basedir="." xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:j2seproject2="http://www.netbeans.org/ns/j2se-project/2" xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+
+    <property name="app.pkg" value="com/bhpb/devtools"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+ 
+    <!-- Needed for ant 'if' task -->
+    <!--property name="ant-contrib.jar" location="lib/ant-contrib.jar"/>
+    <taskdef resource="net/sf/antcontrib/antcontrib.properties" classpath="${ant-contrib.jar}"/-->
+
+    <target name="build" depends="clean,create_dirs,buildDebugger,buildProfiler">
+	<echo>Done</echo>
+    </target>
+
+    <target name="buildDebugger">
+        <javac srcdir="src" destdir="${classes.dir}" source="1.5" debug="on" deprecation="on" listfiles="true">
+            <exclude name="${app.pkg}/Profiler.java"/>
+        </javac>
+        <jar destfile="${dist.dir}/debugger.jar" whenempty="create" index="true" manifest="src/META-INF/DEBUGGER.MF">
+          <fileset dir="${classes.dir}">
+            <exclude name="${app.pkg}/Profiler.class"/>
+          </fileset>
+        </jar>
+    </target>
+
+    <target name="buildProfiler">
+        <javac srcdir="src" destdir="${classes.dir}" source="1.5" debug="on" deprecation="on" listfiles="true">
+            <exclude name="${app.pkg}/Debugger.java"/>
+        </javac>
+        <jar destfile="${dist.dir}/profiler.jar" whenempty="create" index="true" manifest="src/META-INF/PROFILER.MF">
+          <fileset dir="${classes.dir}">
+            <exclude name="${app.pkg}/Debugger.class"/>
+          </fileset>
+        </jar>
+    </target>
+
+    <target name="clean">
+        <!-- Delete the ${build.dir} and ${dist.dir} directory trees -->
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="create_dirs">
+        <!-- Create the build directory structure used by compile and dist -->
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+</project>

@@ -1,0 +1,75 @@
+<!-- Delegating build script, used by buildWar's build.xml to build the qiWorkbench.
+     Note that the basedir is set to the checked out project -->
+
+<project name="build-qiWorkbench1.0"
+        default="build"
+        basedir="../../../qiWb/dev">
+
+    <!-- do not move this line - svn_ant_config.xml must be imported first,
+         so that this Ant script overrides the 'build' target. -->
+    <import file="svn_ant_config.xml"/>
+
+    <target name="build">
+        <echo message="basedir: ${basedir}"/>
+
+	<!-- now, override appserver.properties with one suitable for the cruisecontrol system -->
+        <!-- (the appserver.properties file in SVN is for Windows) -->
+	<echo message="Copying appserver.properties from ${qiwbBuilder.dir}/appserver.properties to appserver.properties"/>
+        <copy file="${qiwbBuilder.dir}/appserver.properties" tofile="${basedir}/appserver.properties" />
+
+        <!-- Call the target that does everything -->
+        <!-- TODO: invoke 'test' target which currently break build in cruisecontrol (without test info) -->
+        <!-- ant antfile="build.xml" target="compileApp"/-->
+        <ant antfile="build.xml" target="cleanBuild"/>
+
+	<!-- finally, copy the built war into ../buildWar/dist -->
+        <copy file="dist/qiWorkbench.war" tofile="${qiwbBuilder.dir}/dist/${tag.name}/qiWorkbench.war" />
+        <copy file="${qiwbBuilder.dir}/config/qiWbconfig.xml" tofile="${qiwbBuilder.dir}/dist/${tag.name}/qiWbconfig.xml" />
+    </target>
+
+    <target name="clean">
+        <ant antfile="build.xml" target="clean"/>
+    </target>
+
+    <target name="gen-compAPI-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <ant antfile="build.xml" target="gen-compAPI-jar"/>
+    </target>
+
+    <target name="gen-common-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <ant antfile="build.xml" target="gen-common-jar"/>
+    </target>
+
+    <target name="gen-client-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <ant antfile="build.xml" target="gen-client-jar"/>
+    </target>
+
+    <target name="gen-server-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <ant antfile="build.xml" target="gen-server-jar"/>
+    </target>
+
+    <target name="gen-anttasks-jar">
+        <echo message="basedir: ${basedir}"/>
+
+        <ant antfile="build.xml" target="gen-anttasks-jar"/>
+    </target>
+
+    <target name="zipSrc">
+        <ant antfile="build.xml" target="zipSrc"/>
+    </target>
+
+    <target name="zipDist">
+        <ant antfile="build.xml" target="zipDist"/>
+    </target>
+
+    <target name="zipDocs">
+        <ant antfile="build.xml" target="zipDocs"/>
+    </target>
+</project>

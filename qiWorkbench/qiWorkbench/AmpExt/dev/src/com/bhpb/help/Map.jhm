@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+  <mapID target="Secant Amplitude Extraction" url="html/ampextract_overview.htm" />
+  <mapID target="help_on_input_and_output" url="html/io.htm" />
+  <mapID target="help_on_horizon" url="html/pick.htm" />
+  <mapID target="help_on_horizon_params" url="html/pick_params.htm" />
+  <mapID target="help_on_target" url="html/target.htm" />
+  <mapID target="help_on_control" url="html/control.htm" />
+</map>

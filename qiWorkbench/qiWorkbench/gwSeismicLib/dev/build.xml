@@ -1,0 +1,67 @@
+<project name="gwSeismic" default="cleanDistrib" basedir=".">
+
+  <!-- set global properties for this build -->
+  <property name="src" location="src"/>
+  <property name="build" location="build"/>
+  <property name="dist"  location="dist"/>
+  <property name="bin"  location="bin"/>
+  <property name="javadoc"  location="dist/api"/>
+  <property name="dependence" location="lib"/>
+  <path id="project.class.path">
+    <pathelement location="${dependence}/gw2Dlib.jar"/>
+  </path>
+  <!-- Set up the 'env' prefix for environment variables -->
+  <property environment="env"/>
+  <property name="qi.build.ver"      value="dev"/>
+  <property name="proj.dep.dir" location="${env.QIDEP_DIR}"/>
+  <property name="Display-Name" value="gwSeismicLib"/>
+
+  <!-- project-specific variables, including directory where the base set of ant tasks, qiwb_base.xml, is located  -->
+  <import file="${proj.dep.dir}/qiwb_base.xml"/>
+
+  <target name="clean"
+        description="clean up" >
+    <!-- Delete the ${build} and ${dist} directory trees -->
+    <delete dir="${build}"/>
+    <delete dir="${dist}"/>
+    <delete file="${qi.common.lib.dir}/gwSeismicLib.jar"/>
+  </target>
+
+  <target name="compileApp" depends="init"
+        description="compile the source " >
+    <!-- Compile the java code from ${src} into ${build} -->
+    <javac debug="true" deprecation="false" source="${jvm.source}" target="${jvm.target}" destdir="${build}" nowarn="false">
+      <src path="${src}"/>
+      <classpath refid="compile.classpath"/>
+    </javac>
+  </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="copy_resources">
+  </target>
+
+  <target name="cleanDistrib" depends="clean,loadDefaultProperties,setClassPaths,compileApp"
+        description="generate the distribution" >
+    <!-- Create the distribution directory -->
+    <mkdir dir="${dist}"/>
+    <jar jarfile="${dist}/gwSeismicLib.jar" basedir="${build}"/>
+    <copy todir="${qi.common.lib.dir}" file="${dist}/gwSeismicLib.jar" />
+  </target>
+
+  <target name="init">
+    <!-- Create the time stamp -->
+    <tstamp>
+    <format property="TODAY_UK" pattern="d-MMMM-yyyy" locale="en" />
+    </tstamp>
+
+    <!-- Create the build directory structure used by compile -->
+    <mkdir dir="${build}"/>
+  </target>
+
+  <!-- empty target used by qiwb_base.xml -->
+  <target name="post-jar">
+  </target>
+
+  <!-- Dummy test goal for cruisecontrol compatibility -->
+  <target name="test" />
+</project>

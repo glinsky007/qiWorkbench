@@ -1,0 +1,13 @@
+Opening gathers.dat
+FILE: path=/scratch/qiProjects/demo/seismic, filename=gathers exists
+gathers is SEISMIC data, stored in CROSS-SECTION order
+gathers is written in BIG_ENDIAN format
+UNITS are unspecified
+Partition Size: 1999 MB
+Number of Partitions: 1
+  Partition 1: /scratch/qiProjects/demo/seismic/gathers_0001.su
+Number of Header Keys: 4
+  Name: ep, Min: 3015, Max: 3016, Incr: 1, Type: R
+  Name: cdp, Min: 1350, Max: 1450, Incr: 1, Type: R
+  Name: offset, Min: 50, Max: 3950, Incr: 100, Type: I
+  Name: tracl, Min: 0.000, Max: 8000.000, Incr: 4.000

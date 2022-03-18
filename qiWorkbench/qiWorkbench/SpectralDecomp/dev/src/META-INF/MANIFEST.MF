@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.5
+Created-By: 1.5.0_04-b05 (Sun Microsystems Inc.)
+Main-Class: com.bhpb.SpectralDecomposition.WaveletDecompPlugin
+
+Name: attributes
+Provider: BHP Billiton Petroleum
+Version: 1.0
+Component-Type: external plugin
+Display-Name: spectralDecomp
+Description: A continuous time-frequency analysis technique that computes frequency spectrum for each time sample of a seismic trace. Mainly used to estimate bed thickness and lithofacies.
+Dependent-JNI-Jars: lmJNIBridge.jar
+Target-Platform: Linux,Unix
+Project-Manager: Yes
+Dependent-Workbench-Version: 1.4

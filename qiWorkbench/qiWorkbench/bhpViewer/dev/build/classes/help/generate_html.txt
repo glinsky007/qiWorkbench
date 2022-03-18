@@ -1,0 +1,155 @@
+html/introduction.html
+Introduction to the INT/BHP Viewer
+The INT/BHP Viewer is an integrated veiwer for seismic, model, and event data, featuring both cross section and map views of data. If one is using the viewer as an applet, the available memory can be increased by adding the Java runtime parameters "-Xms192m -Xmx192m" in the Java Control Panel. (192m stands for 192 MB, and can be changed to any amount that the user desires.)
+
+UIComponents/context_sensitive.html
+Context Sensitive Help
+Clicking this button initiates context sensitive help.
+
+UIComponents/map_viewer.html
+Map Viewer
+This window holds the map view of a number of layers.  The configuration for how to annotate this window is found by choosing <a href="../Display/annotation.html">Annotation</a> from the Display menu.  Double clicking the right mouse button in this window broadcasts it's position to other windows.  The user may pick an arbitrary traversal by clicking the left mouse button repeatedly in the window to pick points in a poly-line.  Right clicking the mouse brings up a small popup menu giving the user the choice of broadcasting or deleting the poly-line. 
+
+UIComponents/xsection_viewer.html
+XSection Viewer
+This window holds a cross section view of a number of layers.  The configure for how to annotate this window is found by choosing <a href="../Display/annotation.html">Annotation</a> from the Display menu.  Double clicking the right mouse button in this window transmits the location of the cursor to other layers.  If the layer selected in the <a href="../UIComponents/layers.html">Layers</a> area is an event left clicking will add a point to the event, right clicking will delete the point from the event, left clicking and dragging will add all of the points drug over to the event, right clicking and dragging will delete all of the points drug over from the event.  To save these changes to the event be sure to choose <a href="../Layer/save_event.html">Save Event</a> in the Layer menu.
+
+UIComponents/layers.html
+Layers
+This list on the left of map and cross section view windows displays the names of all layers viewable in the window.  There are three types of layers: seismic, model, and event.  The layers are displayed in the list top-down.  If a layer is in bold font that means that it is an annotated layer.  A grayed out layer name means that the layer is not visible in the window.  The user may select either one layer or a range of layers (by choosing one end of the range, then holding shift and clicking the other end).  Right clicking the mouse button on a layer provides a popup menu with a choice of options to apply to the layer.  Double left clicking the mouse button on a layer opens up the layer <a href="../Layer/property.html">Properties</a> dialog.
+
+Layer/zoom_reset.html
+Zoom Reset
+Choosing this option from the "Layer" menu resets the zoom to the ratio it was at when the selected window was opened.
+
+Layer/zoom_rubber.html
+Zoom Rubber
+Clicking on the zoom Rubber button *image* or choosing "Zoom Rubber" from the "Layer" menu allows the user to form a zoom box over a region of a map view or cross section view (by clicking one corner, holding down the mouse button, and moving the cursor to the opposite corner).  Once the box is chosen the view will zoom to encompass it precisely.
+
+Layer/zoom_in.html
+Zoom In
+Clicking on the Zoom In button *image* or choosing "Zoom In" from the "Layer" menu performs a generic zoom in, which zooms in by a factor of two, and preserves the location of the upper left corner of the currently visable graph.
+
+Layer/zoom_out.html
+Zoom Out
+Clicking on the Zoom Out button *image* or choosing "Zoom Out" from the "Layer" menu performs a generic zoom out by a factor of two and preserves the location of the upper left corner until it is zoomed out far enough that it can only display more by moving it.
+
+Layer/increment_plus.html
+Increment +
+Clicking on the Increment + button (image) or choosing "Increment +" from the "Layer" menu causes all synchronized headers to advance by their specfied incremement value.
+
+Layer/increment_minus.html
+Increment -
+Clicking on the Increment - button (image) or choosing "Increment -" from the "Layer" menu causes all synchronized headers to decrease by their specfied incremement value.
+
+Layer/show_layers.html
+Show Layers 
+Clicking on the Show Layers button *image* or choosing "Show Layers" from either the "Layer" menu or the popup menu in the "Layers" list of a view window causes all selected layers to become visible. 
+
+Layer/hide_layers.html
+Hide Layers
+Clicking on the Hide Layers button *image* or choosing "Hide Layers" from either the "Layer" menu or the popup menu in the "Layers" list of a view window causes all selected layers to become invisible. 
+
+Properties/dataset.html
+Dataset
+Under the "Dataset" tab in the <a href="../Layer/property.html">Properties</a> dialog are a number of options to set about the dataset being viewed.  On the top of the panel are options specifying where to find the dataset and its name.  Underneath that is a table with several columns, labelled "Headers", "FullRange", "ChosenRange", "Order", Increment", "Offset", "Synchronize", and "Interpolation".  These all correspond to parameters for the bhpio command.  At the bottom of of the dialog is a combo box for choosing the selected property and a checkbox to determine if it should be synchronized. 
+
+Properties/local_subset.html
+Local Subset
+Under the "Local Subset" tab in the <a href="../Layer/property.html">Properties</a> dialog are a number of options to set about the local subset of data being viewed, which is a subset of the data brought up off of disk.  Within this tab there are three main areas: "Primary Key", "Secondary Key", and "Depth/Time Range".  Within "Primary Key", the user may select either "TRACE #", which is a sort of artificial header created according to dataset, or a number of header words.  Then they may specify the start value, end value, and step value of the data.  If one specifies a gap in the data there will be that number of blank traces displayed between each trace displayed.  This is especially useful to reduce the density of wiggle traces to be a viewable amount, but still allow the zoom to be synchonized with a higher density, variable density display.  For "Secondary Key", there may be either no key or any one of the header words.  Again the start end, and step value should be specified if a key is chosen.  In "Depth/time Range" the start and end depth may be specified.
+
+Properties/display_parameters.html
+Display Parameters
+Under the "Display Parameters" tab in the <a href="../Layer/property.html">Properties</a> dialog are a number of options to set about the parameters which determine what is displayed and how it is displayed.  In the "General" area the user may specify a layer name and order, whether or not it is visible, and whether its polarity is normal or reversed.  Beneath the "General" area is the "Scale" area, in which the horizonal scale (specified in traces per centimeter) and vertical scale (specified in units per centimeter) may be specified.  Beneath the "Scale" area is the "Opacity" area containing a sliding bar which sets the opacity of the data shown, the higher the value being the more opaque it is.  In the upper middle of the "Display Parameters" pane is the "Normalization" area.  In this area the scale and type may be chosen, as well as the minimum and maximum limit if the type is chosen to be "Limits".  Underneath the "Normalization" area is the "Interpolation" area, consisting solely of a choice of type: linear, quadratic or step.  Underneath the "Interpolation" area the user may specify a structural interpolation, with a start and end time.  On the right side of the "Display Parameters" pane is the "Plot Type" area, which provides the user with a number of options for how to display the graph.  Underneath it the user may specify the clipping factor (in units of the scale), decimation spacing (minimum wiggle spacing in pixels) and a color map to use.
+
+Properties/synchronization.html
+Synchonization
+Under the "Synchronization" tab in the <a href="../Layer/property.html">Properties</a> dialog are a number of options to set about what properties are synchronized between layers.  The layer id displays the identification number unique to that layer and the broadcast checkbox specifies whether this layer should broadcast its events to other layers.  The other synchronize checkboxes indicate what received events should be acted upon.  A word about the general synchronization feature of this viewer.  This is a major way that this viewer is different than many other viewers, and is one of its most powerful features.  Whenever just about anything is changed in any of the layers in any of the windows, a message is broadcast to all other layers in all windows (if that layer is set to broadcast).  The other layers will then change its setting to match the broadcast change if the appropriate synchronisation flag is set.
+
+Annotation/misc.html
+Misc
+This is one of the tabbed panels in the <a href="../Display/annotation.html">Annotation</a> dialog for both cross section and map views.  It specifies the title of the graph and its location, labels on all sides, and what color bar to display alongside the graph.
+
+Annotation/horizontal.html
+Horizonal
+This is one of the tabbed panels in the <a href="../Display/annotation.html">Annotation</a> dialog for the cross section view.  It specifies a list of available fields on the left from which some may be selected.  Selected fields will be displayed as horizontal axes in the graph, and may be moved up or down and edited as seen fit.  The location of the annotation can be specified (top, bottom, top & bottom, none).  The field which will used to sychronize the horizontal position of the cursor and window is indicated by choosing the sycronisation field.
+
+Annotation/vertical.html
+Vertical
+This is one of the tabbed panels in the <a href="../Display/annotation.html">Annotation</a> dialog for the cross section view.  It specifies the step type, which may be done automatically or manually input by the user, and the location of the values displayed along the vertical axis.
+
+Annotation/axes.html
+Axes
+This is one of the tabbed panels in the <a href="../Display/annotation.html">Annotation</a> dialog for the map view.  It specifies the location of the horizontal and vertical axes for the map view as well as the major and minor step sizes.
+
+File/open_dataset_xsection.html
+Open Dataset in New X-Section Viewer ...
+This option in the "File" menu simply opens a dataset in a cross section view.
+
+File/open_dataset_map.html
+Open Dataset in New Map Viewer ...
+This option in the "File" menu simply opens a dataset in a map view.
+
+File/open_session.html
+Open Session ...
+This option in the "File" menu asks the user to select a .cfg file which represents essentially a state of the viewer as a whole.  Once that is selected, the viewer closes all currently open windows and then restores the previously saved state.
+
+File/save_session.html
+Save Session ...
+This option in the "File" menu saves the current state of the viewer to a .cfg file which can later be retrieved and reopened with the "Open Session ..." command in the "File" menu.
+
+File/print.html
+Print ...
+This option in the "File" menu prints the currently selected window.
+
+File/stop_loading_data.html
+Stop Loading Data
+This option orders the viewer to stop any current loading of data, and is equivalent to clicking on the button of the same name that is displayed in the loading layers dialog.
+
+Layer/view_all.html
+View All
+Clicking on the View All button *image* or choosing "View All" from the "Layers" menu causes selected layer to zoom out enough to see all of the image in the currently selected window given the current size of the window.
+
+Layer/add_new_layer.html
+Add New Layer...
+This option adds a new layer to the "Layers" list of the currently selected window.
+
+Layer/delete_layers.html
+Delete Layers
+This option deletes all selected layers in the currently selected window.
+
+Layer/move_layers_up.html
+Move Layers Up
+This option moves all selected layers to the top, as a group, in order.
+
+Layer/move_layers_down.html
+Move Layers Down
+This option moves all selected layers to the bottom, as a group, in order.
+
+Layer/save_event.html
+Save Event
+If the user is viewing and editing event data, this option will allow them to save it to disk with bhpwrite.
+
+Layer/property.html
+Property
+Selecting "Property..." from either the "Layer" menu or the popup menu on the "Layers" list brings up a dialog under which a number of properties can be specified for the first selected layer.  The major tabbed options are <a href="../Properties/dataset.html">Dataset</a>, <a href="../Properties/local_subset.html">Local Subset</a>, <a href="../Properties/display_parameters.html">Display Parameters</a>, and <a href="../Properties/synchronization.html">Synchronization</a>.
+
+Layer/ensemble_plus.html
+Ensemble +
+This is meant to advance the data displayed to the next ensemble, mimicking the behavour of a program such as ProMax.  Talk to Matt Lamont for more information.
+
+Display/annotation.html
+Annotation
+Choosing "Annotation" from the "Display" menu initiates a dialog which allows the user to specify the way in which the annotation for a layer is displayed.  For cross section views, there are three major panels: <a href="../Annotation/misc.html">Misc.</a>, <a href="../Annotation/horizontal.html">Horizonal</a>, and <a href="../Annotation/vertical.html">Vertical</a>.  For map views the options are <a href="../Annotation/misc.html">Misc.</a> and <a href="../Annotation/axes.html">Axes</a>.  In either case at the top is a box showing the annotated layer (which can be changed), and three checkboxes, one for cursor synchronization, one for cursor tracking, and one for window synchronization.  Cursor synchronization means that the cursors in synchronized windows will move with the cursors in the window whose annotation parameters are being edited.  Cursor tracking means that information about the cursor location will be displayed at the bottom of the window.  Window synchronization controls the scrolling of windows to match viewed parts in all synchronized windows.
+
+Display/toolbar.html
+Toolbar
+The "Toolbar" checkbox in the "Display" menu merely toggles whether or not the toolbar is present.
+
+Tools/execute_tool.html
+Execute Tool
+When this option is chosen from the "Tools" menu, it produces a list of scripts to run which will launch a number of different tools.  
+
+Tools/change_tool_path.html
+Change Tool Path ...
+Choosing this option from the "Tools" menu provides a dialog from which to specify where to locate the scripts/tools that Execute Tool will provide.

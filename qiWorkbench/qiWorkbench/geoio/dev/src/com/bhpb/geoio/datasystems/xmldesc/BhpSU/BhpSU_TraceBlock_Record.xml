@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoDataRecord PUBLIC "-//BHP Billiton Petroleum//DTD GEODATARECORD 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoDataRecord-1.0.dtd"-->
+<geoDataRecord version="1.0">
+    <!-- arbitrary number of trace blocks -->
+    <dataRecord name="BhpSU_TraceBlock" instances ="-1">
+        <!-- Reference to defining data format -->
+        <dataFormatDef>BhpSU_Format.xml</dataFormatDef>
+        
+        <description>
+            Trace header + block of sample traces.
+        </description>
+        
+        <data name="TraceHeader">
+            <description>
+                Trace identification information.
+            </description>
+          
+            <type>byte[]</type>
+            <capacity>240</capacity>
+            <offset>0</offset>
+        
+            <fields>
+                <field actualName="TH1-4" genericName="tracl">
+                    <description>Trace sequence number within line.</description>
+                    <recommend>yes</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>0</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH5-8" genericName="tracr">
+                    <description>Trace sequence number within reel - each reel starts with trace number one.</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>4</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH9-12" genericName="fldr">
+                    <description>Original field record number.</description>
+                    <recommend>yes</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>8</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH13-16" genericName="tracf">
+                    <description>Trace number within the original field record</description>
+                    <recommend>yes</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>12</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH17-20" genericName="ep">
+                    <description>Energy source point number</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>16</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH21-24" genericName="cdp">
+                    <description>CDP ensemble numer</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>20</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH25-28" genericName="cdpt">
+                    <description>Trace number within the CDP ensemble - each ensemble starts with trace number one.</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>24</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH29-30" genericName="trid">
+                    <description>Trace identification code</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>28</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH31-32" genericName="nvs">
+                    <description>Number of vertically summed traces yielding this trace.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>30</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH33-34" genericName="nhs">
+                    <description>Number of horizontally stacked traces yielding this trace.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>32</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH35-36" genericName="duse">
+                    <description>Data use</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>34</offset>
+                    <length>2</length>
+                </field>       
+                
+                <field actualName="TH37-40" genericName="offset">
+                    <description>Distance from source point to receiver group (negative if opposite to direction in which line is shot).</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>36</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH41-44" genericName="gelev">
+                    <description>Receiver group elevation</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>40</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH45-48" genericName="selev">
+                    <description>Surface elevation at source</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>44</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH49-52" genericName="sdepth">
+                    <description>Source depth below surface.</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>48</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH53-56" genericName="gdel">
+                    <description>Datum elevation at receiver group</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>52</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH57-60" genericName="sdel">
+                    <description>Datum elevation at source</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>56</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH61-64" genericName="swdep">
+                    <description>Water depth at source</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>60</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH65-68" genericName="gwdep">
+                    <description>Water depth at group</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>64</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH69-70" genericName="scalel">
+                    <description>Scaler to be applied to all elevations and depths specified in bytes 41-68 to give the real value.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>68</offset>
+                    <length>2</length>
+                </field>       
+                
+                <field actualName="TH71-72" genericName="scalco">
+                    <description>Scaler to be applied to all coordinates specified in bytes 73-99 to give the real value</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>70</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH73-76" genericName="sx">
+                    <description>Source coordinate - X</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>72</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH77-80" genericName="sy">
+                    <description>Source coordinate - Y</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>76</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH81-84" genericName="gx">
+                    <description>Group coordinate - X</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>80</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH85-88" genericName="gy">
+                    <description>Group coordinate - Y</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>84</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH89-90" genericName="counit">
+                    <description>Coordinate units</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>88</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH91-92" genericName="wevel">
+                    <description>Weathering velocity</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>90</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH93-94" genericName="swevel">
+                    <description>Subweathering velocity</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>92</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH95-96" genericName="sut">
+                    <description>Uphole time at source</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>94</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH97-98" genericName="gut">
+                    <description>Uphole time at group</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>96</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH99-100" genericName="sstat">
+                    <description>Source static correction</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>98</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH101-102" genericName="gstat">
+                    <description>Group static correction</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>100</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH103-104" genericName="tstat">
+                    <description>Total static applied.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>102</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH105-106" genericName="laga" units="milliseconds">
+                    <description>Lag time A</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>104</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH107-108" genericName="lagb" units="milliseconds">
+                    <description>Lag time B</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>106</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH109-110" genericName="delrt" units="milliseconds">
+                    <description>Delay according time.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>108</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH111-112" genericName="muts">
+                    <description>Mute time - start</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>110</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH113-114" genericName="mute">
+                    <description>Mute time - end</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>112</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH115-116" genericName="ns">
+                    <description>Number of samples in this trace</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>114</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH117-118" genericName="dt" units="microseconds">
+                    <description>Sample interval in microseconds for this trace.</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>116</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH119-120" genericName="gain">
+                    <description>Gain type of field instruments</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>118</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH121-122" genericName="igc">
+                    <description>Instrument gain constant.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>120</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH123-124" genericName="igi" units="dB/octave">
+                    <description>Instrument early or initial gain (db)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>122</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH125-126" genericName="corr">
+                    <description>Correlated</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>124</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH127-128" genericName="sfs">
+                    <description>Sweep frequency at start</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>126</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH129-130" genericName="sfe">
+                    <description>Sweep frequency at end</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>128</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH131-132" genericName="slen" units="milliseconds">
+                    <description>Sweep length in ms.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>130</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH133-134" genericName="stype">
+                    <description>Sweep type</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>132</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH135-136" genericName="stas" units="milliseconds">
+                    <description>Sweep trace taper length at start in ms.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>134</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH137-138" genericName="stae">
+                    <description>Sweep trace taper length at end in ms.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>136</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH139-140" genericName="tatyp">
+                    <description>Taper type</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>138</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH141-142" genericName="afilf">
+                    <description>Alias filter frequency, if used.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>140</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH143-144" genericName="afils">
+                    <description>Alias filter slope</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>142</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH145-146" genericName="nofilf">
+                    <description>Notch filter frequency, if used</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>144</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH147-148" genericName="nofils">
+                    <description>Notch filter slope</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>146</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH149-150" genericName="lcf">
+                    <description>Low cut frequency, if used</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>148</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH151-152" genericName="hcf">
+                    <description>High cut frequency, if used</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>150</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH153-154" genericName="lcs">
+                    <description>Low cut slope</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>152</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH155-156" genericName="hcs">
+                    <description>High cut slope</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>154</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH157-158" genericName="year">
+                    <description>Year data recorded</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>156</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH159-160" genericName="day">
+                    <description>Day of year</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>158</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH161-162" genericName="hour">
+                    <description>Hour of day (24 hour clock)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>160</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH163-164" genericName="minute">
+                    <description>Minute of hour</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>162</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH165-166" genericName="sec">
+                    <description>Second of minute</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>164</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH167-168" genericName="timbas">
+                    <description>Time basis code</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>166</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH169-170" genericName="trwf">
+                    <description>Trace weighting factor</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>168</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH171-172" genericName="grnors">
+                    <description>Geophone group number of roll switch position one.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>170</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH173-174" genericName="grnofr">
+                    <description>Geophone group number of trace number one within original field record.</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>172</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH175-176" genericName="grnlof">
+                    <description>Geophone group number of last trace within original field record</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>174</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH177-178" genericName="gaps">
+                    <description>Gap size (total number of groups dropped)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>176</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH179-180" genericName="otrav">
+                    <description>Overtravel associated with taper at beginning or end of line</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>178</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH181-184" genericName="d1">
+                    <description>d1</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>180</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH185-188" genericName="f1">
+                    <description>f1</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>184</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH189-192" genericName="d2">
+                    <description>d2</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>188</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH193-196" genericName="f2">
+                    <description>f2</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>192</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH197-200" genericName="ungpow">
+                    <description>ungpow</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>196</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH201-204" genericName="unscale">
+                    <description>unscale</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>200</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH205-208" genericName="ntr">
+                    <description>ntr</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Float</implType>
+                    <offset>204</offset>
+                    <length>4</length>
+                </field>
+                
+                <field actualName="TH209-210" genericName="mark">
+                    <description>mark</description>
+                    <recommend>no</recommend>
+                    <genericType>float</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>208</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="TH213-240" genericName="unassigned">
+                    <description>Unassigned - for optional information</description>
+                    <recommend>no</recommend>
+                    <genericType>byte[]</genericType>
+                    <implType>java.lang.Array</implType>
+                    <capacity>28</capacity>
+                    <offset>212</offset>
+                    <length>1</length>
+                </field>
+            </fields>
+        </data>
+            
+        <data name="TraceData">
+            <description>Trace data samples.</description>
+            <!-- array of elements of the same type; 4 alternatives -->
+            <type>array[]</type>
+            <!-- fixed number of samples -->
+            <capacity>fixed</capacity>
+            <offset>240</offset>
+            <!-- 4 possible data formats -->
+            <element genericName="Trace" actualName="TS[]">
+                <types>
+                    <type>
+                        <genericType>float</genericType>
+                        <implType>java.lang.Float</implType>
+                        <length>4</length>
+                    </type>
+                    <type>
+                        <genericType>long</genericType>
+                        <implType>java.lang.Long</implType>
+                        <length>4</length>
+                    </type>
+                    <type>
+                        <genericType>short</genericType>
+                        <implType>java.lang.Short</implType>
+                        <length>2</length>
+                    </type>
+                    <type>
+                        <genericType>shortGain</genericType>
+                        <implType>com.bhpb.geoio.datasystems.types.ShortGain</implType>
+                        <length>4</length>
+                    </type>
+                </types>
+            </element>
+        </data>               
+    </dataRecord>
+</geoDataRecord>

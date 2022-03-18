@@ -1,0 +1,42 @@
+<font face=\"Arial\" size=3>
+&nbsp;AmpExt - horizon-based Secant amplitude and area extraction<br>
+&nbsp;This program module Copyright (C) 2006, BHP Billiton Petroleum<br>
+&nbsp;and is licensed under the following BSD License.<br>
+<br>
+&nbsp;Redistribution and use in source and binary forms, with or<br>
+&nbsp;without modification, are permitted provided that the<br>
+&nbsp;following conditions are met:<br>
+<br>
+<ul>
+<li>Redistributions of source code must retain the above<br>
+    copyright notice, this list of conditions and the<br>
+    following disclaimer.<br>
+</li>
+<li>Redistributions in binary form must reproduce the above<br>
+	copyright notice, this list of conditions and the<br>
+	following disclaimer in the documentation and/or other<br>
+    materials provided with the distribution.
+</li>    
+<li>Neither the name of BHP Billiton Petroleum nor the names<br>
+    of its contributors may be used to endorse or promote<br>
+    products derived from this software without specific<br>
+    prior written permission.
+</li>    
+</ul>
+<br>
+&nbsp;THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND<br>
+&nbsp;CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED<br>
+&nbsp;WARRANTIES, INCLUDING, BUT NOTLIMITED TO, THE IMPLIED<br>
+&nbsp;WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A <br>
+&nbsp;PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL<br>
+&nbsp;THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY<br>
+&nbsp;DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR<br>
+&nbsp;CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,<br>
+&nbsp;PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF<br>
+&nbsp;USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)<br>
+&nbsp;HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,<br>
+&nbsp;WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT<br>
+&nbsp;(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN<br>
+&nbsp;ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF<br>
+&nbsp;ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</font>

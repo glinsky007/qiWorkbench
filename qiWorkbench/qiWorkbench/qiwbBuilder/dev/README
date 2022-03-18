@@ -1,0 +1,37 @@
+ This ant script traverses the tree of qiWorkbench project dependencies, using SVN to update each project and Ant to build each one in turn.
+
+It terminates if any of the projects' build_thawte.xml scripts cannot execute their default goals successfully.
+
+Configuration instructions:
+1. check out the qiWb project and all qiComponent projects into '../..' relative to this README file.
+   This means the the ant script for the project qiWb, for example, would be located at ../../qiWb/dev.
+2. set the qiwbBuilder.dirName property of the build.xml file to the name of the directory which contains this README file.
+   If you have simply checked out all projects including their dev branches into the same directory, such as /scratch/repos, you can leave this variable alone. (It is set to qiwbBuilder/dev, and each sub-project looks for the directory containing this file at qiwbBuilder.dir = ../../${qiwbBuilder.dirName}.
+
+Building
+**NOTE** building the qiWorkbench and qiComponents does not automatically deploy these files to the Tomcat server.  For directions on deploying, see the section on 'Deploying', below.
+1. To build the war and all qiComponent jars, simply run 'ant' in this directory. Note that the following svn projects must exist:
+
+../../AmpExt/dev
+../../Delivery/dev
+../../DeliveryLite/dev
+../../WaveletDecomp/dev
+../../geographics/dev
+../../geoio/dev
+../../lmServices/dev
+../../qiWb/dev
+../../xmlEditor/dev
+
+  If the build is succesful, the files qiWorkbench.war and qiWbconfig.xml will be placed in the 'dist' subdirectory of this directory.
+  The 'dist/qiComponents' subdirectory will contain each qiComponent jar and update descriptor, alone with any dependent jars.
+
+2. To build a particular component, run 'ant <componentName>'.  For example, 'ant qiDataConverter' builds only the qiDataConverter project and copies the jar and update descriptor xml to dist/qiComponents/.  NOTE: This type of operation is not supported - in order to eliminate redundant dependency builds, this script is designed to build the entire qiWorkbench distribution by building the libraries, jars and war file in the correct order.
+
+Tags
+  To create a new tag for the workbench and all components, execute 'ant tagAll -Dtag.name="<tag name>" -Dtag.message="<tag message>"'.  The requested tag name must not already exist for any project, or the build will fail after creating the tag for the projects preceeding the one for which the tag could not be created.  Both the tag.name and tag.message property must be set or the tag operation will fail with a relevant error message.
+
+Building from a Tag
+  In order to build from a tag, the workbench and all qiComponents as well as required library projects must have the tag, and must be checked out to ../../<project name>/tags/<tag name> relative to this directory prior to building.  To start the build, execute 'ant -Dtag.name="<tag name>"'.  If the requested tag does not exist for one or more projects, the build will fail.  Otherwise, the build will be created in the 'dist' directory under the directory containing this readme.  If no tag.name property is defined, the dev distribution will be created.  As a side effect of this build, the common libraries will be placed into the directory ${QIDEP_DIR}/<tag name>_libs.
+
+Deploying
+To deploy a build, execute 'deploy_qi_workbench.sh'.  This script optionally takes a tag name as documented in the script comments.

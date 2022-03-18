@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpstorehdrType">
+    <xsd:all>
+      <xsd:element name="keys" minOccurs="0">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="key" minOccurs="1" maxOccurs="unbounded" type="headerWord" default="ep"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="keys_to_save" minOccurs="0">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="key" minOccurs="1" maxOccurs="unbounded" type="headerWord" default="ep"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="hdrs_to_save" minOccurs="0">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="hdr" minOccurs="1" maxOccurs="unbounded" type="headerWord" default="d2"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="horizons" type="yes_no_Type" minOccurs="0" default="no"/>
+      <xsd:element name="file" type="subbable_anyURI" minOccurs="0" default="picks.dat"/>
+      <xsd:element name="ofile" type="subbable_anyURI" minOccurs="0" default="area.dat"/>
+      <xsd:element name="bias" type="subbable_float" minOccurs="0" default="0"/>
+      <xsd:element name="scalar" type="subbable_float" minOccurs="0" default="1"/>
+      <xsd:element name="compress" minOccurs="0" type="yes_no_Type" default="no"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

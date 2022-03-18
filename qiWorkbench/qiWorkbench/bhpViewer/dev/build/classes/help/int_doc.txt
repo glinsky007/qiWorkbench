@@ -1,0 +1,44 @@
+Context Sensitive Places
+-------------------------
+Map Viewer
+XSection Viewer
+Layers
+View->Zoom Reset (subscr. all?) / View All ? which ?
+View->Zoom Rubber
+View->Zoom In
+View->Zoom Out
+Layer->Increment + (forward_incr)
+Layer->Increment - (back_incr)
+Layer->Show Layers (show_selected)
+Layer->Hide Layers (hide_selected)
+
+setCurrentID -> setDisplayed(true) Places
+-------------------------------------------
+Properties->Dataset
+Properties->Local Subset
+Properties->Display Parameters
+Properties->Synchonization
+Annotation->Misc
+Annotation->Horizonal
+Annotation->Vertical
+
+Additional Help
+----------------------------------------------
+File->Open Dataset in New X-Section Viewer ...
+File->Open Dataset in New Map Viewer ...
+File->Open Session ...
+File->Save Session ...
+File->Stop Loading Data
+Layer->Add New Layer...
+Layer->Delete Layers
+Layer->Move Layers Up
+Layer->Move Layers Down
+Layer->Property
+Layer->Ensemble +
+Plot->Plot Settings...
+Plot->Annotation
+View->View All / Zoom Reset ? which ?
+View->Toolbar ? do we need this?
+Horizon->Save Event
+Tools->Execute Tool (description of existing tools?)
+Tools->Change Tool Path ...

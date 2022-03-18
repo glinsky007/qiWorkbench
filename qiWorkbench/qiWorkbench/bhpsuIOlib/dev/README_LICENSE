@@ -1,0 +1,12 @@
+bhpsuIO - Read and write geophysical data (seismic, horizon) in BHP-SU format.
+
+Copyright (C) 2008 BHP Billiton Petroleum
+The BHP-SU IO (bhpsuIO) library comes with ABSOLUTELY NO WARRANTY.
+
+This library is free software, and you are welcome to redistribute it under
+certain conditions. The bhpsuIO library is licensed under the GNU General Public
+License Version 2 available at http://www.gnu.org/licenses/gpl.txt.
+Please refer to the headers of each source code file for more information.
+
+To contact BHP Billiton about this software you can e-mail
+info@qiworkbench.org or visit http://qiworkbench.org to learn more.

@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+<!DOCTYPE toc
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/toc_1_0.dtd">
+<toc version="1.0">
+    <tocitem text="BHPviewer">
+        <tocitem text="Introduction" target="introhtml"/>
+        
+	<tocitem text="File Menu Options">
+	    <tocitem text="Open Dataset in New X-Section Window ..." target="file_open_datatset_xsection"/>
+	    <tocitem text="Open Dataset in New Map Window ..." target="file_open_dataset_map"/>
+	    <tocitem text="Open Session ..." target="file_open_session"/>
+	    <tocitem text="Save Session ..." target="file_save_session"/>
+	    <tocitem text="Stop Loading Data" target="file_stop_loading_data"/>
+    </tocitem>
+	<tocitem text="Window Menu Options">
+	    <tocitem text="Scale ..." target="window_scale"/>
+	    <tocitem text="Annotation..." target="window_annotation">
+	        <tocitem text="Misc." target="annotation_misc"/>
+			<tocitem text="Horizontal" target="annotation_horizontal"/>
+			<tocitem text="Vertical" target="annotation_vertical"/>
+	        <tocitem text="Axes" target="annotation_axes"/>
+        </tocitem>
+	    <tocitem text="Synchronization ..." target="window_synchronization"/>
+	    <tocitem text="Horizon Graph" target="window_horizongraph"/>
+	    <tocitem text="Zoom In" target="window_zoom_in"/>
+	    <tocitem text="Zoom Out" target="window_zoom_out"/>
+	    <tocitem text="Zoom Reset" target="window_zoom_reset"/>
+	    <tocitem text="Zoom Rubber" target="window_zoom_rubber"/>
+	    <tocitem text="View All" target="window_view_all"/>
+	    <tocitem text="Cascade All" target="window_cascade_all"/>
+	    <tocitem text="Tile All" target="window_tile_all"/>
+    </tocitem>
+	<tocitem text="Layer Menu Options">
+	    <tocitem text="Property..." target="layers_property">
+	        <tocitem text="Dataset" target="layers_property_dataset"/>
+			<tocitem text="Local Subset" target="layers_property_subset"/>
+			<tocitem text="Display Parameters" target="layers_property_display"/>
+			<tocitem text="Synchronization" target="layers_property_synchronization"/>
+        </tocitem>
+	    <tocitem text="Add Layer..." target="layers_add_new_layer"/>
+	    <tocitem text="Create New Horizon" target="layers_create_event"/>
+	    <tocitem text="Save Horizon" target="layers_save_event"/>
+	    <tocitem text="Increment +" target="layers_increment_plus"/>
+	    <tocitem text="Increment -" target="layers_increment_minus"/>
+	    <tocitem text="Ensemble +" target="layers_ensemble_plus"/>
+	    <tocitem text="Hide Layers" target="layers_hide_layers"/>
+	    <tocitem text="Show Layers" target="layers_show_layers"/>
+	    <tocitem text="Delete Layers" target="layers_delete_layers"/>
+	    <tocitem text="Hide Layers" target="layers_hide_layers"/>
+	    <tocitem text="Move Layers To Top" target="layers_move_layers_up"/>
+	    <tocitem text="Move Layers To Bottom" target="layers_move_layers_down"/>
+	</tocitem>
+	<tocitem text="Tools Menu Options">
+	    <tocitem text="Movie ..." target="tools_movie">
+	        <tocitem text="Save As Multiple JPEG Files ..." target="tools_movie_jpeg"/>
+	        <tocitem text="Save As A AVI File ..." target="tools_movie_avi"/>
+	        <tocitem text="Frames ..." target="tools_movie_frames"/>
+			<tocitem text="Preferences ..." target="tools_movie_preferences"/>
+			<tocitem text="Automatic Capture ..." target="tools_movie_autocapture"/>
+		</tocitem>
+	    <tocitem text="Snapshot" target="tools_snapshot"/>
+	    <tocitem text="Execute Tool" target="tools_execute_tool"/>
+	    <tocitem text="Change Tool Path ..." target="tools_change_tool_path"/>
+	</tocitem>
+	<tocitem text="Preferences Menu Options">
+	    <tocitem text="ToolBar Checkbox" target="toolbar_checkbox"/>
+	    <tocitem text="StatusBar Checkbox" target="statusbar_checkbox"/>
+	    <tocitem text="Picking ..." target="preferences_picking"/>
+	    <tocitem text="Horizon Highlight ..." target="preferences_horizon_highlight"/>
+	    <tocitem text="Tracking Cursor ..." target="preferences_tracking_cursor"/>
+	</tocitem>
+    </tocitem>
+</toc>

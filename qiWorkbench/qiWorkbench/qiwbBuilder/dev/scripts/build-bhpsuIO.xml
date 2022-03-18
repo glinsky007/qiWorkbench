@@ -1,0 +1,21 @@
+<!-- Delegating build script, used by buildWar's build.xml to build the qiWorkbench.
+     Note that the basedir is set to the checked out project -->
+
+<project name="build-bhpsuIO"
+        default="build"
+        basedir="../../../bhpsuIOlib/dev">
+
+    <import file="svn_ant_config.xml"/>
+
+    <target name="build">
+        <echo message="basedir: ${basedir}"/>
+
+        <!-- Call the target that does everything -->
+        <ant antfile="build.xml" target="cleanDistrib"/>
+    </target>
+
+    <target name="zipSrc">
+        <ant antfile="build.xml" target="zipSrc"/>
+    </target>
+
+</project>

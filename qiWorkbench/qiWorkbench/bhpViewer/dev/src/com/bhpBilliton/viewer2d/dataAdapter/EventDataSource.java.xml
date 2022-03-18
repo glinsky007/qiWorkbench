@@ -1,0 +1,127 @@
+package com.bhpBilliton.viewer2d.dataAdapter;
+
+
+import java.io.InputStream;
+import java.util.Iterator;
+
+import com.bhpBilliton.viewer2d.BhpLayer;
+import com.bhpBilliton.viewer2d.BhpPropertyManager;
+import com.bhpBilliton.viewer2d.BhpViewer;
+import com.bhpBilliton.viewer2d.data.BhpDataReader;
+import com.bhpBilliton.viewer2d.data.GeneralDataSource;
+import com.gwsys.xmlhorizon.reader.Horizon;
+import com.gwsys.xmlhorizon.reader.HorizonDataReader;
+import com.gwsys.xmlhorizon.reader.HorizonDataSource;
+import com.gwsys.xmlhorizon.reader.HorizonSummary;
+import com.gwsys.xmlhorizon.reader.HorizonSummaryField;
+
+
+/**
+ * <p>Title: </p>
+ * <p>Description: </p>
+ * <p>Copyright: Copyright (c) 2003</p>
+ * <p>Company: </p>
+ * @author not attributable
+ * @version 1.0
+ */
+
+public class EventDataSource
+    extends AbstractDataSource {
+
+    private HorizonDataSource _dataSource = null;
+
+    /**
+     * Creates events' data source
+     * @param filename
+     */
+    public EventDataSource( String filename ) {
+        super( BhpViewer.BHP_DATA_TYPE_EVENT );
+
+        setDataName( filename );
+        setDataPath( filename );
+
+    }
+
+   /**
+   * Initiates the data source with the stream.
+   * @param ins the input stream where data information can be found.
+   */
+   public void initWithStream( InputStream ins )
+   {
+       HorizonDataReader reader = new HorizonDataReader();
+
+       _dataSource = reader.createDataSource( ins );
+
+       if( _dataSource != null ) {
+           initDataSource( _dataSource );
+       }
+   }
+
+    private void initDataSource( HorizonDataSource source ) {
+
+       // gets summary
+        HorizonSummary  summary = source.getSummary();
+
+        String properties = "";
+
+        if( source.getHorizons() != null ) {
+          Iterator it = source.getHorizons().iterator();
+
+          while( it.hasNext() ) {
+                Horizon horizon = (Horizon)it.next();
+                properties += horizon.getName();
+                properties += " ";
+            }
+        }
+        setProperties( properties );
+
+        if( summary != null ) {
+
+            Iterator it = summary.iterator();
+
+            while( it.hasNext() ) {
+
+                HorizonSummaryField field = (HorizonSummaryField)it.next();
+                addHeader( field.getName(), getKeyAttributeString( field ) );
+            }
+
+        }
+    }
+
+    /**
+    * Gets the name of the data set.
+    */
+   public String getDataSourceName()
+   {
+       return GeneralDataSource.DATA_SOURCE_XMLHRZ;
+   }
+
+    private String getKeyAttributeString( HorizonSummaryField field ) {
+
+        double step = ( field.getStep() == 0 ) ? 1 : field.getStep();
+
+        String keyAttr = Double.toString( field.getMin() ) + "-" + Double.toString( field.getMax() );
+
+        keyAttr = keyAttr + "[" + Double.toString( step ) + "]";
+
+        return keyAttr;
+    }
+
+    /**
+     * Creates data reader
+     * @param layer layer
+     * @param pmanager property manager
+     * @return the new data reader or <code>null</code>
+     */
+    public BhpDataReader createBhpDataReader( BhpLayer layer,
+                                              BhpPropertyManager pmanager ) {
+
+      String params = layer.getParameter().getParameterString();
+
+      String event  = ( layer.getPropertyName()!=null ) ? layer.getPropertyName().trim() : null;
+
+      if( event == null || _dataSource == null ) return null;
+
+      return new EventSegyReader( layer, _dataSource, params, event );
+    }
+}

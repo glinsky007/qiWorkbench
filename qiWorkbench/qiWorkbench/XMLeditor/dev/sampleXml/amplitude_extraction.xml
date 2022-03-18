@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<script>
+  
+<parameters>
+    <parameter>
+      <name>userid</name>
+      <value>$USER</value>
+    </parameter>
+    
+    <parameter>
+      <name>project</name>
+      <value>bhpsudata</value>
+    </parameter>
+    <parameter>
+      <name>project_directory</name>
+      <value substitution_string="">/data/ggt-01/${userid}/${project}</value>
+    </parameter><parameter>
+      <name>primary_key</name>
+      <value>ep</value>
+    </parameter>
+    <parameter>
+      <name>secondary_key</name>
+      <value>cdp</value>
+    </parameter>
+    <parameter>
+      <name>pstart</name>
+      <value>3014</value>
+    </parameter>
+    <parameter>
+      <name>pend</name>
+      <value>3025</value>
+    </parameter>
+    <parameter>
+      <name>pincr</name>
+      <value>1</value>
+    </parameter>
+    
+  <parameter>
+      <name>sstart</name>
+      <value>1400</value>
+    </parameter><parameter>
+      <name>send</name>
+      <value>1450</value>
+    </parameter>
+    
+  <parameter>
+      <name>sincr</name>
+      <value>1</value>
+    </parameter>
+  <parameter>
+      <name>input</name>
+      <value>migrated_stack3_cube</value>
+    </parameter>
+  <parameter>
+      <name>output</name>
+      <value substitution_string="">${project}_ampextract_results</value>
+    </parameter>
+    <parameter>
+      <name>top_pick</name>
+      <value>twt.xyz</value>
+    </parameter>
+    <parameter>
+      <name>bottom_pick</name>
+      <value>twt.xyz</value>
+    </parameter><parameter>
+      <name>shift_top</name>
+      <value>-20</value>
+    </parameter>
+    <parameter>
+      <name>shift_bottom</name>
+      <value>20</value>
+    </parameter>
+    <parameter>
+      <name>search_above_top</name>
+      <value>3</value>
+    </parameter>
+    <parameter>
+      <name>search_below_top</name>
+      <value>3</value>
+    </parameter>
+    <parameter>
+      <name>search_above_bottom</name>
+      <value>3</value>
+    </parameter>
+    <parameter>
+      <name>search_below_bottom</name>
+      <value>3</value>
+    </parameter>
+  </parameters>
+  <unix_command run_in_background="false" substitution_string="cd ${project_directory}"/>
+  <bhpread>
+    <filename substitution_string="${input}">myfile</filename>
+    <pathlist substitution_string="int_datasets/${input}.dat">myfile.dat</pathlist>
+    <keys>
+      <key>
+        <name substitution_string="${primary_key}">ep</name>
+        <range substitution_string="${pstart}-${pend}[${pincr}]">0</range>
+      </key>
+      <key>
+        <name substitution_string="${secondary_key}">ep</name>
+        <range substitution_string="${sstart}-${send}[${sincr}]">0</range>
+      </key>
+    </keys>
+  </bhpread>
+  <bhploadhdr>
+    <bias substitution_string="${shift_top}">0</bias>
+    <keys_to_match>
+      <key substitution_string="${primary_key}">d1</key>
+      <key substitution_string="${secondary_key}">d1</key>
+    </keys_to_match>
+    <hdrs_to_load>
+      <hdr substitution_string="">igc</hdr>
+    </hdrs_to_load>
+    <file substitution_string="horizons/${top_pick}">myASCIIfile</file>
+  </bhploadhdr>
+  <bhploadhdr>
+    <bias substitution_string="${shift_bottom}">0</bias>
+    <keys_to_match>
+      <key substitution_string="${primary_key}">d1</key>
+      <key substitution_string="${secondary_key}">d1</key>
+    </keys_to_match>
+    <hdrs_to_load>
+      <hdr substitution_string="">igi</hdr>
+    </hdrs_to_load>
+    <file substitution_string="horizons/${bottom_pick}">myASCIIfile</file>
+  </bhploadhdr>
+  <bhpintegrate>
+    <search>
+      <value substitution_string="${search_above_top},${search_below_top},${search_above_bottom},${search_below_bottom}">3</value>
+    </search>
+    <mode substitution_string="">edge</mode>
+    <type substitution_string="">trough</type>
+  </bhpintegrate>
+  <bhpstorehdr>
+    <file substitution_string="horizons/${output}.xyz">picks.dat</file>
+    <hdrs_to_save>
+      <hdr substitution_string="">d2</hdr>
+      <hdr substitution_string="">f1</hdr>
+      <hdr substitution_string="">f2</hdr>
+      <hdr substitution_string="">igc</hdr>
+      <hdr substitution_string="">igi</hdr>
+      <hdr substitution_string="">corr</hdr>
+    </hdrs_to_save>
+    <keys_to_save>
+      <key substitution_string="${primary_key}">ep</key>
+      <key substitution_string="${secondary_key}">ep</key>
+    </keys_to_save>
+  </bhpstorehdr>
+  <surange/>
+  <unix_command run_in_background="false" substitution_string="cp int_datasets/default.dat int_datasets/${output}.dat"/>
+  <unix_command run_in_background="false" substitution_string="cp int_datasets/default.dat int_datasets/${output}_transpose_${primary_key}.dat"/>
+  <bhpio>
+    <delete substitution_string="">yes</delete>
+    <pathlist substitution_string="int_datasets/${output}.dat">myfile.dat</pathlist>
+    <filename substitution_string="${output}">myfile</filename>
+  </bhpio>
+  <bhpio>
+    <delete substitution_string="">yes</delete>
+    <pathlist substitution_string="int_datasets/${output}_transpose_${primary_key}.dat">myfile.dat</pathlist>
+    <filename substitution_string="${output}_transpose_${primary_key}">myfile</filename>
+  </bhpio>
+  <bhpread>
+    <keys>
+      <key>
+        <name substitution_string="${primary_key}">ep</name>
+        <range substitution_string="${pstart}-${pend}[${pincr}]">0</range>
+      </key>
+      <key>
+        <name substitution_string="${secondary_key}">ep</name>
+        <range substitution_string="${sstart}-${send}[${sincr}]">0</range>
+      </key>
+    </keys>
+    <pathlist substitution_string="int_datasets/${input}.dat">myfile.dat</pathlist>
+    <filename substitution_string="${input}">myfile</filename>
+  </bhpread>
+  <bhphorizon>
+    <file substitution_string="horizons/${output}.xyz">horz.dat</file>
+    <npicks substitution_string="">6</npicks>
+    <keys>
+      <key substitution_string="${primary_key}">ep</key>
+      <key substitution_string="${secondary_key}">ep</key>
+    </keys>
+  </bhphorizon>
+  
+  <bhpwritecube>
+    <horizons>
+      <horizon substitution_string="">area</horizon>
+      <horizon substitution_string="">width</horizon>
+      <horizon substitution_string="">amp</horizon>
+      <horizon substitution_string="">p1</horizon>
+      <horizon substitution_string="">p2</horizon>
+      <horizon substitution_string="">p3</horizon>
+    </horizons>
+    <keys>
+      <key>
+        <header_word substitution_string="${primary_key}">fldr</header_word>
+        <minimum_value substitution_string="${pstart}">0</minimum_value>
+        <increment substitution_string="${pincr}">1</increment>
+        <number_of_bins substitution_string="`echo ${pend}/${pincr} - ${pstart}/${pincr} + ${pincr} | bc`">1</number_of_bins>
+      </key>
+      <key>
+        <header_word substitution_string="${secondary_key}">fldr</header_word>
+        <minimum_value substitution_string="${sstart}">0</minimum_value>
+        <increment substitution_string="${sincr}">1</increment>
+        <number_of_bins substitution_string="`echo ${send}/${sincr} - ${sstart}/${sincr} + ${sincr} | bc`">1</number_of_bins>
+      </key>
+    </keys>
+    <init substitution_string="">yes</init>
+    <pathlist substitution_string="int_datasets/${output}.dat">fname.dat</pathlist>
+    <filename substitution_string="${output}">fname</filename>
+  </bhpwritecube>
+  <bhptranspose>
+    <pathlist substitution_string="int_datasets/${output}.dat">fname.dat</pathlist>
+    <filename substitution_string="${output}"/>
+  </bhptranspose>
+</script>

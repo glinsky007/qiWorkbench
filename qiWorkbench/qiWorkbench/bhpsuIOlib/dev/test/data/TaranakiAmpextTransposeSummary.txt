@@ -1,0 +1,11 @@
+
+
+<BHP_SU File> SUMMARY: class com.bhpb.geoio.filesystems.metadata.GeoFileDataSummary,
+  Fixed size trace: true,
+  Sample format: IBM_FLOAT4_FORMAT,
+  Trace stats:min=0.001999, max=297.0, avg=139.607956, rms=140.069931,
+  Number of traces: 6,
+  Sample rate: 1.0,
+  Samples per trace: 12859,
+  Sample start: 1.0,
+  Sample units: TIME_UNIT

@@ -1,0 +1,25 @@
+qiWorkbench - an extensible platform for seismic interpretation
+
+Copyright (C) 2006-2007 BHP Billiton Petroleum
+
+qiWorkbench comes with ABSOLUTELY NO WARRANTY.
+
+This is free software, and you are welcome to redistribute it under certain
+conditions. Portions of qiWorkbench are licensed under the GNU General Public
+License Version 2 available at http://www.gnu.org/licenses/gpl.txt. Other
+portions are licensed under the BSD License available at
+http://www.opensource.org/licenses/bsd-license.php.  Please refer
+to the headers of each source code file for more information.
+
+Both licenses are included in the same directory as this file, namely,
+GPLv2License.txt and BSDlicense.txt, respectively.
+
+PLEASE NOTE: One or more BHP Billiton patents or patent applications may cover
+this software or its use. BHP Billiton hereby grants a limited, personal,
+irrevocable, perpetual, royalty-free license under such patents, but only as
+needed for activities you are otherwise allowed to do pursuant to the terms of
+the relevant software license governing that portion of the software.  All other
+rights are expressly reserved.
+
+To contact BHP Billiton about this software you can e-mail info@qiworkbench.org
+or visit http://www.qiworkbench.org/ to learn more.

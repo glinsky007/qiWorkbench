@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpmod2seisType">
+    <xsd:all>
+      <xsd:element name="verbose" type="bitBoolType" minOccurs="0" default="0"/>
+      <xsd:element name="maxdepth" type="subbable_integer" minOccurs="1" default=""/>
+      <xsd:element name="fill" type="yes_no_Type" minOccurs="0" default="no"/>
+      <xsd:element name="dz" type="subbable_integer" minOccurs="0" default="10"/>
+      <xsd:element name="null" type="subbable_float" minOccurs="0" default="-999.25"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

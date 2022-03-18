@@ -1,0 +1,4 @@
+These are utility scripts that assist with running svn and other tasks.
+
+Scripts specific to the src/dist/3rd party tarball creation are in the /qiapps repository.
+

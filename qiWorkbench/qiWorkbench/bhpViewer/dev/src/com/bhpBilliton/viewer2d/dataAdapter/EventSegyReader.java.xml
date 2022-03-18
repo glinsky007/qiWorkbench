@@ -1,0 +1,571 @@
+package com.bhpBilliton.viewer2d.dataAdapter;
+
+import java.io.*;
+import java.awt.Frame;
+import java.util.*;
+import javax.swing.JOptionPane;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileFilter;
+
+import com.bhpBilliton.viewer2d.BhpLayer;
+import com.bhpBilliton.viewer2d.data.BhpDataReader;
+import com.bhpBilliton.viewer2d.data.BhpEventReaderInterface;
+import com.bhpBilliton.viewer2d.dataAdapter.segy.DynamicSegyFormat;
+import com.bhpBilliton.viewer2d.util.GenericFileFilter;
+import com.gwsys.seismic.io.SeismicMetaData;
+import com.gwsys.seismic.io.TraceHeader;
+import com.gwsys.seismic.indexing.cgBinaryHeaderFieldDesc;
+import com.gwsys.seismic.reader.SeismicFormat;
+import com.gwsys.seismic.indexing.cgHeaderFieldDesc;
+import com.gwsys.seismic.indexing.cgHeaderFormat;
+import com.gwsys.seismic.io.TraceData;
+import com.gwsys.seismic.util.NumberRange;
+import com.gwsys.xmlhorizon.reader.*;
+import com.gwsys.gw2d.util.*;
+import com.gwsys.gw2d.model.Attribute2D;
+
+
+
+
+/**
+ * Title:        BHP Viewer <br><br>
+ * Description:  This is the customized reader for the event data.
+ *               Method getEvent(String name) is used to get the whole
+ *               event data.
+ *               <br><br>
+ *
+ * Copyright:    Copyright (c) 2003 <br>
+ * Company:      INT <br>
+ * @version 1.0
+ */
+public class EventSegyReader extends BhpDataReader implements BhpEventReaderInterface {
+
+    private static final String DEFAULT_VALUE_FIELD = "Time";
+
+    private float _minDepth;
+    private float _maxDepth;
+    private String            _fileName     = null;
+    private Bound2D           _modelLimits  = null;
+    private SeismicFormat      _segyFormat   = null;
+    private HorizonDataSet    _dataSet      = null;
+    private HorizonDataSource _source       = null;
+    private SeismicMetaData _metaData     = null;
+    private String _valueFieldName          = DEFAULT_VALUE_FIELD;
+    protected Horizon _horizon                = null;
+    private Attribute2D _cgAttr;
+    /**
+     * Constructs a new instance.
+     * @param layer the layer where the data will be displayed.
+     * @param source  data source
+     * @param par1  parameters
+     * @param eventName name of the event
+     */
+    public EventSegyReader( BhpLayer layer,  HorizonDataSource source, String par1, String eventName ) {
+
+        Horizon horizon = null;
+
+        _fileName = layer.getDataName();
+
+        _source   = source;
+
+        List horizons = source.getHorizons();
+
+        if( horizons != null && eventName != null && horizons.size() > 0 ) {
+
+            Iterator it = horizons.iterator();
+
+            while( it.hasNext() ) {
+                Horizon h = (Horizon)it.next();
+//                System.out.println ("HRZ:" + h.getName() + " -- " + eventName);
+                if( h.getName().equalsIgnoreCase( eventName ) ) {
+                  horizon = h;
+                }
+            }
+        }
+
+        _horizon = horizon;
+        //System.out.println("Name of the Horizon inside new reader"+_horizon.getName());
+
+         // !!!ATTENTION!!!
+         // Gets the last field as value
+         // It is a rule
+/*
+         if( source.getDescription() != null && source.getDescription().size() > 0 ) {
+             _valueFieldName = source.getDescription().getField( source.getDescription().size() -1 ).getName();
+         }
+*/
+         // gets data source
+         if( horizon != null ) {
+
+            ArrayList list = parseKeys( par1 );
+            HorizonSummaryField[] query = null;
+
+            if( list != null && list.size() > 0 ) {
+
+                query = new HorizonSummaryField[ list.size() ];
+                for( int i = 0; i < list.size(); ++i )
+                query[i] = (HorizonSummaryField)list.get( i ) ;
+
+            }
+            _dataSet = horizon.getDataSet( query, null );
+         }
+
+
+         cgHeaderFormat format = new cgHeaderFormat(cgHeaderFormat.CG_HF_BINARY, 0);
+
+         Iterator itDesc = source.getDescription().iterator();
+
+         while( itDesc.hasNext() ) {
+
+            HorizonField field = (HorizonField)itDesc.next();
+
+            if( field.getName().compareToIgnoreCase( _valueFieldName ) != 0 ) {
+
+                format.addFieldDescription( new cgBinaryHeaderFieldDesc(
+                            0, field.getType(), field.getIdentifier(),
+                            field.getName(), cgHeaderFieldDesc.CG_KT_ANY_KEY, false));
+            }
+            else {
+
+              _minDepth = (float)source.getSummary().getField( field.getName() ).getMin();
+              _maxDepth = (float)source.getSummary().getField( field.getName() ).getMax();
+
+            }
+         }
+
+         _segyFormat = new DynamicSegyFormat( format );
+
+         _metaData = new SeismicMetaData();
+
+          if( _dataSet != null ) {
+
+            _metaData.setNumberOfTraces( _dataSet.size() );
+            _metaData.setSamplesPerTrace( 1 );
+         }
+
+         _metaData.setSampleRate( 1.0 );
+         _modelLimits = new Bound2D( 0, 0,
+                                   _metaData.getNumberOfTraces()-1,
+                                   _maxDepth - _minDepth );
+
+
+         _metaData.setSampleStart(0.0);
+         _metaData.setStartValue( _minDepth );
+         _metaData.setSampleUnits( 0 );
+         _metaData.setDataStatistics( _minDepth, _maxDepth,
+                             ( _minDepth + _maxDepth )/2, 1);
+
+    }
+
+    protected HorizonDataSource getSource() { return _source; }
+    protected Attribute2D getEventAttribute() { return _cgAttr; }
+    protected String getEventFileName() { return _fileName; }
+
+    public double getDefinedNullValue() {
+        if (_source == null) return Double.NaN;
+        return _source.getNaNValue();
+    }
+
+    public Attribute2D getEventAttribute(String name) {
+      if(_cgAttr==null && _horizon != null)
+      _cgAttr = HorizonAttributeBuilder.convertToCgAttribute(
+                _horizon.getHorizonParameters());
+     return _cgAttr;
+
+   }
+
+    private ArrayList parseKeys( String parameters ) {
+
+        ArrayList  keys = new ArrayList();
+
+        int keysIndex = parameters.indexOf( "keys=" );
+        int keylistIndex = parameters.indexOf( "keylist=" );
+        int keylistEndIndex = parameters.indexOf( ' ', keylistIndex );
+
+        String[] keynames = parameters.substring( keysIndex+"keys=".length(),
+                                                  keylistIndex-1 ).split( "," );
+
+        String[] ranges = parameters.substring( keylistIndex+"keylist=".length(),
+                                                keylistEndIndex ).split( ":" );
+
+        for( int i = 0; i<keynames.length; ++i ) {
+            if( ranges[i].equals( "*" ) ) {
+                continue;
+            }
+
+            if( keynames[i].equals( _valueFieldName ) ) {
+                continue;
+            }
+
+            HorizonField field = _source.getDescription().getField( keynames[i].trim()  );
+
+            if( field != null )
+            {
+              HorizonSummaryField k = field.createSummary( Double.MIN_VALUE, Double.MAX_VALUE );
+              parseRange( ranges[i], k );
+              keys.add( k );
+            }
+        }
+
+        return keys;
+    }
+
+    private static void parseRange( String r, HorizonSummaryField k ) {
+
+        int i = r.indexOf( '[' );
+        String[] minmax = ( ( i==-1 )? ( r ):
+                            ( r.substring( 0, i ) ) ).split( "-" );
+        k.setMin( Double.valueOf( minmax[0].trim() ).doubleValue() );
+        if( minmax.length > 1 ) {
+            k.setMax( Double.valueOf( minmax[1].trim() ).doubleValue() );
+        }
+        else
+        {
+            k.setMax( k.getMin() );
+        }
+        if( i!=-1 ) {
+            k.setStep(Double.valueOf(r.substring( i+1, r.indexOf( ']' ) ).trim()).doubleValue() );
+        }
+    }
+    /**
+     * Gets the lower bound of vertical display limits.
+     * @return min depth
+     */
+    public float getMinDepth() { return _minDepth; }
+
+    /**
+     * Gets the higher bound of vertical display limits.
+     * @return max depth
+     */
+    public float getMaxDepth() { return _maxDepth; }
+
+    /**
+     * Gets type of reader
+     * @return if reader is threaded then return true otherwise false
+     */
+    public boolean isThreaded() { return false; }
+
+    /**
+     * Updates the value of the named event with specific header values.
+     * @param name the name of the requested event.
+     * @param value the new event value.
+     * @param param a hashtalbe specify the name and value of the headers.
+     */
+    public void putEventValueAt(String name, double value, Hashtable param) {
+        HorizonDescription description = _source.getDescription();
+        HorizonSummaryField _valueField = null;
+        if( _source.getDescription() != null && _source.getDescription().size() > 0 ) {
+            _valueField = _source.getSummary().getField( _valueFieldName );
+        }
+
+        if( param != null ){
+
+            ArrayList queryArrayList = new ArrayList(param.size());
+            int i = 0;
+            for (Enumeration e = param.keys() ; e.hasMoreElements() ;) {
+                String keyName = (String)e.nextElement();
+                HorizonField field = description.getField( keyName );
+
+                if( field != null ) {
+                    float val = ((Number)param.get( keyName )).floatValue();
+                    queryArrayList.add(field.createSummary( val, val));
+                }
+            }
+            HorizonSummaryField[] query = new HorizonSummaryField[queryArrayList.size()];
+
+            for (int k=0; k<query.length; k++)
+                query[k] = (HorizonSummaryField) (queryArrayList.get(k));
+
+            HorizonDataSet dataSet = _horizon.getDataSet( query, null );
+            if( dataSet != null && dataSet.size() > 0 ) {
+                dataSet.getMetaData( 0 ).putFieldValue( _valueField, value );
+            }
+            else if(_horizon instanceof SimpleHorizon ){
+                HorizonMetaData meta = new HorizonMetaData( dataSet.size()+1, _source.getDescription().size() );
+                int index = 0;
+
+                for (Enumeration e = param.keys() ; e.hasMoreElements() ;) {
+                    String keyName = (String)e.nextElement();
+                    HorizonField field = description.getField( keyName );
+                    float val = ((Number)param.get( keyName )).floatValue();
+                    meta.putFieldValue( field, val );
+                }
+                meta.putFieldValue( _valueField, value );
+                ((SimpleHorizon)_horizon).addMetaData( meta );
+            }
+        }
+    }
+
+    /**
+     * Saves the event data in memory back to disk.
+     */
+    public void saveEvent() throws Exception {
+        Frame parentFrame = new Frame();
+        String[] eventExtensions = new String[]{".xhz", ".XHZ"};
+        FileFilter eventFilter = new GenericFileFilter( eventExtensions, "Horizon data (*.xhz)" );
+
+        System.out.println("EventSegyReader save to " + _fileName);
+        JFileChooser fc = new JFileChooser();
+        if (_fileName != null) fc.setSelectedFile(new File(_fileName));
+        else if (com.gwsys.viewer3d.util.ViewerUtils.getDataDirectory()!=null)
+          fc.setCurrentDirectory(com.gwsys.viewer3d.util.ViewerUtils.getDataDirectory());
+        fc.addChoosableFileFilter( eventFilter );
+        fc.setDialogTitle( "Save Horizon Data Files or Events" );
+        fc.setMultiSelectionEnabled( false );
+        int fcReturn = fc.showSaveDialog( parentFrame );
+        //fc.approveSelection();
+
+        if (fcReturn == JFileChooser.CANCEL_OPTION) return;
+        File selFile = fc.getSelectedFile();
+        if (selFile == null) throw (new Exception("Null selected file."));
+        if (!selFile.getName().endsWith(".xhz") && !selFile.exists())
+            selFile = new File(selFile.getAbsolutePath() + ".xhz");
+        //System.out.println( "selected file = " + selFile );
+
+        if (selFile.exists()) {
+            int saveApproval = JOptionPane.showConfirmDialog(
+                    parentFrame, selFile.getAbsolutePath() + " already exits. \n" + "Do you want to replace it?",
+                    "Save Horizon as.....", JOptionPane.YES_NO_OPTION );
+
+            if ( saveApproval == JOptionPane.NO_OPTION ) return;
+            if ( !eventFilter.accept( selFile ) ) {
+                throw (new Exception("Bad file name."));
+            }
+        }
+        else {
+            //create a new file if this file does not already exit
+            selFile.createNewFile();
+            if ( !eventFilter.accept( selFile ) ) {
+                //delete the new file if not acceptable by the filter
+                selFile.delete();
+                throw (new Exception("Bad file name."));
+            }
+        }
+        HorizonDataWriter writer =  new HorizonDataWriter();
+        if(_horizon!=null){
+          _horizon.setHorizonParameter(HorizonAttributeBuilder.convertToHorizonParemeters(_cgAttr));
+        }
+        writer.saveDataSource(selFile.getAbsolutePath(), _source);
+        //writer.saveDataSource( _fileName, _source );
+    }
+
+    /**
+     * Saves the event back with bhpio.
+     * @param values  array of values
+     * @param ename  name of th file
+     */
+    public void saveEvent(String ename, double[] values) {
+        throw new java.lang.UnsupportedOperationException(
+                "Method saveEvent(String, double[]) has not been implemented " +
+                "by external.intDataAdapter.EventSegyReader.");
+/*
+        String filename = _fileName;
+        _horizon.setHorizonParameter(HorizonAttributeBuilder.convertToHorizonParemeters(_cgAttr));
+        Horizon horizon = (Horizon)_source.getHorizons().get(0);
+//        if(horizon!=null){
+//          horizon.setHorizonParameter(HorizonAttributeBuilder.convertToHorizonParemeters(_cgAttr));
+//        }
+//        else{
+//          _source.getHorizons().add(_horizon);
+//        }
+        HorizonDescription description = _source.getDescription();
+        HorizonField field = description.getField( _valueFieldName );
+
+        if( field == null )  {
+            System.out.println("IntEventSegyReader.saveData field value is not found : " + _valueFieldName);
+            return;
+        }
+        for( int i=0; i < values.length; i++ ) {
+         if( i < _dataSet.size() ) {
+            _dataSet.getMetaData( i ).putFieldValue( field, values[ i ] );
+          }
+        }
+        HorizonDataWriter writer =  new HorizonDataWriter();
+        try
+        {
+          writer.saveDataSource( _fileName, _source );
+        }
+        catch( java.io.IOException e )
+        {
+          System.out.println( e.getMessage() );
+        }
+*/
+    }
+
+    /**
+     * Process the desired trace.
+     * In the case of event data, this method should not be called
+     * at all. Method getEvent should be used instead to retrieves
+     * the event data.
+     * @param traceId trace unique number
+     * @param sampleRange sample range
+     * @param traceDataOut trace data
+     * @return if data is processed successfully then return <code>true</code>
+     * otherwise <code>false</code>
+     */
+    public boolean process(int traceId, NumberRange sampleRange, TraceData traceDataOut) {
+        System.out.println("You are not suppose to call IntEventSegyReader.process, call getEvent instead");
+        return false;
+    }
+
+    /**
+     * Gets event value form datasourec by  a list of the keys
+     * @param parameters - the table of the keys
+     * @return the value
+     */
+    public float getEventValueAt(String name, java.util.Hashtable parameters )
+    {
+        float val = (float) _source.getNaNValue();
+
+        HorizonSummary summary = _source.getSummary();
+        if (summary==null || summary.size()==0) return val;
+
+        HorizonSummaryField _valueField = summary.getField( _valueFieldName );
+
+        if( parameters != null ){
+            //HorizonSummaryField[] query = new HorizonSummaryField[ parameters.size() ];
+            int[] queryIdentifiers = new int[parameters.size()];
+            float[] queryValues = new float[parameters.size()];
+            HorizonSummaryField hsField = null;
+            int queryIndex = 0;
+            for (Enumeration e = parameters.keys() ; e.hasMoreElements() ;) {
+                String keyName = (String)e.nextElement();
+                hsField = summary.getField( keyName );
+                if( hsField != null ) {
+                    queryIdentifiers[queryIndex] = (hsField.getIdentifier());
+                    queryValues[queryIndex] = ((Number)parameters.get( keyName )).floatValue();
+                    if (queryValues[queryIndex]<hsField.getMin() ||
+                        queryValues[queryIndex]>hsField.getMax()) {
+                        // field found, but value outside the range
+                        return val;
+                    }
+                    queryIndex++;
+                }
+                else {
+                    // some key is not found
+                    return val;
+                }
+            }
+/*
+            HorizonDataSet dataSet = _horizon.getDataSet( query, null );
+
+            if( dataSet!=null && dataSet.size()>0 ) {
+                val = ((Number)(((HorizonMetaData)dataSet.iterator().next()).
+                                getField(_valueField))).floatValue();
+
+//                List list = dataSet.getValues( _valueField );
+//                if( list != null && list.size() > 0) {
+//                    val = ((Number)list.get(0)).floatValue();
+//                }
+            }
+*/
+            HorizonMetaData meta = null;
+            HorizonDataSet wholeHorizon = _horizon.getDataSet(null, null);
+            double kvalue;
+            for (int j=0; j < wholeHorizon.size(); j++) {
+                meta = wholeHorizon.getMetaData(j);
+                if (meta != null) {
+                    for (int i=0; i<queryIdentifiers.length; i++) {
+                        kvalue = meta.getField(queryIdentifiers[i]).doubleValue();
+                        if (kvalue != queryValues[i]) break;
+                        if (i == queryIdentifiers.length-1) {
+                            // all matches
+                            val = meta.getField(_valueField).floatValue();
+                            return val;
+                        }
+                    }
+                }
+            }
+        }
+        return val;
+    }
+    /**
+     * Retrieves the event data.
+     * @param name event name.
+     * @return event data values in a float array.
+     */
+    public float[] getEvent(String name) {
+        System.out.println("intDataAdapter.EventSegyReader.getEvent(name) is called.");
+
+        float[] eventArray = null;
+        if( _dataSet != null ) {
+
+          HorizonSummaryField field = _source.getSummary().getField( _valueFieldName );
+
+          List values = _dataSet.getValues( field );
+
+          if( values != null && values.size() > 0 ) {
+
+            eventArray = new float[ values.size() ];
+            for(int i= 0; i < values.size(); ++ i ) {
+               eventArray[ i ] = ((Number)values.get(i)).floatValue();
+            }
+          }
+        }
+
+        return eventArray;
+    }
+
+    /**
+     * Gets trace meta data
+     * @param traceId  traceId
+     * @return the tarce meta data
+     */
+    public TraceHeader getTraceMetaData( int traceId ) {
+        if (traceId < 0 || _dataSet == null ) return null;
+
+        if (_metaData != null) {
+            if ( traceId >= _metaData.getNumberOfTraces() ) return null;
+        }
+
+        HorizonMetaData meta = _dataSet.getMetaData( traceId );
+
+        if ( meta  != null) {
+            cgHeaderFormat headerFormat = (cgHeaderFormat)
+                                  (_segyFormat.getTraceHeaderFormats().elementAt(0));
+
+            TraceHeader traceMetaData = new TraceHeader( traceId );
+
+            Hashtable dataValues = traceMetaData.getDataValues();
+            Iterator it = _source.getDescription().iterator();
+            while( it.hasNext() )
+            {
+                HorizonField field = (HorizonField)it.next();
+                dataValues.put( new Integer( field.getIdentifier() ), meta.getField(field) );
+            }
+
+        return traceMetaData;
+      }
+      return null;
+    }
+
+    /**
+     * Retrieves the limits of the seismic data in model coordinates</p>
+     *
+     * Across the x-axis, model limits are given in terms of trace IDs.
+     * Trace IDs start at 0 and increase in value sequentially.</p>
+     *
+     * Across the y-axis, model limits are given in terms of samples.
+     * Samples start at 0, and increase in value sequentially.</p>
+     *
+     * @return the limits of the seismic data in model coordinates.
+     */
+     public Bound2D getModelLimits(){ return _modelLimits; }
+
+    /**
+     * Gets seismic meta data
+     * @return seismic meta data
+     */
+    public SeismicMetaData getMetaData() {
+      return _metaData;
+    }
+
+    /**
+    * Retrieves the general description of seismic data format.</p>
+    *
+    * @return the general description of seismic data format
+    */
+     public SeismicFormat getDataFormat(){
+         return _segyFormat;
+      }
+}

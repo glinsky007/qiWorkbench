@@ -1,0 +1,5 @@
+#Thu Oct 04 13:38:35 CDT 2007
+build.number=20071004-1338
+needs.restart=true
+component.name=ampExt.jar
+jre.required=1.5.0

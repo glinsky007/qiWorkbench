@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--DOCTYPE geoDataRecord PUBLIC "-//BHP Billiton Petroleum//DTD GEODATARECORD 1.0//EN" "http://www.qiworkbench.org/DTDs/GeoDataRecord-1.0.dtd"-->
+<geoDataRecord version="1.0">
+    <dataRecord name="SEGYrev0_BinaryHeader" instances ="1">
+        <!-- Reference to defining data format -->
+        <dataFormatDef>SEGYrev0_Format.xml</dataFormatDef>
+        
+        <description>
+            Information common to the seismic data in the trace blocks.
+        </description>
+        
+        <data>
+            <description>
+                Common seismic trace information.
+            </description>
+            
+            <type>byte[]</type>
+            <capacity>400</capacity>
+            <offset>0</offset>  <!-- base address -->
+        
+            <fields>
+                <field actualName="BH1-4">
+                    <description>Job identification number</description>
+                    <recommend>no</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>0</offset>
+                    <length>4</length>
+                </field>
+    
+                <field actualName="BH5-8">
+                    <description>Line number</description>
+                    <recommend>yes</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>4</offset>
+                    <length>4</length>
+                </field>
+    
+                <field actualName="BH9-12">
+                    <description>Reel number</description>
+                    <recommend>yes</recommend>
+                    <genericType>int</genericType>
+                    <implType>java.lang.Integer</implType>
+                    <offset>8</offset>
+                    <length>4</length>
+                </field>
+    
+                <field actualName="BH13-14">
+                    <description>Number of data traces per record</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>12</offset>
+                    <length>2</length>
+                </field>
+    
+                <field  actualName="BH15-16">
+                    <description>Number of auxiliary traces per record</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>14</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH17-18" units="microseconds">
+                    <description>Sample interval (for this reel of data)</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>16</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH19-20" units="microseconds">
+                    <description>Sample interval (for original field recording)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>18</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH21-22">
+                    <description>Number of samples per data trace (for this reel of data)</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>20</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH23-24">
+                    <description>Number of samples per data trace (for original field recording)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>22</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH25-26">
+                    <description>Data sample format code</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>24</offset>
+                    <length>2</length>
+                </field>
+    
+                <field actualName="BH27-28">
+                    <description>CDP fold (expected number of data traces per CDP ensemble)</description>
+                    <recommend>yes</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>26</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH29-30">
+                    <description>Trace sorting code</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>28</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH31-32">
+                    <description>Vertical sum code</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>30</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH33-34">
+                    <description>Sweep frequency at start</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>32</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH35-36">
+                    <description>Sweep frequency at end</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>34</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH37-38" units="milliseconds">
+                    <description>Sweep length (msec)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>36</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH39-40">
+                    <description>Sweep type code</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>38</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH41-42">
+                    <description>Trace number of sweep channel</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>40</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH43-44" units="milliseconds">
+                    <description>Sweep trace taper length in msec at start if tapered (the taper starts at zero time and is effective for this length)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>42</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH45-46">
+                    <description>Sweep trace taper length in msec at end if tapered (the ending taper starts at sweep length minus the taper length at end)</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>44</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH47-48">
+                    <description>Taper type</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>46</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH49-50">
+                    <description>Correlated data traces</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>48</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH51-52">
+                    <description>Binary gain recovered</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>50</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH53-54">
+                    <description>Amplitude recovery method</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>52</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH55-56">
+                    <description>Measurement system</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>54</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH57-58">
+                    <description>Impulse signal polarity</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>56</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH59-60">
+                    <description>Vibratory polarity code</description>
+                    <recommend>no</recommend>
+                    <genericType>short</genericType>
+                    <implType>java.lang.Short</implType>
+                    <offset>58</offset>
+                    <length>2</length>
+                </field>
+                
+                <field actualName="BH61-400">
+                    <description>Unassigned - for optional information</description>
+                    <genericType>byte[]</genericType>
+                    <implType>java.lang.Array</implType>
+                    <capacity>340</capacity>
+                    <offset>60</offset>
+                    <length>1</length>
+                </field>
+            </fields>
+       </data>
+    </dataRecord>
+</geoDataRecord>

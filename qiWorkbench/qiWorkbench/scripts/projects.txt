@@ -1,0 +1,17 @@
+AmpExt
+DeliveryLite
+WaveletDecomp
+XmlEditor
+bhpViewer
+bhpsuIOlib
+geographics
+geoio
+gw2Dlib
+gwSeismicLib
+lmServices
+qiDataConverter
+qiProjectManager
+qiViewer
+qiWb
+qiwbBuilder
+SpectralDecomp

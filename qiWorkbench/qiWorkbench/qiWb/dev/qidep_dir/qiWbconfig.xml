@@ -1,0 +1,11 @@
+<configuration>
+	<DISTRIBUTION qiwbpath="/app/qi/qiWorkbench" qicomppath="/app/qi/qiWorkbench/qiComponents" />
+	<PUC pucurl="http://localhost:8080" componentpath="/qiComponents/" />
+        <STATS statsurl="http://houu8572.pethou.bhp.com.au:8080" statspath="/app/qi/usageStats"/>
+	<UPDATE_CENTERS>
+		<!-- <UPDATE_CENTER updatecenter="http://houu8573.pethou.bhp.com.au:8080" componentpath="/NewComponents/" /> -->
+	</UPDATE_CENTERS>
+ 	<RUNTIME_TOMCATS>
+ 		<RUNTIME_TOMCAT tomcaturl="http://localhost:8080" />
+ 	</RUNTIME_TOMCATS>
+</configuration>

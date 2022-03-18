@@ -1,0 +1,79 @@
+#!/bin/sh
+source ~/.bashrc
+alias rm="rm -f"
+#set -x
+PATH=${PATH}:${SGE_O_PATH}
+
+# Parameters specified in the qiProject
+# qiSpace containing one or more projects
+export QISPACE="<QI_SPACE>"
+# location of project relative to $QISPACE
+export QIPROJECT="<QI_PROJECT_LOCATION>"
+# location of datasets relative to $QISPACE/$QIPROJECT
+export QIDATASETS="<QI_DATASETS>"
+# location of xml directory relative to $QISPACE/$QIPROJECT
+
+project_directory=$QISPACE/$QIPROJECT
+ep=<EP>
+cdp=<CDP>
+output_file_name=<OUTPUT_BASENAME>
+type=<RUN_TYPE>
+property_1=<PROPERTY_1>
+layer_1=<LAYER_1>
+stack_type=<STACK_TYPE>
+
+cd ${project_directory}
+
+ # OUTPUT STATISTICS
+
+echo  mean_${type}_${stack_type}_${property_1}_${layer_1}
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --mean ${property_1} ${layer_1} \
+| cat
+
+echo  -------------------------
+
+echo  stddev_${type}_${stack_type}_${property_1}_${layer_1}
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --stddev ${property_1} ${layer_1} \
+| cat
+
+echo  -------------------------
+
+echo  P10_${type}_${stack_type}_${property_1}_${layer_1}
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --quantile ${property_1} ${layer_1} 10 \
+| cat
+
+echo  -------------------------
+
+echo  P50_${type}_${stack_type}_${property_1}_${layer_1}
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --quantile ${property_1} ${layer_1} 50 \
+| cat
+
+echo  -------------------------
+
+echo  P90_${type}_${stack_type}_${property_1}_${layer_1}
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --quantile ${property_1} ${layer_1} 90 \
+| cat
+
+echo  -------------------------
+
+ # PLOT HISTOGRAM
+
+bhpread endian=1 keys=ep,cdp,mark keylist=${ep}:${cdp}:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+| deliveryAnalyser --histogram ${property_1} ${layer_1} \
+| graph -TX -C --x-label ${type}_${property_1}_${layer_1} --y-label frequency
+
+#bhpread endian=1 keys=ep,cdp,mark keylist=*:*:* pathlist=${QIDATASETS}/${output_file_name}_${type}_${stack_type}_realizations.dat filename=${output_file_name}_${type}_${stack_type}_realizations \
+#| deliveryAnalyser -p-ascii ${property_1} ${layer_1} \
+#| desc -h -f \
+#| awk 'NR>1{print $1,$2}' \
+#| graph -TX -C --x-label ${type}_${property_1}_${layer_1} --y-label frequency

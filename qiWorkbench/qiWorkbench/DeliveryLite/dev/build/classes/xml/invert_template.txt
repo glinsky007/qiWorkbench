@@ -1,0 +1,58 @@
+#!/bin/bash
+source ~/.bashrc
+alias rm="rm -f"
+alias cp=cp
+
+#NOTE: It is assumed BHP_SU and SU are on the end-users PATH
+
+# Parameters specified in the qiProject
+# qiSpace containing one or more projects
+export QISPACE="<QISPACE>"
+# location of project relative to $QISPACE
+export QIPROJECT="<PROJECT_DIR>"
+
+model_dir=<MODEL_DIR>
+xml_model=<XML_MODEL>
+inv_out_dir=<INV_OUT_DIR>
+file_wavelet=<WAVELET_FILEPATH>
+num_runs=<NUM_RUNS>
+prior_real=<NAME_PRIOR_REAL>
+post_real=<NAME_POST_REAL>
+ep=<MIN_CDP>
+cdp=<MIN_EP>
+tmin=<START_TIME>
+tmax=<END_TIME>
+file_near_stack=<NEAR_STACK_FILEPATH>
+file_far_stack=<FAR_STACK_FILEPATH>
+
+process_id=$$
+
+echo "project_dir=" $QISPACE/$QIPROJECT
+echo "model_dir=" $QISPACE/$QIPROJECT/${model_dir}
+echo "xml_model=" ${xml_model}
+echo "file_near_stack=" ${file_near_stack}
+echo "file_far_stack=" ${file_far_stack}
+echo "file_wavelet=" ${file_wavelet}
+echo "num_runs=" ${num_runs}
+echo "prior_realizations=" ${prior_real}
+echo "post_realizations=" ${post_real}
+echo "tmin=" ${tmin}
+echo "tmax=" ${tmax}
+
+dirname=`pwd`
+echo "$0 running from ${dirname}"
+cd $QISPACE/$QIPROJECT
+echo "pwd=" `pwd`
+
+echo "Run Prior Realization"
+cp ${file_wavelet} realizations.su
+delivery --BHPcommand properties.txt -PD -IS -v 3 -RWS -N ${num_runs} --Raftery-auto-decimation ${model_dir}/${xml_model}
+cp realizations.su ${inv_out_dir}/${prior_real}.su
+cp properties.txt  ${inv_out_dir}/${prior_real}.txt
+
+echo "Run Post Realization"
+delivery --BHPcommand properties.txt -PD -v 3 -RWS -N ${num_runs} --Raftery-auto-decimation ${model_dir}/${xml_model}
+cp realizations.su ${inv_out_dir}/${post_real}.su
+cp properties.txt  ${inv_out_dir}/${post_real}.txt
+
+

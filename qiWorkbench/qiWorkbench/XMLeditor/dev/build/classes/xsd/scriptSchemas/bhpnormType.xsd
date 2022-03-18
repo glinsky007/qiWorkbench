@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="bhpnormType">
+    <xsd:all>
+      <xsd:element name="verbose" type="bitBoolType" minOccurs="0" default="0"/>
+      <xsd:element name="avg" type="subbable_anyURI" minOccurs="1" default=""/>
+      <xsd:element name="nx" type="subbable_integer" minOccurs="1" default="15"/>
+      <xsd:element name="gamma" type="subbable_float" minOccurs="0" default="15"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

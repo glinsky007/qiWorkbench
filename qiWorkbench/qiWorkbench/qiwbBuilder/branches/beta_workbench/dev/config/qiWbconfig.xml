@@ -1,0 +1,14 @@
+<configuration>
+	<DISTRIBUTION qiwbpath="/app/qi/qiWorkbench" qicomppath="/app/qi/qiWorkbench/qiComponents" />
+	<PUC pucurl="http://houu8591:8080" componentpath="/qiComponents/" />
+	<UPDATE_CENTERS>
+		<!-- <UPDATE_CENTER updatecenter="http://houu8573.pethou.bhp.com.au:8080" componentpath="/NewComponents/" /> -->
+	</UPDATE_CENTERS>
+ 	<RUNTIME_TOMCATS>
+ 		<RUNTIME_TOMCAT tomcaturl="http://houu8591.pethou.bhp.com.au:8080" />
+ 		<RUNTIME_TOMCAT tomcaturl="http://houu8573.pethou.bhp.com.au:8080" />
+ 		<RUNTIME_TOMCAT tomcaturl="http://houu8572.pethou.bhp.com.au:8080" />
+ 		<RUNTIME_TOMCAT tomcaturl="http://houu8578.pethou.bhp.com.au:8080" />
+ 		<RUNTIME_TOMCAT tomcaturl="http://AAD88631.americas.ent.bhpbilliton.net:8080" />
+ 	</RUNTIME_TOMCATS>
+</configuration>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+<!DOCTYPE index
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/index_1_0.dtd">
+
+<index version="1.0">
+    <indexitem text="Introduction" target="introhtml"/>
+	
+    <indexitem text="Open New LogViewer Window ..." target="NewLogWinOption"/>
+    <indexitem text="Load Data ..." target="LoadDataOption"/>
+    <indexitem text="Save Project ..." target="SaveProjectOption"/>
+    <indexitem text="Load Project ..." target="LoadProjectOption"/>
+    
+    <indexitem text="Edit Curve" target="EditCurveOption"/>    
+    <indexitem text="Edit Track" target="EditTrackOption"/>    
+    <indexitem text="Edit Marker" target="EditMarkerOption"/>    
+
+    <indexitem text="Zoom In" target="ZoomInOption"/>        
+    <indexitem text="Zoom Out" target="ZoomOutOption"/>    
+    <indexitem text="Vertical Axis" target="VerticalAxisOption"/>        
+   
+    <indexitem text="Create Track" target="CreateTrackOption"/>
+    <indexitem text="Create Fill Cable" target="CreateFillOption"/>    
+    <indexitem text="Create Lithology Cable" target="CreateLithOption"/>    
+    <indexitem text="Create Mean / P 105090" target="CreateMeanOption"/>        
+    
+    
+</index>
+

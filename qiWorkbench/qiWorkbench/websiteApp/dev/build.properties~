@@ -1,0 +1,18 @@
+# Ant properties for building website app, websiteApp
+
+# Tomcat installation base directory
+tomcat.dir=/usr/local/apache-tomcat-5.5.17
+appserver.home=${tomcat.dir}
+
+# Tomcat installation base directory
+deploy.path=${tomcat.dir}/webapps
+
+# The directory containing Tomcat's JAR files
+tomcat.lib.dir = ${tomcat.dir}/common/lib
+
+# The directory containing the startup and shutdown scripts
+tomcat.script.dir = ${tomcat.dir}/bin
+
+tomcat.manager.url=http://localhost:8080/manager
+tomcat.manager.username=admin
+tomcat.manager.password=tomcat

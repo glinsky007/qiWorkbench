@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE web-app 
+
+  PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN" 
+  "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+
+  <display-name>BHP Billiton qiWorkbench Application</display-name>
+
+  <servlet>
+    <servlet-name>ServletDispatcher</servlet-name>
+    <servlet-class>com.bhpb.qiworkbench.server.ServletDispatcher</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <servlet>
+    <servlet-name>GenModuleHistogram</servlet-name>
+    <servlet-class>com.bhpb.qiworkbench.server.usageCharts.GenModuleHistogram</servlet-class>
+  </servlet>
+  
+  <servlet>
+    <servlet-name>GenModuleTrends</servlet-name>
+    <servlet-class>com.bhpb.qiworkbench.server.usageCharts.GenModuleTrends</servlet-class>
+  </servlet>
+
+  <!-- Standard Action Servlet Configuration (with debugging) -->
+
+<!--
+
+  <servlet>
+    <servlet-name>action</servlet-name>
+    <servlet-class>org.apache.struts.action.ActionServlet</servlet-class>
+
+    <init-param>
+      <param-name>config</param-name>
+      <param-value>/WEB-INF/struts-config.xml</param-value>
+    </init-param>
+
+    <init-param>
+      <param-name>debug</param-name>
+      <param-value>3</param-value>
+    </init-param>
+
+    <init-param>
+      <param-name>detail</param-name>
+      <param-value>3</param-value>
+    </init-param>
+    
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+-->
+
+  <session-config>
+    <session-timeout>
+       30
+    </session-timeout>
+  </session-config> 
+
+  <!-- Standard Action Servlet Mapping -->
+
+<!--
+
+  <servlet-mapping>
+    <servlet-name>action</servlet-name>
+    <url-pattern>*.do</url-pattern>
+  </servlet-mapping>
+
+-->
+
+  <servlet-mapping>
+    <servlet-name>ServletDispatcher</servlet-name>
+    <url-pattern>/ServletDispatcher</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>GenModuleHistogram</servlet-name>
+    <url-pattern>/GenModuleHistogram</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>GenModuleTrends</servlet-name>
+    <url-pattern>/GenModuleTrends</url-pattern>
+  </servlet-mapping>
+
+
+  <!-- The Usual Welcome File List -->
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <!-- struts taglibs: html, logic, bean -->
+  <taglib>
+      <taglib-uri>/struts-html</taglib-uri>
+      <taglib-location>/WEB-INF/tld/struts-html.tld</taglib-location>
+  </taglib>
+
+</web-app>

@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+
+<DataAdapterConfig>
+
+    <DataAdapter adapterName="BHP-SU" enableFlag="true" mapEnabled="true" localChooser="com.bhpBilliton.viewer2d.dataAdapter.bhpsu.SeismicChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.bhpsu.SeismicChooser">
+    </DataAdapter>
+
+    <DataAdapter adapterName="OpenSpirit" enableFlag="false" mapEnabled="false" localChooser="com.bhpBilliton.viewer2d.dataAdapter.OspDataChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.osp.OspRemoteDataChooser">
+    </DataAdapter>
+
+    <!-- fix for bhpViewer-24: disable Indexed-Segy in new Xsec, new Map and new Layer menus -->
+    <DataAdapter adapterName="Indexed-Segy" enableFlag="false" mapEnabled="true" localChooser="com.bhpBilliton.viewer2d.dataAdapter.IndexedSegyChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.IndexedSegyChooser">
+    </DataAdapter>
+
+    <DataAdapter adapterName="XML-Horizon" enableFlag="false" mapEnabled="false" localChooser="com.bhpBilliton.viewer2d.dataAdapter.XmlHorizonChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.RemoteXmlHorizonChooser">
+    </DataAdapter>
+
+    <!-- fix for bhpViewer-24: disable Segy in new Xsec, new Map and new Layer menus -->
+    <DataAdapter adapterName="Segy" enableFlag="false" mapEnabled="false" localChooser="com.bhpBilliton.viewer2d.dataAdapter.SegyChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.SegyChooser">
+    </DataAdapter>
+
+    <DataAdapter adapterName="WellLog" enableFlag="false" mapEnabled="false" localChooser="com.bhpBilliton.viewer2d.dataAdapter.las.WellLogChooser" remoteChooser="com.bhpBilliton.viewer2d.dataAdapter.las.RemoteWellLogChooser">
+    </DataAdapter>
+
+</DataAdapterConfig>

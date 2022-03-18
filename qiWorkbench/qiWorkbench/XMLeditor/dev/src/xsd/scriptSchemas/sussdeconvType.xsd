@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+
+  <xsd:complexType name="sussdeconvType">
+    <xsd:all>
+      <xsd:element name="verbose" minOccurs="0" type="bitBoolType" default="1"/>
+      <xsd:element name="FN" type="subbable_integer" minOccurs="0" default="1"/>
+      <xsd:element name="sudata" type="subbable_anyURI" minOccurs="0" default=""/>
+      <xsd:element name="suwav" type="subbable_anyURI" minOccurs="1" default=""/>
+      <xsd:element name="dt" type="subbable_float" minOccurs="0" default="0.004"/>
+      <xsd:element name="p" type="subbable_float" minOccurs="0" default="1."/>
+      <xsd:element name="lambda" type="subbable_float" minOccurs="1" default=""/>
+      <xsd:element name="nbiter" type="subbable_integer" minOccurs="0" default="150"/>
+    </xsd:all>
+  </xsd:complexType>
+</xsd:schema>

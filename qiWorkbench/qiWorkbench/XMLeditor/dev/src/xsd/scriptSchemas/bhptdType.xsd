@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  
+  <xsd:include schemaLocation="bhpcommon.xsd"/>
+  
+  <xsd:complexType name="bhptdType">
+    <xsd:all>
+      <xsd:element name="verbose" minOccurs="0" type="bitBoolType" default="0"/>
+      <xsd:element name="velfile" minOccurs="0" type="subbable_anyURI" default="vels"/>
+      <xsd:element name="pathlist" minOccurs="0" type="subbable_anyURI" default="vels.dat"/>
+      <xsd:element name="type" minOccurs="0" default="time-depth">
+        <xsd:complexType>
+          <xsd:simpleContent>
+            <xsd:restriction base="subbable_string">
+              <xsd:enumeration value="time-depth"/>
+              <xsd:enumeration value="depth-time"/>
+            </xsd:restriction>
+          </xsd:simpleContent>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ntout" minOccurs="0" type="subbable_integer" default="0"/>
+      <xsd:element name="dt" minOccurs="0" type="subbable_float" default="0.004"/>
+      <xsd:element name="dz" minOccurs="0" type="subbable_float" default="20.0"/>
+    </xsd:all>
+  </xsd:complexType> 
+</xsd:schema>

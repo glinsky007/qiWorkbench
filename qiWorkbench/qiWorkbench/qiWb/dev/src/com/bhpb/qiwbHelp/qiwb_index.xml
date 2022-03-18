@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='ISO-8859-1'  ?>
+
+<!DOCTYPE index
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/index_2_0.dtd">
+
+<index version="2.0">
+
+   <indexitem text="Components Explorer" target="overview.concepts.compExplorer"/>
+
+   <indexitem text="Components menu" target="menus.qicomps"/>
+   
+   <indexitem text="Data Explorer" target="overview.concepts.dataExplorer"/>
+   
+   <indexitem text="dialogs">
+        <indexitem text="Preferences" target="prefs.dialog"/>
+        <indexitem text="Project Selector" target=""/>
+   </indexitem>
+   
+   <indexitem text="help" target="qiwb.intro"/>
+   
+   <indexitem text="Help menu" target="menus.help"/>
+   
+   <indexitem text="launching">
+        <indexitem text="qiComponent, explorer" target=""/>
+        <indexitem text="qiComponent, menu" target=""/>
+        <indexitem text="qiWorkbench" target=""/>
+   </indexitem>
+   
+   <indexitem text="menus">
+        <indexitem text="Components" target="menus.qicomps"/>
+        <indexitem text="Help" target="menus.help"/>
+        <indexitem text="Service" target="menus.service"/>
+        <indexitem text="Workbench" target="menus.workbench"/>
+   </indexitem>
+   
+   <indexitem text="Preferences">
+        <indexitem text="dialog" target="prefs.dialog"/>
+        <indexitem text="managing servers" target="prefs.server"/>
+        <indexitem text="managing projects" target="prefs.qispace"/>
+        <indexitem text="managing savesets" target="prefs.saveset"/>
+   </indexitem>
+   
+   <indexitem text="Project Selector">
+        <indexitem text="dialog" target="selector.dialog"/>
+        <indexitem text="selecting a qiProject" target="selector.project"/>
+        <indexitem text="selecting a saveset" target="selector.saveset"/>
+        <indexitem text="selecting a runtime server" target="selector.server"/>
+   </indexitem>
+   
+   <indexitem text="qiComponent">
+        <indexitem text="active versus inactive" target="overview.concepts.activeVSinactive">
+        <indexitem text="launching" target="launch.qicomptoc">
+            <indexitem text="via explorer" target="launch.explorer"/>
+            <indexitem text="via menu" target="launch.menu"/>
+        </indexitem>
+        <indexitem text="what is?" target="overview.concepts.whatisQicomp"/>
+   </indexitem>
+   
+   <indexitem text="qiProject">
+        <indexitem text="selecting" target="selector.project"/>
+   </indexitem>
+   
+   <indexitem text="qiProjectManager">
+        <indexitem text="Data Explorer" target="overview.concepts.dataExplorer"/>
+        <indexitem text="what is?" target="overview.concepts.whatisProjMgr"/>
+   </indexitem>
+   
+   <indexitem text="qiSpace">
+        <indexitem text="managing, in Preferences" target="prefs.qispace"/>
+        <indexitem text="selecting" target="selector.project"/>
+        <indexitem text="what is?" target="overview.concepts.whatisQispace"/>
+   </indexitem>
+   
+   <indexitem text="qiWorkbench">
+        <indexitem text="basic concepts" target="overview.concepts"/>
+        <indexitem text="Components Explorer" target="overview.concepts.compExplorer"/>
+        <indexitem text="launching" target="launch.qiwbtoc"/>
+        <indexitem text="launching from browser" target="launch.webpage"/>
+        <indexitem text="software requirements" target="overview.swreqs"/>
+        <indexitem text="what is?" target="overview.concepts.whatisQiwb"/>
+   </indexitem>
+   
+   <indexitem text="quiting">
+        <indexitem text="qiComponent" target="quit.qicomp"/>
+        <indexitem text="qiWorkbench" target="quit.qiwb"/>
+   </indexitem>
+   
+   <indexitem text="runtime server">
+        <indexitem text="local versus remote" target="overview.concepts.localVSremote"/>
+        <indexitem text="managing, in Preferences" target="prefs.server"/>
+        <indexitem text="selecting" target="selector.server"/>
+        <indexitem text="what is?" target="overview.concepts.whatisServer"/>
+   </indexitem>
+   
+   <indexitem text="saveset">
+        <indexitem text="managing, in Preferences" target="prefs.saveset"/>
+        <indexitem text="selecting" target="selector.saveset"/>
+        <indexitem text="what is?" target="overview.concepts.whatisSaveset"/>
+   </indexitem>
+   
+   <indexitem text="screenshots">
+        <indexitem text="Amplitude Extraction" target="image.ampext" presentationtype="javax.help.SecondaryWindow" presentationname="qiwbAmpExt"/>
+        <indexitem text="blank qiWorkbench" target="image.qiwb" presentationtype="javax.help.SecondaryWindow" presentationname="blankQiwb"/>
+        <indexitem text="main Webpage" target="image.webpage" presentationtype="javax.help.SecondaryWindow" presentationname="mainWebpage"/>       
+        <indexitem text="Preferences dialog" target="image.prefs" presentationtype="javax.help.SecondaryWindow" presentationname="prefsDialog"/>
+        <indexitem text="Projext Selector dialog" target="image.selector" presentationtype="javax.help.SecondaryWindow" presentationname="selectorDialog"/> 
+   </indexitem>
+   
+   <indexitem text="Service menu" target="menus.service"/>
+   
+   <indexitem text="software requirements" target="overview.swreqs"/>
+   
+   <indexitem text="state">
+        <indexitem text="concept of" target="state.concepts"/>
+        <indexitem text="exporting" target="state.exporting"/>
+        <indexitem text="importing" target="state.importing"/>
+        <indexitem text="saving" target="state.saving"/>
+        <indexitem text="restoring" target="state.restoring"/>
+   </indexitem>
+   
+   <indexitem text="Update Center">
+        <indexitem text="what is?" target="overview.concepts.whatisPUC"/>
+   </indexitem>
+   
+   <indexitem text="Workbench menu" target="menus.workbench"/>
+
+</index>
+

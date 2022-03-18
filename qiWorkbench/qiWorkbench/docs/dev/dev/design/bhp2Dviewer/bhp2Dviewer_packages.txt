@@ -1,0 +1,45 @@
+Synopsis of qiViewer-related packages
+I) bhp2DViewer 
+aka the qiViewer
+
+Contains
+1. Swing GUI JDesktopPane, JInternalFrames, JDialogs, JPanels etc.
+2. project contains netbeans project files and Matisse forms for editing UI within the Netbeans IDE.
+   This will require rewriting several screens which have been created or edited manually.
+
+Handles
+1. Application logic (how to instantiate data objects, parsing and routing qiWorkbenchMessages
+
+II) geoio
+Contains
+1. Data classes: 
+2. BHP_SU file parsing logic
+
+Does not contain
+1. QiWorkbenchMsg objects or QiWorkbench services.  This package should be fully testable outside of a component, using JUnit.
+
+III) geographics
+Contains
+1. Swing and AWT Components
+
+Handles
+1. rendering logic based on geoio data objects
+
+Does not contain
+1. QiWorkbenchMsg objects or QiWorkbench services. Synchronized components are managed by the bhp2Dviewer when not explicitly backed by the same model class.  This package should be fully testable using FEST and JUnit.
+
+Package Summary
+com.bhpb.geographics : Components, Factories and Interfaces (the GeoGraphics API)
+
+com.bhpb.geographics.model : models which back and are manipulated by the UI (layers, annotations, horizons etc.)  These classes store, map and/or cache data from geoio.  In some cases they are placeholdersr which will be removed when classes are implemented in geoio, or vice-versa.
+
+com.bhpb.geographics.rasterizer : 
+1. converts geoio Objects into raster graphics which can be manipulated using renderer framework.
+2. renders horizons
+3. renders text markup
+4. renders cursor
+
+com.bhpb.geographics.renderer : framework which transforms, combines and (optionally) caches raster graphics
+1. loading, flushing and caching data from geoio objects
+2. affine transformations
+3. coordinate system manipulation

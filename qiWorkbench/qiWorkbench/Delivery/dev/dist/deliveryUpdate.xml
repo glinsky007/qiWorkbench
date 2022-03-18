@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component timestamp="20080908-2107" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.delivery.DeliveryPlugin">
+   <manifest QiWorkbench-Component="delivery.jar" QiWorkbench-Component-Name="delivery" QiWorkbench-Component-Specification-Version="1.0" QiWorkbench-Component-Workbench-Version-Dependencies="1.2" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Single-trace Delivery." QiWorkbench-Component-Component-Dependencies="jaxb-api.jar,jaxb-impl.jar,jsr173_1.0_api.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+   ]]>
+   </license>
+</component>
