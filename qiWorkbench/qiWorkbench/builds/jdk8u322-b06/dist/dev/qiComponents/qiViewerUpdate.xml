@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component timestamp="20220322-2008" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.qiviewer.ViewerAgent">
+   <manifest QiWorkbench-Component="qiViewer.jar" QiWorkbench-Component-Name="qiViewer" QiWorkbench-Component-Specification-Version="1.0" QiWorkbench-Component-Workbench-Version-Dependencies="1.4" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external viewer agent" QiWorkbench-Component-Short-Description="new 2D Seismic viewer." QiWorkbench-Component-Component-Dependencies="geoGraphicsLib.jar,commons-lang-2.4.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+      qiViewer - a 2D seismic viewer
+      
+      This program module Copyright (C) BHP Billiton 2008-2009
+      
+      bhpViewer comes with ABSOLUTELY NO WARRANTY.
+      
+      This is free software, and you are welcome to redistribute it under certain
+      conditions.
+      
+      =========== Additional license details =============
+      
+      This program is distributed in the hope that it will be useful, but WITHOUT ANY
+      WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+      PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+      
+      The GPL v2 license is included in the same directory as this file, namely,
+      GPLv2License.txt.
+      
+      You should have received a copy of the GNU General Public License along with
+      this program; if not, write to the Free Software Foundation, Inc.,
+      51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+      
+      To contact BHP Billiton about this software you can e-mail info@qiworkbench.org
+      or visit http://qiworkbench.org to learn more.
+   ]]>
+   </license>
+</component>

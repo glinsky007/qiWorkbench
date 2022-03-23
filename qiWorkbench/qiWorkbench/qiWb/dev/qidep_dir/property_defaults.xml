@@ -1,3 +1,5 @@
+<!-- This file goes to ../../qiWB/dev/qidep_dir/property_defaults.xml    JE FIELD 3/22/2022 -->
+<!-- the important changes are the jvm.source and jvm.target  versions -->
 <!-- Property defaults used by qiwbBuilder scripts -->
 <!-- 
      tag.name any tag name valid for all qiWb projects, default is 'dev'
@@ -51,7 +53,7 @@
         <echo>property jvm.source is not set, defaulting to '1.5'</echo>
 	<!-- JE FIELD changed jvm.source to 13 -->
 	<!-- <property name="jvm.source" value="1.5" /> -->
-        <property name="jvm.source" value="13" />
+        <property name="jvm.source" value="8" />
       </else>
     </if>
 
@@ -66,7 +68,7 @@
         <echo>property jvm.target is not set, defaulting to '1.5'</echo>
 	<!-- JE FIELD changed jvm.target to 13 -->
 	<!-- <property name="jvm.target" value="1.5" /> -->
-        <property name="jvm.target" value="13" />
+        <property name="jvm.target" value="8" />
       </else>
     </if>
 

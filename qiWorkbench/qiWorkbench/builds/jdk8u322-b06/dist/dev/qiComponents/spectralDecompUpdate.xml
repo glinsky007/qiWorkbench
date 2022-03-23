@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component timestamp="20220322-2008" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.SpectralDecomposition.WaveletDecompPlugin">
+   <manifest QiWorkbench-Component="spectralDecomp.jar" QiWorkbench-Component-Name="spectralDecomp" QiWorkbench-Component-Specification-Version="1.0" QiWorkbench-Component-Workbench-Version-Dependencies="1.4" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="A continuous time-frequency analysis technique that computes frequency spectrum for each time sample of a seismic trace. Mainly used to estimate bed thickness and lithofacies." QiWorkbench-Component-JNI-Dependencies="lmJNIBridge.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+   ]]>
+   </license>
+</component>
