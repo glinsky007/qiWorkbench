@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component timestamp="20220323-0850" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.qiDataConverter.QiDataConverterPlugin">
+   <manifest QiWorkbench-Component="qiDataConverter.jar" QiWorkbench-Component-Name="qiDataConverter" QiWorkbench-Component-Specification-Version="1.1" QiWorkbench-Component-Workbench-Version-Dependencies="1.4" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Data conversion program between Landmark, SEGY and BHP-SU" QiWorkbench-Component-JNI-Dependencies="lmJNIBridge.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
+   <license name="">
+      <![CDATA[
+      qiDataConverter - Convert seismic/horizon data between BHP-SU and other data
+      formats such as SEGY, Landmark, SU.
+      
+      Copyright (C) 2007-2009 BHP Billiton Petroleum
+      qiDataConverter comes with ABSOLUTELY NO WARRANTY.
+      
+      This program is free software, and you are welcome to redistribute it under
+      certain conditions. The qiDataConverter is licensed under the GNU General Public
+      License Version 2 available at http://www.gnu.org/licenses/gpl.txt.
+      Please refer to the headers of each source code file for more information.
+      
+      To contact BHP Billiton about this software you can e-mail
+      info@qiworkbench.org or visit http://qiworkbench.org to learn more.
+   ]]>
+   </license>
+</component>

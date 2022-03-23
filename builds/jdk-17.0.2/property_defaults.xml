@@ -1,0 +1,88 @@
+<!-- This file goes to ../../qiWB/dev/qidep_dir/property_defaults.xml    JE FIELD 3/22/2022 -->
+<!-- the important changes are the jvm.source and jvm.target  versions -->
+<!-- Property defaults used by qiwbBuilder scripts -->
+<!-- 
+     tag.name any tag name valid for all qiWb projects, default is 'dev'
+     keystore.name any valid keystore located at $QIDEP_DIR, default is 'thawte_houpet'
+     jvm.source any java source version valid for current javac, default is '1.5'
+     jvm.target any jvm target version valid for current javac, default is '1.5'
+ -->
+
+<project name="property_defaults">
+    <description>Defines tarets and variables used to build and test qiComponents but not libraries</description>
+    
+
+
+<target name="loadDefaultProperties">
+    <echo>loading ant property defaults...</echo>
+
+    <echo>Checking property: new.project.version...</echo>
+    <!-- fix for hudson-generated JavaDoc API appearing as ${new.project.version} -->
+    <if>
+      <isset property="new.project.version"/>
+      <then>
+        <echo>property new.project.version is set: ${new.project.version}</echo>
+      </then>
+      <else>
+        <echo>property new.project.version is not set, defaulting to '1.4'</echo>
+        <property name="new.project.version" value="1.4" />
+      </else>
+    </if>
+
+    <echo>Checking property: tag.name...</echo>
+    <!-- fix for inability to build projects independently without setting tag.name property -->
+    <if>
+      <isset property="tag.name"/>
+      <then>
+        <echo>property tag.name is set: ${tag.name}</echo>
+      </then>
+      <else>
+        <echo>property tag.name is not set, defaulting to 'dev'</echo>
+        <property name="tag.name" value="dev" />
+      </else>
+    </if>
+
+    <!-- new property jvm.source defaults to '1.5'.  This property can be set to any value of 'source' allowed by javac. -->
+    <echo>Checking property: jvm.source...</echo>
+    <if>
+      <isset property="jvm.source"/>
+      <then>
+        <echo>property jvm.source is set: ${jvm.source}</echo>
+      </then>
+      <else>
+        <echo>property jvm.source is not set, defaulting to '1.5'</echo>
+	<!-- JE FIELD changed jvm.source to 13 -->
+	<!-- <property name="jvm.source" value="1.5" /> -->
+        <property name="jvm.source" value="17" />
+      </else>
+    </if>
+
+    <!-- new property jvm.target defaults to '1.5'.  This property can be set to any value of 'target' allowed by javac. -->
+    <echo>Checking property: jvm.target...</echo>
+    <if>
+      <isset property="jvm.target"/>
+      <then>
+        <echo>property jvm.target is set: ${jvm.target}</echo>
+      </then>
+      <else>
+        <echo>property jvm.target is not set, defaulting to '1.5'</echo>
+	<!-- JE FIELD changed jvm.target to 13 -->
+	<!-- <property name="jvm.target" value="1.5" /> -->
+        <property name="jvm.target" value="17" />
+      </else>
+    </if>
+
+    <!-- Allows keystore.name to be set from an external script -->
+    <echo>Checking keystore.name propety...</echo>
+    <if>
+      <isset property="keystore.name"/>
+      <then>
+        <echo>property keystore.name is set: ${keystore.name}</echo>
+      </then>
+      <else>
+        <property name="keystore.name" value="thawte_houpet" />
+        <echo>property keystore.name is not set, defaulting to '${keystore.name}'</echo>
+      </else>
+    </if>
+</target>
+</project>

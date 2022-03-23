@@ -1,0 +1,51 @@
+The property_defaults.xml file that appears in each build directory
+is different for the different builds. It needs to be installed
+in the ../qiWb/dev/qidep_dir directory before building.
+
+To build starting from the repo root directory
+
+	# make sure you've got your property_defaults.xml file set up right
+	# make sure that you've got the proper certificate in the .keystore file (jfkey/xyzzy2 ?)
+	# make sure QIDEP_DIR is set to ...<full path from root>/qiWb/dev/qidep_dir
+	cd ../qiwbBuilder/dev
+	ant clean
+	ant
+
+	# NOTE: make sure that your $CATALINA_HOME points to the tomcat directory,
+	# e.g. /usr/share/tomcat, /srv/tomcat or something like it where there is the webapps
+	# directory (or a link to the webapps directory) which the tomcat server
+	# uses.
+	sudo deploy_qi_workbench.sh
+	# if you want to deploy one of the prebuilt binary jars, take a quick look
+	# at the deploy_qi_workbench.sh script and then see that it is just copying
+	# qiComponents directory and qiWorkbench.war into the tomcat/webapps directory.
+
+NOTES:
+
+	There is a lot of trouble with Java Web Start and also a 3rd party library XStream.
+
+  XStream requires reflection access which is no longer allowed in Java after
+JDK 8. QiWorkbench is using an older version of xstream (xstream-1.3.jar) and
+so the source code seems not to be available. Our jar was built back in 2009.
+In any event, it is possible to override that using the --add-exports and
+--add-opens commands. Unfortunately, this also requires using these commands in
+the Tomcat startup java command line. These options can be added into the
+tomcat.conf file which is in /etc/tomcat using the CATALINA_OPTS environment
+variable. Note that you may also require that tomcat is running with the same (or better)
+Java version as your build of qiWorkbench. The CATALINA_OPTS might be something like:
+	CATALINA_OPTS=--illegal-access=permit \
+	 --add-opens=java.base/java.util=ALL-UNNAMED,java.desktop \
+	 --add-opens=java.base/java.text=ALL-UNNAMED,java.desktop \
+	 --add-opens=java.desktop/java.awt.font=ALL-UNNAMED,java.desktop
+I still haven't experimented with all the add-opens which are required. But, these three seem to do the trick
+along with the very long and cryptic launch line:
+
+/usr/java/jdk-17.0.2/bin/java --illegal-access=permit -Xbootclasspath/a:/opt/OpenWebStart/openwebstart.jar -Dicedtea-web.bin.location=/opt/OpenWebStart/javaws -Xmx1024m --add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED,java.desktop --add-exports=java.base/jdk.internal.util.jar=ALL-UNNAMED,java.desktop --add-exports=java.base/com.sun.net.ssl.internal.ssl=ALL-UNNAMED,java.desktop --add-reads=java.naming=ALL-UNNAMED,java.desktop --add-exports=java.desktop/sun.awt.X11=ALL-UNNAMED,java.desktop --add-exports=java.desktop/sun.applet=ALL-UNNAMED,java.desktop,jdk.jsobject --add-exports=java.base/sun.security.action=ALL-UNNAMED,java.desktop --add-reads=java.base=ALL-UNNAMED,java.desktop --add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED,java.desktop --add-exports=java.naming/com.sun.jndi.toolkit.url=ALL-UNNAMED,java.desktop --add-exports=java.base/sun.security.util=ALL-UNNAMED,java.desktop --add-reads=java.desktop=ALL-UNNAMED,java.naming --add-exports=java.desktop/sun.awt=ALL-UNNAMED,java.desktop --add-exports=java.base/sun.security.x509=ALL-UNNAMED,java.desktop --add-exports=java.desktop/javax.jnlp=ALL-UNNAMED,java.desktop --add-exports=java.base/sun.security.provider=ALL-UNNAMED,java.desktop --add-exports=java.base/sun.security.validator=ALL-UNNAMED,java.desktop \
+  --add-opens=java.base/java.util=ALL-UNNAMED,java.desktop \
+  --add-opens=java.base/java.text=ALL-UNNAMED,java.desktop \
+  --add-opens=java.desktop/java.awt.font=ALL-UNNAMED,java.desktop \
+net.sourceforge.jnlp.runtime.Boot -Xnofork http://localhost:8080/qiWorkbench/jsp/qiw_httpinvoker_jnlp.jsp?install=false
+
+See this link for more info on add-opens/add-exports/illegal-access permissions :
+https://docs.oracle.com/en/java/javase/16/migrate/migrating-jdk-8-later-jdk-releases.html#GUID-12F945EB-71D6-46AF-8C3D-D354FD0B1781
+
