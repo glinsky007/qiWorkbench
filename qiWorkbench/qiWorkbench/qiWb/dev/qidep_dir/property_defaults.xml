@@ -53,7 +53,7 @@
         <echo>property jvm.source is not set, defaulting to '1.5'</echo>
 	<!-- JE FIELD changed jvm.source to 13 -->
 	<!-- <property name="jvm.source" value="1.5" /> -->
-        <property name="jvm.source" value="8" />
+        <property name="jvm.source" value="13" />
       </else>
     </if>
 
@@ -68,7 +68,7 @@
         <echo>property jvm.target is not set, defaulting to '1.5'</echo>
 	<!-- JE FIELD changed jvm.target to 13 -->
 	<!-- <property name="jvm.target" value="1.5" /> -->
-        <property name="jvm.target" value="8" />
+        <property name="jvm.target" value="13" />
       </else>
     </if>
 
