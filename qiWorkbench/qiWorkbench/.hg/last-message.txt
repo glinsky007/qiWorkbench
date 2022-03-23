@@ -1,1 +1,0 @@
-set to read qiWbconfig.xml from server, not system environment variable.  Still reads from the QIDEF_DIR if it exists (backward compatible).
