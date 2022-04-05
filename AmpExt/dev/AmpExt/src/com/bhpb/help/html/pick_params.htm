@@ -1,0 +1,70 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 11 (filtered)">
+<title>Help on Pick Parameters</title>
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+    {margin:0in;
+    margin-bottom:.0001pt;
+    font-size:12.0pt;
+    font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+    {color:blue;
+    text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+    {color:purple;
+    text-decoration:underline;}
+@page Section1
+    {size:8.5in 11.0in;
+    margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+    {page:Section1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US link=blue vlink=purple>
+
+<div class=Section1>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal><center>
+<b>Help on Horizon Parameters</b></center></p>
+
+<p class=MsoNormal><b>&nbsp;</b></p>
+
+<p class=MsoNormal>Horizon parameters are used to shift the input horizons as
+required, and to define search limits for “snapping” the horizons to the min or
+max value within specified limits. An example for 2 horizons is shown below.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal><img width=583 height=203
+src="pick_params_files/image001.jpg"></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>The first row refers to the top pick and the second to the
+bottom pick. <b>Shift </b>is the amount to shift each pick, in <b>milliseconds</b>.
+For example, if the top pick for a given trace is at 1208 milliseconds, a shift
+of -8 would put it at 1200 milliseconds, and a shift of 12 would put it at 1220
+milliseconds. The columns labeled <b>Search Above </b>and <b>Search Below</b>
+are used during the amplitude extraction process to make final adjustments to
+each pick. These parameters are in <b>samples</b>. For example, for the top
+pick, search above is set to 3 samples and search below is set to 2 samples.
+This means that that a 6-sample window is searched to find the minimum or maximum
+value, depending on the <b>Target Type</b>. If target type is <b>Trough</b>,
+the edges are positive, and the six-sample search is for a maximum. If target
+is <b>Peak</b>, the edge search is for a minimum.</p>
+
+</div>
+
+</body>
+
+</html>

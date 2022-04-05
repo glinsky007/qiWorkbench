@@ -1,0 +1,47 @@
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script
+END
+ScriptHelpTOC.xml
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/ScriptHelpTOC.xml
+END
+ScriptHelpIndex.xml
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/ScriptHelpIndex.xml
+END
+junk.txt
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/junk.txt
+END
+ScriptHelp.hs
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/ScriptHelp.hs
+END
+Map.jhm
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/Map.jhm
+END
+generate_html.txt
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/generate_html.txt
+END
+template.html
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/repos/XmlEditor/!svn/ver/1/dev/src/help/plugins/script/template.html
+END

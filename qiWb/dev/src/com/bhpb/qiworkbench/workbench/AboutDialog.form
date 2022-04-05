@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2"/>
+    <Property name="resizable" type="boolean" value="false"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="ButtonPanel" alignment="1" max="32767" attributes="0"/>
+          <Component id="ComponentIcons" alignment="0" max="32767" attributes="0"/>
+          <Component id="LogoAndText" alignment="0" max="32767" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="1" attributes="0">
+              <Component id="LogoAndText" max="32767" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="ComponentIcons" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="ButtonPanel" min="-2" max="-2" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="ComponentIcons">
+
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" alignment="0" attributes="0">
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="qiWorkbench" min="-2" pref="40" max="-2" attributes="0"/>
+                  <EmptySpace pref="656" max="32767" attributes="0"/>
+              </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" alignment="0" attributes="0">
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="qiWorkbench" min="-2" pref="40" max="-2" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
+              </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JButton" name="qiWorkbench">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="iqworkbench.org"/>
+          </Properties>
+          <Events>
+            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="qiWorkbenchMouseClicked"/>
+          </Events>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_InitCodePre" type="java.lang.String" value="java.net.URL imgURL2 = AboutDialog.class.getResource(&quot;QIW_icon.gif&quot;);&#xa;qiWorkbench.setIcon(new javax.swing.ImageIcon(imgURL2));"/>
+          </AuxValues>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="ButtonPanel">
+
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" alignment="1" attributes="0">
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="compDetailsButton" linkSize="1" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="configDetailsButton" linkSize="1" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace pref="266" max="32767" attributes="0"/>
+                  <Component id="okButton" min="-2" pref="74" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+              </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" alignment="1" attributes="0">
+                  <EmptySpace max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="okButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="compDetailsButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="configDetailsButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+              </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JButton" name="okButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="OK"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="okButtonActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="compDetailsButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Component Details"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="compDetailsButtonActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="configDetailsButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Configuration Details"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="configDetailsButtonActionPerformed"/>
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="LogoAndText">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+        </Property>
+      </Properties>
+
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" attributes="0">
+                  <Component id="logoLabel" min="-2" pref="192" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="aboutScrollPane" pref="504" max="32767" attributes="0"/>
+              </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <Component id="aboutScrollPane" alignment="0" pref="203" max="32767" attributes="0"/>
+              <Component id="logoLabel" alignment="0" pref="203" max="32767" attributes="0"/>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="logoLabel">
+          <Properties>
+            <Property name="horizontalTextPosition" type="int" value="0"/>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_InitCodePre" type="java.lang.String" value="java.net.URL imgURL = AboutDialog.class.getResource(&quot;QIW_logo.gif&quot;);&#xa;logoLabel.setIcon(new javax.swing.ImageIcon(imgURL));"/>
+          </AuxValues>
+        </Component>
+        <Container class="javax.swing.JScrollPane" name="aboutScrollPane">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+          </AuxValues>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+          <SubComponents>
+            <Component class="javax.swing.JEditorPane" name="aboutTextEditorPane">
+              <Properties>
+                <Property name="editable" type="boolean" value="false"/>
+                <Property name="contentType" type="java.lang.String" value="text/html"/>
+              </Properties>
+              <Events>
+                <EventHandler event="hyperlinkUpdate" listener="javax.swing.event.HyperlinkListener" parameters="javax.swing.event.HyperlinkEvent" handler="aboutTextEditorPaneHyperlinkUpdate"/>
+              </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_CreateCodePre" type="java.lang.String" value="//private static Logger logger = Logger.getLogger(AboutDialog.class.getName());&#xa;"/>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="&#xa;props = new Properties();&#xa;me = AboutDialog.class;&#xa;in = me.getResourceAsStream(&quot;/version.properties&quot;);&#xa;try {&#xa;    props.load(in);&#xa;}catch (IOException ioe) {&#xa;    //logger.warning(&quot;IO exception reading version.properties file:&quot; + ioe.getMessage());&#xa;} finally {&#xa;    try {&#xa;        if (in != null) in.close();&#xa;    } catch (IOException e) {}&#xa;}&#xa;versionProp = props.getProperty(&quot;version&quot;);&#xa;/*if (versionProp == null) {&#xa;    logger.warning(&quot;no version property in version.properties&quot;);&#xa;}*/&#xa;buildProp = props.getProperty(&quot;build&quot;);&#xa;/*if (buildProp == null) {&#xa;    logger.warning(&quot;no build property in version.properties&quot;);&#xa;}*/&#xa;&#xa;StringBuffer sb = new StringBuffer();&#xa;sb.append(&quot;&lt;font face=\&quot;Arial\&quot; size=2&gt;&quot;);&#xa;sb.append(&quot;qiWorkbench - an extensible platform for seismic interpretation&lt;br&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;Version: &quot; + versionProp + &quot;&lt;br&gt;&quot;);&#xa;sb.append(&quot;Build id: &quot; + buildProp + &quot;&lt;br&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;Copyright (C) 2006 BHP Billiton Petroleum&lt;br&gt;&quot;);&#xa;sb.append(&quot;qiWorkbench comes with ABSOLUTELY NO WARRANTY.&lt;br&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;This is free software, and you are welcome to redistribute it under certain conditions. Portions of qiWorkbench are licensed under the &lt;b&gt;&lt;a href=\&quot;http://www.gnu.org/licenses/gpl.txt\&quot;&gt;GNU General Public License Version 2&lt;/a&gt;&lt;/b&gt;. Other portions are licensed under the &lt;b&gt;&lt;a href=\&quot;http://www.opensource.org/licenses/bsd-license.php\&quot;&gt;BSD License&lt;/a&gt;&lt;/b&gt;.  Please refer to the headers of each source code file for more information.&lt;br&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;To contact BHP Billiton about this software you can e-mail &lt;a href=\&quot;mailto:info@qiworkbench.org\&quot;&gt;info@qiworkbench.org&lt;/a&gt; or visit &lt;b&gt;&lt;a href=\&quot;http://www.qiworkbench.org/\&quot;&gt;www.qiworkbench.org&lt;/a&gt;&lt;/b&gt; to learn more.&lt;br&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;This product includes software developed by the&lt;br&gt;&quot;);&#xa;sb.append(&quot;Apache Software Foundation &lt;b&gt;&lt;a href=\&quot;http://www.apache.org/\&quot;&gt;http://www.apache.org/&lt;/a&gt;&lt;/b&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;Codehaus &lt;b&gt;&lt;a href=\&quot;http://www.codehaus.org/\&quot;&gt;http://www.codehaus.org/&lt;/a&gt;&lt;/b&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;Sun Microsystems, Inc. &lt;b&gt;&lt;a href=\&quot;http://java.sun.com/\&quot;&gt;http://java.sun.com/&lt;/a&gt;&lt;/b&gt;&lt;br&gt;&quot;);&#xa;sb.append(&quot;&lt;/font&gt;&quot;);&#xa;aboutTextEditorPane.setText(sb.toString());&#xa;"/>
+              </AuxValues>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

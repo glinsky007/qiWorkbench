@@ -1,0 +1,10 @@
+HDRNAME = tracl
+MIN = 1
+MAX = 6
+INCR = 1
+SCALAR = 1
+HDRNAME = ep
+MIN = 1
+MAX = 1
+INCR = 1
+SCALAR = 1

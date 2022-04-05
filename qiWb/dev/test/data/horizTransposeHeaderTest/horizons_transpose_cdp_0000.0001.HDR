@@ -1,0 +1,10 @@
+HDRNAME = tracl
+MIN = 1
+MAX = 4
+INCR = 1
+SCALAR = 1
+HDRNAME = cdp
+MIN = 1510
+MAX = 1750
+INCR = 2
+SCALAR = 1

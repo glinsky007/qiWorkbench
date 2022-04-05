@@ -1,0 +1,16 @@
+<!-- DataAdapterConfig.dtd -->
+
+<!ELEMENT DataAdapterConfig (DataAdapter)*>
+
+<!ELEMENT DataAdapter (AdditionalProperty)*>
+<!ATTLIST DataAdapter
+    adapterName CDATA #REQUIRED
+  enableFlag CDATA #REQUIRED
+  manEnabled CDATA #REQUIRED
+  localChooser CDATA #REQUIRED
+  remoteChooser CDATA #REQUIRED>
+
+<!ELEMENT AdditionalProperty EMPTY>
+<!ATTLIST AdditionalProperty
+    propertyName CDATA #REQUIRED
+  propertyValue CDATA #REQUIRED>

@@ -1,0 +1,10 @@
+HDRNAME = ep
+MIN = 1
+MAX = 1
+INCR = 1
+SCALAR = 1
+HDRNAME = cdp
+MIN = 1
+MAX = 12859
+INCR = 1
+SCALAR = 1

@@ -1,0 +1,207 @@
+# Makefile for ...
+CWPROOT = .
+TARGET_LIB_DIR = ../../dist
+
+include ./Makefile.config
+X_INCL = /usr/X11R6/include
+
+#SU_INCLUDE = /home/lilt9/SeisWorks/SU/include
+SU_INCLUDE = /app/SU/su/releases_su/v37/Linux/include
+
+#SU_COMPLEX_INCLUDE = /home/lilt9/SeisWorks/SU/src/Complex/include
+SU_COMPLEX_INCLUDE = /app/SU/su/releases_su/v37/Linux/src/Complex/include
+
+OWHOME = /app/owlinux/devkit
+OWINCL = $(OWHOME)/devkit/include
+SWINCL = $(OWHOME)/swdevkit/include
+OWLAMINCL = $(OWHOME)/devkit/include/lam
+
+#JDK_INCLUDE=/opt/apps/jdk1.5.0_06/include
+#JDK_INCLUDE_LINUX=/opt/apps/jdk1.5.0_06/include/linux
+
+ORACLE_HOME= /app/owlinux/oracle
+
+X_LIBDIR=/usr/X11R6/lib
+
+#SU_LIBDIR = /home/lilt9/SeisWorks/SU/lib
+SU_LIBDIR = /app/SU/su/releases_su/v37/Linux/lib
+SYS_LIBDIR=/usr/lib
+
+SYS_LIBS = \
+	-L$(X_LIBDIR) -lXt -lX11 -lXext -L$(SYS_LIBDIR) \
+          -lm -lnsl -lg2c -lm
+
+L = /app/qi/qilmLib
+
+#LIB = /app/qi/qilmLib/liblandmarkprojects.so
+LIB = ../../dist/liblandmarkprojects.so
+
+ORACLE_LIBS = \
+        $L/libclntsh.so.10.1 \
+        $L/libnnz10.so \
+        $L/libocci.so.10.1 \
+        $L/libociei.so \
+        $(ORACLE_HOME)/lib/libsql8.a \
+        $(ORACLE_HOME)/lib/libclient8.a \
+        $(ORACLE_HOME)/lib/libserver8.a \
+        $(ORACLE_HOME)/lib/libpls8.a \
+        $(ORACLE_HOME)/lib/libgeneric8.a \
+        $(ORACLE_HOME)/lib/libcommon8.a \
+        $(ORACLE_HOME)/lib/libcore8.a
+
+SWLIBS = \
+	$(OWHOME)/swdevkit/lib/Linux/libsdl.a -L$(OWHOME)/swdevkit/lib/Linux/ -lgpr_ctk
+
+
+#individual OpenWorks lib's that will be used at compile time
+OWLIBS = \
+    $(OWHOME)/devkit/lib/libowutils.a \
+    $(OWHOME)/devkit/lib/libgeo.a \
+    $(OWHOME)/devkit/lib/libowutils.a \
+    $(OWHOME)/devkit/lib/libdatman.a \
+    $(OWHOME)/devkit/lib/libowutils.a \
+    $(OWHOME)/devkit/lib/libgeo.a \
+    $(OWHOME)/devkit/lib/libdatman.a \
+    $(OWHOME)/devkit/lib/libffa.a \
+    $(OWHOME)/devkit/lib/libgeo.a \
+    $(OWHOME)/devkit/lib/libREx.a \
+    $(OWHOME)/devkit/lib/libDsi.a \
+    $(OWHOME)/devkit/lib/libLpi.a \
+    $(OWHOME)/devkit/lib/libdataload.a \
+    $(OWHOME)/devkit/lib/libingstub.a \
+    $(OWHOME)/devkit/lib/libowhelp.a \
+    $(OWHOME)/devkit/lib/libwid.a \
+    $(OWHOME)/devkit/lib/libsyma.a \
+    $(OWHOME)/devkit/lib/libowcomm.a \
+    $(OWHOME)/devkit/lib/libowenv.a \
+    $(OWHOME)/devkit/lib/libLGC_CommonLicensing.a \
+    $(OWHOME)/devkit/lib/libns.a \
+    $(OWHOME)/devkit/lib/libnih.a \
+    $(OWHOME)/devkit/lib/libowenv.a \
+    $(ORACLE_LIBS) \
+    $(SYS_LIBS)
+
+LDFLAGS = -L$(X_LIBDIR) -lXt -lX11 -lXext $(X_LIBDIR)/libXm.so.3 -L$(SYS_LIBDIR) \
+          -lm -ldl -lnsl -Wl,-noinhibit-exec $(SWLIBS) $(OWLIBS)
+
+IFLAGS = -I$(SU_INCLUDE) -I$(SU_COMPLEX_INCLUDE) -I$(OWINCL) -I$(OWLAMINCL) -I$(SWINCL)
+#D = $L/libcwp.a $L/libpar.a $L/libsu.a 
+
+B = $(HOME)/bin
+
+LFLAGS= -L$(SU_LIBDIR) -lsu -lpar -lcwp -lm
+
+PROGS =				\
+	$B/lmexphor    \
+	$B/lmexp2dhor  \
+	$B/lmimphor    \
+	$B/lmimp2dhor    \
+	$B/lmimp2dhor1    \
+	$B/lmread    \
+	$B/lmread2d    \
+	$B/lmwrite    \
+	$B/lmwrite2d \
+	$B/lmexplas	
+
+
+INSTALL	:	$(PROGS) $(LIB)
+	touch $@
+
+PROGS: $(PROGS)
+
+$(PROGS):	$(CTARGET)
+	if [ ! -d $(L) ];	\
+	then			\
+	   mkdir $(L);		\
+	fi			
+  
+	if [ ! -d $(B) ];	\
+	then			\
+	   mkdir $(B);		\
+	fi			
+
+	if [ ! -f $L/libclntsh.so.10.1 ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libclntsh.so.10.1 $(L);		\
+	fi			
+
+	if [ ! -f $L/libnnz10.so ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libnnz10.so $(L);		\
+	fi			
+
+	if [ ! -f $L/libocci.so.10.1 ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libocci.so.10.1 $(L);		\
+	fi			
+
+	if [ ! -f $L/libociei.so ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libociei.so $(L);		\
+	fi			
+
+	if [ ! -f $L/libgpr_ctk.so ];	\
+	then			\
+	   cp $(OWHOME)/swdevkit/lib/Linux/libgpr_ctk.so $(L);		\
+	fi			
+
+#	cp ../../lib/instantclient_10_2/*.so* $L;
+#	cp $(OWHOME)/swdevkit/lib/Linux/*.so* $L;
+
+	-$(C++) $(C++FLAGS) $(IFLAGS) $(@F).c  -o $@ $(LFLAGS) $(LDFLAGS)
+	@$(MCHMODLINE)
+	@echo $(@F) installed in $B
+
+$(LIB):	LandmarkProjectHandler.h LandmarkProjectHandler.c
+	if [ ! -d $(L) ];	\
+	then			\
+	   mkdir $(L);		\
+	fi
+	
+	if [ ! -f $L/libclntsh.so.10.1 ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libclntsh.so.10.1 $(L);		\
+	fi			
+
+	if [ ! -f $L/libnnz10.so ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libnnz10.so $(L);		\
+	fi			
+
+	if [ ! -f $L/libocci.so.10.1 ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libocci.so.10.1 $(L);		\
+	fi			
+
+	if [ ! -f $L/libociei.so ];	\
+	then			\
+	   cp ../../lib/instantclient_10_2/libociei.so $(L);		\
+	fi			
+
+	if [ ! -f $L/libgpr_ctk.so ];	\
+	then			\
+	   cp $(OWHOME)/swdevkit/lib/Linux/libgpr_ctk.so $(L);		\
+	fi			
+				
+#	cp ../../lib/instantclient_10_2/*.so* $L;
+#	cp $(OWHOME)/swdevkit/lib/Linux/*.so* $L;
+
+	-$(C++) $(C++FLAGS) -shared $(IFLAGS) LandmarkProjectHandler.c $(LFLAGS) $(LDFLAGS) -o $@
+	@$(MCHMODLINE)
+	@echo $(@F) installed in $(TARGET_LIB_DIR)
+
+LandmarkProjectHandler.class:     
+	javac -target 1.5 -classpath ../../build/classes -d ../../build/classes ../com/bhpb/services/landmark/jni/LandmarkProjectHandler.java
+
+LandmarkProjectHandler.h: LandmarkProjectHandler.class
+	rm -f LandmarkProjectHandler.h
+	javah -jni -classpath ../../build/classes:${CLASSPATH} -o LandmarkProjectHandler.h com.bhpb.services.landmark.jni.LandmarkProjectHandler
+
+remake	:
+	-touch *.c 
+	-rm -f $(PROGS) $(LIB) LandmarkProjectHandler.h ../../build/classes/com/bhpb/services/landmark/jni/LandmarkProjectHandler.class
+	make -f Makefile.dev 
+#	$(MAKE) 	
+	
+clean:
+	rm -f a.out junk* JUNK* core

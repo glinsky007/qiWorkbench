@@ -1,0 +1,8 @@
+#!/usr/local/bin/bash
+#
+# rsync /app/qi to Perth using Woody accounts and ssh
+# July 2007
+#
+
+/usr/bin/rsync -e '/usr/bin/ssh -i /home/folsw9/.ssh/qiapp_dsa' -az --delete --exclude "thirdparty/" --exclude "archives/" --exclude "apache-tomcat*/" /app/qi/ folsw9@perb18:/app/qi
+

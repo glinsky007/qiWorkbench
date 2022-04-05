@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <Properties>
+    <Property name="modal" type="boolean" value="true"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="dialogScrollPane" alignment="0" pref="647" max="32767" attributes="2"/>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="dialogScrollPane" alignment="0" pref="561" max="32767" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JScrollPane" name="dialogScrollPane">
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="dialogPanel">
+
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="fileSelectorPanel" min="-2" pref="607" max="-2" attributes="1"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="103" alignment="0" groupAlignment="0" attributes="0">
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="horizonSelectorPanel" max="32767" attributes="1"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                              </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                              <Component id="prefixTextField" max="32767" attributes="1"/>
+                                              <Component id="numHorizonsTextField" alignment="0" pref="81" max="32767" attributes="1"/>
+                                          </Group>
+                                          <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="prefixLabel" min="-2" max="-2" attributes="0"/>
+                                              <Component id="numHorizonsLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          </Group>
+                                      </Group>
+                                      <Component id="horizonNamesLabel" alignment="0" min="-2" max="-2" attributes="1"/>
+                                  </Group>
+                                  <EmptySpace min="-2" pref="391" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                      </Group>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="numHorizonsTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="numHorizonsLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="prefixTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="prefixLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="horizonNamesLabel" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="horizonSelectorPanel" pref="278" max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="fileSelectorPanel" min="-2" pref="140" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Container class="javax.swing.JPanel" name="horizonSelectorPanel">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.EtchedBorderInfo">
+                    <EtchetBorder/>
+                  </Border>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" alignment="1" attributes="0">
+                          <Component id="col1Panel" max="32767" attributes="1"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="col2Panel" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                          <Component id="col3Panel" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" attributes="0">
+                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Component id="col2Panel" alignment="0" min="-2" max="-2" attributes="1"/>
+                              <Component id="col3Panel" alignment="0" max="32767" attributes="1"/>
+                              <Component id="col1Panel" alignment="0" max="32767" attributes="1"/>
+                          </Group>
+                          <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Container class="javax.swing.JPanel" name="col1Panel">
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="1" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Component id="event6TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event10TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event9TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event8TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event7TextField" alignment="0" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event1TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event2TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event5TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event4TextField" alignment="1" pref="199" max="32767" attributes="0"/>
+                                  <Component id="event3TextField" alignment="0" pref="199" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event1TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event2TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event3TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event4TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event5TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event6TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event7TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event8TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event9TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event10TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JTextField" name="event1TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null1"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event2TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null2"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event3TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null3"/>
+                      </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="event3TextFieldActionPerformed"/>
+                        <EventHandler event="ancestorAdded" listener="javax.swing.event.AncestorListener" parameters="javax.swing.event.AncestorEvent" handler="event3TextFieldAncestorAdded"/>
+                      </Events>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event4TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null4"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event5TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null5"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event6TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null6"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event7TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null7"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event8TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null8"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event9TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null9"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event10TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null10"/>
+                      </Properties>
+                    </Component>
+                  </SubComponents>
+                </Container>
+                <Container class="javax.swing.JPanel" name="col2Panel">
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="event12TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event13TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event14TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event15TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event16TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event17TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event18TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event19TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event20TextField" alignment="0" pref="159" max="32767" attributes="0"/>
+                                  <Component id="event11TextField" alignment="1" pref="159" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="1" attributes="0">
+                              <EmptySpace max="32767" attributes="0"/>
+                              <Component id="event11TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event12TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event13TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event14TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event15TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event16TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event17TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event18TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event19TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event20TextField" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JTextField" name="event11TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null11"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event12TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null12"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event13TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null13"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event14TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null14"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event15TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null15"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event16TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null16"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event17TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null17"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event18TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null18"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event19TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null19"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event20TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null20"/>
+                      </Properties>
+                    </Component>
+                  </SubComponents>
+                </Container>
+                <Container class="javax.swing.JPanel" name="col3Panel">
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="event30TextField" alignment="1" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event21TextField" alignment="0" pref="177" max="32767" attributes="1"/>
+                                  <Component id="event22TextField" alignment="0" pref="177" max="32767" attributes="1"/>
+                                  <Component id="event23TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event24TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event25TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event26TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event27TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event28TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                                  <Component id="event29TextField" alignment="0" pref="177" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event21TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event22TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event23TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event24TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event25TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event26TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event27TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event28TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event29TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="event30TextField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JTextField" name="event21TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null21"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event22TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null22"/>
+                      </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="event22TextFieldActionPerformed"/>
+                      </Events>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event23TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null23"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event24TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null24"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event25TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null25"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event26TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null26"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event27TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null27"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event28TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null28"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event29TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null29"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="event30TextField">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="null30"/>
+                      </Properties>
+                    </Component>
+                  </SubComponents>
+                </Container>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="fileSelectorPanel">
+              <Properties>
+                <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[0, 0]"/>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" alignment="1" attributes="0">
+                          <EmptySpace pref="463" max="32767" attributes="0"/>
+                          <Component id="cancelButton" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                          <Component id="OkButton" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Component id="filesPanel" alignment="0" max="32767" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" alignment="1" attributes="0">
+                          <Component id="filesPanel" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace pref="27" max="32767" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="cancelButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="OkButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Container class="javax.swing.JPanel" name="filesPanel">
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="seismicFileLabel" min="-2" max="-2" attributes="0"/>
+                                  <Component id="eventFileLabel" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="eventFileTextField" max="32767" attributes="1"/>
+                                  <Component id="seismicFileTextField" alignment="0" pref="405" max="32767" attributes="1"/>
+                              </Group>
+                              <EmptySpace pref="28" max="32767" attributes="0"/>
+                              <Component id="seismicFileBrowseButton" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="seismicFileLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="seismicFileTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="seismicFileBrowseButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="eventFileLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="eventFileTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JLabel" name="seismicFileLabel">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Tahoma" size="11" style="1"/>
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Seismic File:"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="seismicFileTextField">
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="seismicFileTextFieldActionPerformed"/>
+                      </Events>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="eventFileLabel">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Tahoma" size="11" style="1"/>
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Event File:"/>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="eventFileTextField">
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="eventFileTextFieldActionPerformed"/>
+                      </Events>
+                    </Component>
+                    <Component class="javax.swing.JButton" name="seismicFileBrowseButton">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Browse"/>
+                      </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="seismicFileBrowseButtonActionPerformed"/>
+                      </Events>
+                    </Component>
+                  </SubComponents>
+                </Container>
+                <Component class="javax.swing.JButton" name="OkButton">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="OK"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="OkButtonActionPerformed"/>
+                  </Events>
+                </Component>
+                <Component class="javax.swing.JButton" name="cancelButton">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Cancel"/>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cancelButtonActionPerformed"/>
+                  </Events>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JTextField" name="numHorizonsTextField">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="20"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="numHorizonsTextFieldActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JLabel" name="numHorizonsLabel">
+              <Properties>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Tahoma" size="11" style="1"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Number of Horizons"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="prefixTextField">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="null"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="prefixTextFieldActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JLabel" name="prefixLabel">
+              <Properties>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Tahoma" size="11" style="1"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Horizon Prefix"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="horizonNamesLabel">
+              <Properties>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Tahoma" size="11" style="1"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Horizon Names:"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

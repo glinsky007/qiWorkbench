@@ -1,0 +1,227 @@
+<!-- workingsession.dtd -->
+
+<!ELEMENT BhpViewer (MenuState, (BhpWindow)*)>
+<!ATTLIST BhpViewer
+    title CDATA #REQUIRED
+    highlightLS CDATA #REQUIRED
+    highlightLW CDATA #REQUIRED
+    highlightLC CDATA #REQUIRED
+    cursorLS CDATA #REQUIRED
+    cursorLC CDATA #REQUIRED
+    cursorLW CDATA #REQUIRED
+    cursorW CDATA #REQUIRED
+    cursorH CDATA #REQUIRED
+    width CDATA #REQUIRED
+    height CDATA #REQUIRED>
+
+<!ELEMENT MenuState EMPTY>
+<!ATTLIST MenuState
+    showToolbar CDATA #REQUIRED
+    showStatusbar CDATA #REQUIRED>
+
+<!ELEMENT BhpWindow (((BhpSeismicLayer | BhpModelLayer | BhpEventLayer | BhpMapLayer)*), ((Annotation)?), (HorizonGraph)?)>
+<!ATTLIST BhpWindow
+    title CDATA #REQUIRED
+    width CDATA #REQUIRED
+    height CDATA #REQUIRED
+    positionX CDATA #REQUIRED
+    positionY CDATA #REQUIRED
+    layerCounter CDATA #REQUIRED
+    axisAssociate CDATA #REQUIRED
+    numberOfLayers CDATA #REQUIRED
+    viewPositionX CDATA #REQUIRED
+    viewPositionY CDATA #REQUIRED
+    dividerLocation CDATA #REQUIRED
+    mouseTracking CDATA #REQUIRED
+    showHorizonGraph CDATA #REQUIRED
+    enablePlotTalk CDATA #REQUIRED
+    plotSynFlag CDATA #REQUIRED
+    plotLockRatio CDATA #REQUIRED
+    plotVScale CDATA #REQUIRED
+    plotHScale CDATA #REQUIRED
+    windowType CDATA #REQUIRED>
+
+<!ELEMENT BhpMapLayer (BhpLayer, BhpMapPolylines)>
+<!ATTLIST BhpMapLayer
+    dataType CDATA #REQUIRED
+    modelLayerSyn  CDATA #REQUIRED
+    mapSynFlag CDATA #REQUIRED
+    lockAspectRatio CDATA #REQUIRED
+    reversedHDirection CDATA #REQUIRED
+    transposeImage CDATA #REQUIRED>
+
+<!ELEMENT BhpEventLayer (BhpEventShapeSetting?, BhpLayer)>
+<!ATTLIST BhpEventLayer
+    refSeismicLayerId CDATA #REQUIRED
+    eventLineStyle CDATA #REQUIRED
+    eventLineWidth CDATA #REQUIRED
+    eventLineColor CDATA #REQUIRED>
+
+<!ELEMENT BhpModelLayer (BhpLayer)>
+
+<!ELEMENT BhpSeismicLayer (BhpLayer)>
+
+<!ELEMENT BhpEventShapeSetting EMPTY>
+<!ATTLIST BhpEventShapeSetting
+    eventDrawLine CDATA #REQUIRED
+    eventDrawSymbol CDATA #REQUIRED
+    eventDrawAllLine CDATA #REQUIRED
+    eventSymbolStyle CDATA #REQUIRED
+    eventSymbolWidth CDATA #REQUIRED
+    eventSymbolHeight CDATA #REQUIRED
+    eventSymbolLineStyle CDATA #REQUIRED
+    eventSymbolFillStyle CDATA #REQUIRED
+    eventSymbolColor CDATA #REQUIRED>
+
+<!ELEMENT BhpMapPolylines (Polyline)*>
+<!ELEMENT Polyline EMPTY>
+<!ATTLIST Polyline
+    points CDATA #REQUIRED>
+
+<!ELEMENT BhpLayer (Parameter, Pipeline)>
+<!ATTLIST BhpLayer
+    idNumber CDATA #REQUIRED
+    dsType CDATA #REQUIRED
+    name CDATA #REQUIRED
+    dataName CDATA #REQUIRED
+    pathlist CDATA #REQUIRED
+    enableTalk CDATA #REQUIRED
+    synFlag CDATA #REQUIRED
+    transparent CDATA #REQUIRED
+    property CDATA #REQUIRED
+    propertySync CDATA #IMPLIED
+    scaleFactorH CDATA #REQUIRED
+    scaleFactorV CDATA #REQUIRED
+    reversedPolarity CDATA #REQUIRED
+    reversedSampleOrder CDATA #REQUIRED>
+<!--old configuration file has these two
+    modelUnitPerTrace CDATA #REQUIRED
+    modelUnitPerSample CDATA #REQUIRED-->
+
+<!ELEMENT Parameter EMPTY>
+<!ATTLIST Parameter
+    properties CDATA #REQUIRED
+    content CDATA #REQUIRED
+    attributeString CDATA #IMPLIED>
+
+<!ELEMENT Pipeline ((PlotDataSelector) | (PlotDataSelector, PlotScaling, PlotAGC, (PlotRasterizer | ModelRasterizer)))>
+
+<!ELEMENT HorizonGraph EMPTY>
+<!ATTLIST HorizonGraph
+    showGrid CDATA #REQUIRED
+    verticalAuto CDATA #REQUIRED
+    minValue CDATA #REQUIRED
+    maxValue CDATA #REQUIRED
+    majorStep CDATA #REQUIRED
+    minorStep CDATA #REQUIRED>
+
+<!ELEMENT Annotation ((AnnoTrace, AnnoSample) | (AnnoGeneral)), AnnoMisc)>
+
+<!ELEMENT PlotDataSelector EMPTY>
+<!ATTLIST PlotDataSelector
+    primaryKey CDATA #REQUIRED
+    primaryKeyStart CDATA #REQUIRED
+    primaryKeyEnd CDATA #REQUIRED
+    primaryKeyStep CDATA #REQUIRED
+    applyGaps CDATA #REQUIRED
+    gapSize CDATA #IMPLIED
+    secondaryKey CDATA #REQUIRED
+    secondaryKeyStart CDATA #IMPLIED
+    secondaryKeyEnd CDATA #IMPLIED
+    secondaryKeyStep CDATA #IMPLIED
+    useNewBhpio CDATA #IMPLIED
+    sampleValueStart CDATA #REQUIRED
+    sampleValueEnd CDATA #REQUIRED>
+
+<!ELEMENT PlotScaling EMPTY>
+<!ATTLIST PlotScaling
+    normType CDATA #REQUIRED
+    normLimitMin CDATA #IMPLIED
+    normLimitMax CDATA #IMPLIED
+    normScale CDATA #REQUIRED
+    interpolationType CDATA #REQUIRED>
+
+<!ELEMENT PlotAGC EMPTY>
+<!ATTLIST PlotAGC
+    applyAGC CDATA #REQUIRED
+    measureUnit CDATA #REQUIRED
+    windowmLength CDATA #REQUIRED>
+
+<!ELEMENT PlotRasterizer (Colormap)>
+<!ATTLIST PlotRasterizer
+    plotType CDATA #REQUIRED
+    clippingValue CDATA #REQUIRED
+    wiggleDecimation CDATA #REQUIRED
+    colorInterpStart CDATA #REQUIRED
+    colorInterpEnd CDATA #REQUIRED>
+
+<!ELEMENT ModelRasterizer (Colormap)>
+<!ATTLIST ModelRasterizer
+    plotType CDATA #REQUIRED
+    clippingValue CDATA #REQUIRED
+    structuralInterp CDATA #REQUIRED
+    startDepth CDATA #REQUIRED
+    endDepth CDATA #REQUIRED
+    colorInterpStart CDATA #REQUIRED
+    colorInterpEnd CDATA #REQUIRED>
+
+<!ELEMENT Colormap (ColormapRampColor)*>
+<!ATTLIST Colormap
+    nColors CDATA #REQUIRED
+    rampSize CDATA #REQUIRED
+    backgroundIndex CDATA #REQUIRED
+    foregroundIndex CDATA #REQUIRED
+    positiveIndex CDATA #REQUIRED
+    negativeIndex CDATA #REQUIRED
+    hilightIndex CDATA #REQUIRED
+    backgroundColor CDATA #REQUIRED
+    foregroundColor CDATA #REQUIRED
+    positiveColor CDATA #REQUIRED
+    negativeColor CDATA #REQUIRED
+    hilightColor CDATA #REQUIRED>
+
+<!ELEMENT ColormapRampColor EMPTY>
+<!ATTLIST ColormapRampColor
+    color CDATA #REQUIRED>
+
+<!ELEMENT AnnoGeneral EMPTY>
+<!ATTLIST AnnoGeneral
+    hlocation CDATA #REQUIRED
+    hmajorStep CDATA #REQUIRED
+    hminorStep CDATA #REQUIRED
+    vlocation CDATA #REQUIRED
+    vmajorStep CDATA #REQUIRED
+    vminorStep CDATA #REQUIRED>
+
+<!ELEMENT AnnoTrace (AnnoTraceField)*>
+<!ATTLIST AnnoTrace
+    hSyncFiled CDATA #IMPLIED
+    location CDATA #REQUIRED>
+
+<!ELEMENT AnnoTraceField EMPTY>
+<!ATTLIST AnnoTraceField
+    name CDATA #REQUIRED
+    step CDATA #REQUIRED
+    line CDATA #REQUIRED
+    gap CDATA #REQUIRED
+    angle CDATA #REQUIRED
+    flag CDATA #REQUIRED
+    limit CDATA #REQUIRED>
+
+<!ELEMENT AnnoSample EMPTY>
+<!ATTLIST AnnoSample
+    location CDATA #REQUIRED
+    showGrid CDATA #REQUIRED
+    isAutomatic CDATA #REQUIRED
+    majorStep CDATA #IMPLIED
+    minorStep CDATA #IMPLIED>
+
+<!ELEMENT AnnoMisc EMPTY>
+<!ATTLIST AnnoMisc
+    titleLocation CDATA #REQUIRED
+    titleText CDATA #IMPLIED
+    colorbarLocation CDATA #REQUIRED
+    leftLabel CDATA #REQUIRED
+    rightLabel CDATA #REQUIRED
+    topLabel CDATA #REQUIRED
+    bottomLabel CDATA #REQUIRED>

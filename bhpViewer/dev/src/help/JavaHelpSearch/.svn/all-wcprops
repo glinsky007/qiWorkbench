@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch
+END
+SCHEMA
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch/SCHEMA
+END
+TMAP
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch/TMAP
+END
+POSITIONS
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch/POSITIONS
+END
+OFFSETS
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch/OFFSETS
+END
+DOCS.TAB
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/repos/bhpViewer/!svn/ver/1/dev/src/help/JavaHelpSearch/DOCS.TAB
+END
