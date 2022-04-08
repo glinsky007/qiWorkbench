@@ -83,6 +83,8 @@ import com.bhpb.qiworkbench.server.util.ComponentUtils;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
+import com.thoughtworks.xstream.security.AnyTypePermission;       // JE FIELD                             
+
 public class ServletDispatcher extends HttpServlet {
     private static Logger logger = Logger.getLogger(ServletDispatcher.class.getName());
     
@@ -279,6 +281,10 @@ public class ServletDispatcher extends HttpServlet {
         // deserialize XML into a message
         // Note: request message carries the request object along with its type
         XStream xstream = new XStream();
+
+// JE FIELD added remove all xstream security
+     xstream.addPermission(AnyTypePermission.ANY);
+
         xstream.alias("qiworkbenchMsg", QiWorkbenchMsg.class);
         IQiWorkbenchMsg requestMsg = (QiWorkbenchMsg)xstream.fromXML(xmlRequest);
         logger.fine("Request message="+requestMsg);

@@ -49,6 +49,8 @@ import com.bhpb.qiworkbench.QiwIOException;
 import com.bhpb.qiworkbench.compAPI.QIWConstants;
 import com.thoughtworks.xstream.converters.ConversionException;
 
+import com.thoughtworks.xstream.security.AnyTypePermission;       // JE FIELD
+
 /**
  * Utilities to read and write the preference file, qiwbPreferences.xml
  *
@@ -99,6 +101,10 @@ public class PreferenceUtils {
 
         // serialize preferences into XML
         XStream xstream = new XStream();
+        
+    // JE FIELD added remove all xstream security
+    xstream.addPermission(AnyTypePermission.ANY);
+
         xstream.alias("userPreferences", QiwbPreferences.class);
         String serializedPrefs = xstream.toXML(userPrefs);
         logger.finest("serialized preferences:"+serializedPrefs);
@@ -173,6 +179,10 @@ public class PreferenceUtils {
 
         // deserialize XML into a message
         XStream xstream = new XStream();
+        
+    // JE FIELD added remove all xstream security
+    xstream.addPermission(AnyTypePermission.ANY);
+
         xstream.alias("userPreferences", QiwbPreferences.class);
         
         QiwbPreferences userPrefs = null;
@@ -182,8 +192,11 @@ public class PreferenceUtils {
             logger.fine(userPrefs.toString());
         } catch (com.thoughtworks.xstream.mapper.CannotResolveClassException crce) {// todo is there a superclass that could be caught instead?
             throw new QiwIOException("Exception while processing qiwbpreferences.xml.  File may have been saved from incompatible version of qiWorkbench. " + crce.getMessage());
+/* JE FIELD commented out to avoid a problem with package "com.thoughtworks.xstream.alias does not exist"
+
         } catch (com.thoughtworks.xstream.alias.CannotResolveClassException crce) {// todo is there a superclass that could be caught instead?
             throw new QiwIOException("Exception while processing qiwbpreferences.xml.  File may have been saved from incompatible version of qiWorkbench. " + crce.getMessage());
+* END JE FIELD COMMENT */
         } catch (ConversionException ce) {// todo is there a superclass that could be caught instead?
             throw new QiwIOException("Exception while processing qiwbpreferences.xml.  File may have been saved from incompatible version of qiWorkbench. " + ce.getMessage());
         }

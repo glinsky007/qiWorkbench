@@ -62,6 +62,8 @@ import com.bhpb.geographics.rasterizer.RasterizerContext;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.DomDriver;
 
+import com.thoughtworks.xstream.security.AnyTypePermission;       // JE FIELD                             
+
 public class XStreamUtil {
     /**
      * Convenience method to create a new XStream parser using a new instance
@@ -72,6 +74,10 @@ public class XStreamUtil {
      */
     public static XStream getInstance() {
         XStream xStream = new XStream(new DomDriver());
+
+  // JE FIELD added remove all xstream security
+        xStream.addPermission(AnyTypePermission.ANY);
+        
         xStream.setClassLoader(XStreamUtil.class.getClassLoader());
         
         //window-level aliases

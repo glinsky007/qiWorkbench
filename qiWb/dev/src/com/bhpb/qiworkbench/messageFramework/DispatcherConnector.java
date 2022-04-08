@@ -65,6 +65,8 @@ import org.apache.commons.httpclient.MultiThreadedHttpConnectionManager;
 import org.apache.commons.httpclient.NameValuePair;
 import org.apache.commons.httpclient.methods.PostMethod;
 
+import com.thoughtworks.xstream.security.AnyTypePermission;       // JE FIELD                             
+
 /**
  * Communication interface between the Message Dispatcher and the Servlet
  * Dispatcher. Uses <a href="http://xstream.codehaus.org">XStream</a> to serialize
@@ -215,6 +217,10 @@ public class DispatcherConnector {
 
         // serialize request message into XML
         XStream xstream = new XStream();
+
+    // JE FIELD added remove all xstream security
+    xstream.addPermission(AnyTypePermission.ANY);
+
         xstream.alias("qiworkbenchMsg", QiWorkbenchMsg.class);
         String serializedMsg = xstream.toXML(requestMsg);
         HttpConnectionManager cm = new MultiThreadedHttpConnectionManager();

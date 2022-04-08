@@ -132,6 +132,8 @@ public class IOService extends QiComponentBase implements IqiWorkbenchComponent,
         IQiWorkbenchMsg request = null, response = null;
 
         //log message traffic
+        // JE FIELD added for debugging
+        System.out.println("client IOService::processMsg: msg="+msg.toString());
         logger.fine("client IOService::processMsg: msg="+msg.toString());
         // Check if a response. If so, process it based on the matching request
         // and consume the response

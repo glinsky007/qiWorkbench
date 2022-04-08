@@ -36,7 +36,10 @@ Java version as your build of qiWorkbench. The CATALINA_OPTS might be something 
 	CATALINA_OPTS=--illegal-access=permit \
 	 --add-opens=java.base/java.util=ALL-UNNAMED,java.desktop \
 	 --add-opens=java.base/java.text=ALL-UNNAMED,java.desktop \
-	 --add-opens=java.desktop/java.awt.font=ALL-UNNAMED,java.desktop
+	 --add-opens=java.desktop/java.awt.font=ALL-UNNAMED,java.desktop \
+	 --add-opens=java.base/java.lang=ALL-UNNAMED,java.desktop \
+	 --add-opens=java.base/java.nio=ALL-UNNAMED,java.desktop
+
 I still haven't experimented with all the add-opens which are required. But, these three seem to do the trick
 along with the very long and cryptic launch line:
 
@@ -44,6 +47,8 @@ along with the very long and cryptic launch line:
   --add-opens=java.base/java.util=ALL-UNNAMED,java.desktop \
   --add-opens=java.base/java.text=ALL-UNNAMED,java.desktop \
   --add-opens=java.desktop/java.awt.font=ALL-UNNAMED,java.desktop \
+  --add-opens=java.base/java.lang=ALL-UNNAMED,java.desktop \
+  --add-opens=java.base/java.nio=ALL-UNNAMED,java.desktop \
 net.sourceforge.jnlp.runtime.Boot -Xnofork http://localhost:8080/qiWorkbench/jsp/qiw_httpinvoker_jnlp.jsp?install=false
 
 See this link for more info on add-opens/add-exports/illegal-access permissions :

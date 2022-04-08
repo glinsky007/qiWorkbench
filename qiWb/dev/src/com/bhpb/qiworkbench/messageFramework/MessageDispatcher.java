@@ -101,6 +101,8 @@ import java.util.logging.LogManager;
 import javax.swing.UIManager;
 import javax.swing.plaf.metal.MetalLookAndFeel;
 
+import javax.xml.parsers.ParserConfigurationException;    // JE FIELD added
+
 /**
  * All request messages are sent to the message dispatcher for processing.
  * <p>
@@ -661,7 +663,11 @@ public class MessageDispatcher extends QiComponentBase implements IqiWorkbenchCo
 
                     if (!response.isAbnormalStatus()) {
                         getConfigSuccessful = true;
+                      try {
                         qiWbConfiguration.getInstance().setConfigFile((String) response.getContent());
+                      } catch (Exception e) {
+                        System.out.println("MY EXCEPTION HACK: " + e.getMessage());
+                      }
                         HashMap<String, String> statsAttrs = (HashMap) qiWbConfiguration.getInstance().getStatsAttributes();
                         statsURL = statsAttrs.get("statsurl");
                         if (statsURL == null) {
@@ -805,10 +811,10 @@ public class MessageDispatcher extends QiComponentBase implements IqiWorkbenchCo
                     logger.severe("Failed to ping or get configuration from runtime server - MessageDispatcher init unsuccessful.  Application will now close");
                 }
             }
-        } catch (Exception e) {
-            super.setInitSuccessful(false);
-            super.addInitException(e);
-            logger.severe("Exception caught in MessageDispatcher.init() : " + e.getMessage());
+//        } catch (Exception e) {
+//            super.setInitSuccessful(false);
+//            super.addInitException(e);
+//            logger.severe("Exception caught in MessageDispatcher.init() : " + e.getMessage());
         } finally {
             super.setInitFinished(true);
         }

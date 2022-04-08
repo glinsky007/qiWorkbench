@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component timestamp="20220323-0852" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.deliverylite.DeliveryLitePlugin">
+<component timestamp="20220408-1202" downloadsize="0" needsrestart="true" codenamebase="com.bhpb.deliverylite.DeliveryLitePlugin">
    <manifest QiWorkbench-Component="deliveryLite.jar" QiWorkbench-Component-Name="deliveryLite" QiWorkbench-Component-Specification-Version="1.1" QiWorkbench-Component-Workbench-Version-Dependencies="1.4" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external plugin" QiWorkbench-Component-Short-Description="Lite version of delivery" QiWorkbench-Component-Component-Dependencies="jaxb-api.jar,jaxb-impl.jar,jsr173_1.0_api.jar,commons-validator-1.3.1.jar,geoGraphicsLib.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
    <license name="">
       <![CDATA[
