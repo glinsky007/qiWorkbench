@@ -47,6 +47,7 @@ import org.w3c.dom.NodeList;
 
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.DomDriver;
+import com.thoughtworks.xstream.security.AnyTypePermission;       // JE FIEL
 import com.bhpb.mail.Smtp;
 import com.bhpb.mail.SmtpConverter;
 import com.bhpb.distribution.DistConst;
@@ -71,7 +72,6 @@ import com.bhpb.qiworkbench.compAPI.model.NodePackage;
 import com.bhpb.qiworkbench.compAPI.model.PluginModelConverter;
 import com.bhpb.qiworkbench.util.ExceptionMessageFormatter;
 import com.bhpb.qiworkbench.workbench.QiComponentBase;
-
 /**
  * XmlEditorPlugin, a plugin componet of qiWorkbench. It is started as a thread by
  * the Messenger Dispatcher that executes the "Activate plugin" command.
@@ -545,6 +545,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
     public void savePkgConfigFile(boolean reset) {
         PluginModel obj = getPkgConfig();
         XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
         xStream.alias(DistConst.CONFIG_NAME, PluginModel.class);
         xStream.registerConverter(new PluginModelConverter());
         String xmlFile = prepare.getProperty(EditorDistribution.PKG_CONFIG);
@@ -556,6 +560,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
     public void saveMailConfigFile(boolean reset) {
         Smtp obj = getMailConfig();
         XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
         xStream.alias(DistConst.CONFIG_NAME, Smtp.class);
         xStream.registerConverter(new SmtpConverter());
         String xmlFile = prepare.getProperty(EditorDistribution.EMAIL_CONFIG);
@@ -580,6 +588,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
 
         if (cModel == null) {
              XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
              xStream.alias(DistConst.CONFIG_NAME, PluginModel.class);
              xStream.registerConverter(new PluginModelConverter());
              String xmlFile = prepare.getProperty(EditorDistribution.PKG_CONFIG);
@@ -603,6 +615,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
 
         if (model == null) {
              XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
              xStream.alias(DistConst.CONFIG_NAME, Smtp.class);
              xStream.registerConverter(new SmtpConverter());
              String xmlFile = prepare.getProperty(EditorDistribution.EMAIL_CONFIG);
@@ -622,6 +638,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
 
     public String getStrPkg() {
         XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
         xStream.alias(DistConst.CONFIG_NAME, PluginModel.class);
         xStream.registerConverter(new PluginModelConverter());
         return xStream.toXML(getPkgConfig());
@@ -629,6 +649,10 @@ public class XmlEditorPlugin extends QiComponentBase implements IqiWorkbenchComp
 
     public String getStrMail() {
         XStream xStream = new XStream(new DomDriver());
+
+    // JE FIELD added remove all xstream security
+    xStream.addPermission(AnyTypePermission.ANY);
+
         xStream.alias(DistConst.CONFIG_NAME, Smtp.class);
         xStream.registerConverter(new SmtpConverter());
         return xStream.toXML(getMailConfig());
