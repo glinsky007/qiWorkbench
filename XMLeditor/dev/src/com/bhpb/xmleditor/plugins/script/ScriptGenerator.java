@@ -75,6 +75,7 @@ public final class ScriptGenerator {
     // String which holds the text of the script which will run with lsf / bsub
     private String masterScriptBsub = null;
     private String masterScriptQsub = null;
+    private String masterScriptMulti = null;
     private int depth = 0;
     private String baseParamText = "";
     // one-level commands (unix commands or script text)
@@ -389,6 +390,7 @@ public final class ScriptGenerator {
 	masterScriptLinear = "";
 	masterScriptBsub = "";
 	masterScriptQsub = "";
+	masterScriptMulti = "";
 	numScripts = 1;
 	lastType = SOLO_TYPE;
 	pipeChar = '|';
@@ -453,17 +455,23 @@ public final class ScriptGenerator {
 	masterScriptBsub += "bsub -J \"" + scriptBase + baseName + "a"; 
 	masterScriptBsub +="\" $* " + fileBase + baseName 
 	    + "a.1.sh\n";
+
 	masterScriptQsub = scriptTextStart;
         masterScriptQsub += "source /data/ggt-01/sgeadmin/sge/default/common/settings.sh\n";
         masterScriptQsub += "PATH=${PATH}:${SGE_O_PATH}\n\n";
 	masterScriptQsub += "qsub -N \"" + scriptBase + baseName + "a\""; 
         masterScriptQsub += " -o " + dirName.substring(0,dirName.lastIndexOf("/"));
         masterScriptQsub += " -j y $* " + fileBase + baseName + "a.1.sh\n";
+
+        masterScriptMulti = scriptTextStart;
+
 	generateScript(dirName,baseName,new String[]{baseParamText},commands,start,
 	'a',linear);
 	writeScriptFile(fileBase + ".sh",masterScriptLinear);
 	writeScriptFile(fileBase + ".bsub.sh",masterScriptBsub);
 	writeScriptFile(fileBase + ".qsub.sh",masterScriptQsub);
+        writeScriptFile(fileBase + ".multi.sh",masterScriptMulti);
+
 	//chmod(fileBase + "*","775");
 	DEditDebug.println(this,6,"chmod call");
 	chmod(fileBase+"*.sh","775"); // set desired permissions for all scripts generated HERE
@@ -1636,6 +1644,9 @@ public final class ScriptGenerator {
 	bsubString += "\" $* " + fileBase + scriptName + 'a'
 	    + ".\\$LSB_JOBINDEX.sh\n";
 	masterScriptBsub += bsubString;
+
+        // Multi
+        masterScriptMulti += "multi.py /bin/bash --allopts -c -- \"" + scriptBase + scriptName + "a." + range + ".sh\"";
 
         // Gridware
 	String qsubString = "qsub -hold_jid \'" + scriptBase + baseName 

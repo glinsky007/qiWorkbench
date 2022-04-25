@@ -53,8 +53,8 @@ fi
 #${CATALINA_HOME}/bin/shutdown.sh
 systemctl stop tomcat.service
 
-echo "Sleeping 5 seconds while Tomcat completes shutdown..."
-sleep 5
+echo "Sleeping 3 seconds while Tomcat completes shutdown..."
+sleep 3
 
 webappdir=${CATALINA_HOME}/webapps/qiWorkbench
 warfile=${CATALINA_HOME}/webapps/qiWorkbench.war
