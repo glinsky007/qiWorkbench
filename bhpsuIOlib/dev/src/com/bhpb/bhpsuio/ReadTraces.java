@@ -144,6 +144,7 @@ public class ReadTraces {
             logger.info("Attempting to create tempfile with tempdir: " + tempDir);
             tempFile = File.createTempFile("BHP_SU", ".tmp", new File(tempDir));
             tempPath = tempFile.getAbsolutePath();
+            logger.info("Temporary file will be : " + tempPath);
         } catch (Exception ex) {
             logger.info("Caught exception while attempting to create tempFile or get tempPath: " + tempFile + ", " + tempPath);
             logger.info("Exception message: " + ex.getMessage());
@@ -227,7 +228,7 @@ public class ReadTraces {
             servletDispatcher.releaseRemoteJobService(jobService);
 
             tempFile.delete();
-            return "ERROR: Read BHP_SU traces: " + errorOutput.toString();
+            return "ERROR: (exit "+exitValue+") Read BHP_SU traces: " + errorOutput.toString();
         }
 
         // Release the job
