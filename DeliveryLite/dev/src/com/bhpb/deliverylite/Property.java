@@ -37,6 +37,9 @@ public class Property implements Cloneable{
 		this.colorbar = colorbar;
 		this.ignoreZero = ignore;
 	}	
+        public Property(String name) {              // default property constructor   JE FIELD
+          this(name,0.0f,1.0f,DeliveryLiteUI.getAvailableColorbars().get("rainbow"),true);
+        }
 	public void setColorbar(Colorbar1 colorbar){
 		this.colorbar = colorbar;
 	}

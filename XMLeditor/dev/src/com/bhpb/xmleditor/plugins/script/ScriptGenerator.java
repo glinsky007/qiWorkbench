@@ -448,9 +448,11 @@ public final class ScriptGenerator {
 	String scriptTextStart = "#!/bin/sh\n\n";
 	scriptTextStart += "source ~/.bashrc\n";
 	scriptTextStart += baseParamText + "\n";
+
 	masterScriptLinear = scriptTextStart;
 	masterScriptLinear += "sh " + fileBase + baseName 
 	    + "a.1.sh\n";
+
 	masterScriptBsub = scriptTextStart;
 	masterScriptBsub += "bsub -J \"" + scriptBase + baseName + "a"; 
 	masterScriptBsub +="\" $* " + fileBase + baseName 
@@ -464,9 +466,11 @@ public final class ScriptGenerator {
         masterScriptQsub += " -j y $* " + fileBase + baseName + "a.1.sh\n";
 
         masterScriptMulti = scriptTextStart;
+        masterScriptMulti += fileBase + baseName + "a.1.sh\n";
 
 	generateScript(dirName,baseName,new String[]{baseParamText},commands,start,
 	'a',linear);
+
 	writeScriptFile(fileBase + ".sh",masterScriptLinear);
 	writeScriptFile(fileBase + ".bsub.sh",masterScriptBsub);
 	writeScriptFile(fileBase + ".qsub.sh",masterScriptQsub);
@@ -592,6 +596,13 @@ public final class ScriptGenerator {
 			bsubString += ".1.sh\n";
 		    }
 		    masterScriptBsub += bsubString;
+
+                    // Multi
+                    if (numScripts > 1) {
+                      masterScriptMulti += "$* multi3 /bin/bash --allopts -c -- \"" + fileBase + baseName + lastChar + ".[1-" + numScripts + "].sh\"\n";
+                    } else {
+                      masterScriptMulti += fileBase + baseName + lastChar + ".1.sh\n";
+                    }
 
                     // Gridware
 		    String qsubString = "qsub -hold_jid \'" + scriptBase 
@@ -1646,7 +1657,7 @@ public final class ScriptGenerator {
 	masterScriptBsub += bsubString;
 
         // Multi
-        masterScriptMulti += "multi.py /bin/bash --allopts -c -- \"" + scriptBase + scriptName + "a." + range + ".sh\"";
+        masterScriptMulti += "$* multi3 /bin/bash --allopts -c -- \"" + scriptBase + scriptName + "a." + range + ".sh\"\n";
 
         // Gridware
 	String qsubString = "qsub -hold_jid \'" + scriptBase + baseName 

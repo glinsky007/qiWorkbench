@@ -103,6 +103,14 @@ public class ModelDataset {
 				fs[j++] = data[i];
 			if(j == numLayers && i < totalNumberPropertyValues){
 				Property prop = map.get(propNames.get(k));
+                                if (prop == null) {     // this is an error condition!
+                                  String nm = propNames.get(k);
+        System.err.println("WARNING : prop is null because no property for "+nm+" exists.");
+        System.err.println("WARNING : creating prop " + nm + " in DeliveryLiteConstants.default_property_range");
+        System.err.println("WARNING : See DeliveryLiteConstants.java:304      JE FIELD");
+                                  prop = new Property(nm);
+                                  map.put(nm,prop);
+                                }
 				prop.setValues(fs);
 				
 				if(prop.getMin() == Float.MIN_VALUE && prop.getMax() == Float.MAX_VALUE){

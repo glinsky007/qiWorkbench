@@ -243,6 +243,8 @@ public final class DeliveryLiteConstants {
     	default_property_color_map.put("S_oil","rainbow");
     	default_property_color_map.put("S_lsg","rainbow");
     	default_property_color_map.put("S_gas","rainbow");
+    	default_property_color_map.put("vs_eff","rainbow");
+    	default_property_color_map.put("Zs_eff","rainbow");
     	default_property_color_map.put("t","grey_scale");
     };
     
@@ -300,6 +302,8 @@ public final class DeliveryLiteConstants {
     	default_property_range.put("S_oil",new Property("S_oil",0, 1, null));
     	default_property_range.put("S_lsg",new Property("S_lsg",0, 1, null));
     	default_property_range.put("S_gas",new Property("S_gas",0, 1, null));
+    	default_property_range.put("vs_eff",new Property("vs_eff",Float.MIN_VALUE, Float.MAX_VALUE, null));
+    	default_property_range.put("Zs_eff",new Property("Zs_eff",Float.MIN_VALUE, Float.MAX_VALUE, null));
     	default_property_range.put("t",new Property("t",Float.MIN_VALUE, Float.MAX_VALUE, null));
     };
     
