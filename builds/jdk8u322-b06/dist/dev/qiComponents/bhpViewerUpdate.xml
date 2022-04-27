@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component timestamp="20220322-2008" downloadsize="0" needsrestart="true" codenamebase="com.bhpBilliton.viewer2d.Bhp2DviewerAgent">
+<component timestamp="20220426-2036" downloadsize="0" needsrestart="true" codenamebase="com.bhpBilliton.viewer2d.Bhp2DviewerAgent">
    <manifest QiWorkbench-Component="bhpViewer.jar" QiWorkbench-Component-Name="bhpViewer" QiWorkbench-Component-Specification-Version="1.1" QiWorkbench-Component-Workbench-Version-Dependencies="1.4" QiWorkbench-Component-Provider="BHP Billiton Petroleum" QiWorkbench-Component-Component-Type="external viewer agent" QiWorkbench-Component-Short-Description="2D Seismic viewer." QiWorkbench-Component-Component-Dependencies="gw2Dlib.jar,gwSeismicLib.jar" QiWorkbench-Component-Java-Dependencies="1.5.0" QiWorkbench-Component-Target-Platform="Linux,Unix"/>
    <license name="">
       <![CDATA[

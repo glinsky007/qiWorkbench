@@ -22,6 +22,15 @@ To build starting from the repo root directory
 
 NOTES:
 
+	To run the jdk8 version, tomcat has to be running in jdk8 also (because jars
+	on server side will be running on that java) Additionally, the CATALINA_OPTS
+	in the /etc/tomcat/tomcat.conf file need to be removed because jdk8 will not
+	recognize the --add-opens commands. Finally, it may be necessary to reset OpenWebStart
+	to use jdk8u322 instead of jdk-17.0.2.
+
+	The qiwbPreferences.xml file belongs in $HOME/.qiworkbench. It specifies the users
+	preferences default.
+
 	There is a lot of trouble with Java Web Start and also a 3rd party library XStream.
 
   XStream requires reflection access which is no longer allowed in Java after
